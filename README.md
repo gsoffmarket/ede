@@ -12,7 +12,7 @@
 
 Gemini Nano in Chrome is tested in five languages. Firebase AI Logic's `PREFER_ON_DEVICE` mode runs it whenever it is available, whatever language the user writes in. Ede replaces that guess with numbers. It ships messages labelled by native speakers for 10 languages, including Nigerian Pidgin, Yorùbá, Hausa and Igbo, scores Nano and the cloud model on them, stores the results in Firestore, and sends each request to the model that handles its language. Thresholds live in Remote Config, and every route is recorded with its reason.
 
-**Live app:** https://ede-hybrid.web.app · **Source:** https://github.com/gsoffmarket/ede
+**Live app:** https://ede-hybrid.web.app · **Demo video (2:26):** https://youtu.be/r2OHU6zgjiY · **Source:** https://github.com/gsoffmarket/ede
 
 ## What it is
 
