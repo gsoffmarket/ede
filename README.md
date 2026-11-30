@@ -10,9 +10,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)
 ![Firebase JS SDK](https://img.shields.io/badge/firebase-13.4.0-ffca28.svg)
 
-Gemini Nano in Chrome is tested in five languages. Firebase AI Logic's `PREFER_ON_DEVICE` mode runs it whenever it is available, whatever language the user writes in. Ede replaces that guess with numbers. It scores Nano and the cloud model on messages labelled by native speakers in 10 languages, including Nigerian Pidgin, Yorùbá, Hausa and Igbo. It stores the results in Firestore and sends each request to the model that handles its language. Thresholds live in Remote Config, and every route is recorded with its reason.
+Gemini Nano in Chrome is tested in five languages. Firebase AI Logic's `PREFER_ON_DEVICE` mode runs it whenever it is available, whatever language the user writes in. Ede replaces that guess with numbers. It ships messages labelled by native speakers for 10 languages, including Nigerian Pidgin, Yorùbá, Hausa and Igbo, scores Nano and the cloud model on them, stores the results in Firestore, and sends each request to the model that handles its language. Thresholds live in Remote Config, and every route is recorded with its reason.
 
-**Live app:** https://ede-hybrid.web.app
+**Live app:** https://ede-hybrid.web.app · **Source:** https://github.com/gsoffmarket/ede
 
 ## What it is
 
@@ -27,6 +27,8 @@ Gemini Nano in Chrome is tested in five languages. Firebase AI Logic's `PREFER_O
 2. `PREFER_ON_DEVICE` picks the model by availability, never by language, so a Yorùbá or Hausa request gets whatever Nano produces.
 3. A hard-coded five-language list is a guess: an untested language may work for a simple task, and a tested one may fail a specific one.
 4. The Firebase console shows no data for on-device inference, so nobody sees what the on-device half is doing.
+
+Ede is for web developers who ship a Firebase AI Logic hybrid feature to people who write in more than Chrome's five tested languages: a support inbox in Lagos that receives English, Pidgin, Yorùbá, Hausa and Igbo, an edtech app with English and Hindi users, a product for Portuguese-speaking markets. Their users never see Ede; they get an answer that is right more often, and their messages stay on the device wherever Nano handles their language well.
 
 Ede measures each language for your feature and prompt, routes on the result, and records every route.
 
@@ -89,10 +91,7 @@ What the numbers show:
 - **Nano is consistent.** Asked the same message twice, it gave the same answer on 112 of 120 repeats.
 - **Nano is fast on this laptop.** Median 463 to 468 ms per call; the cloud model's median was 891 to 992 ms per call.
 
-Not yet measured:
-
-- **Hausa:** Nano answered 29 of 60 (48%, 95% CI 36–61%), stable on 17 of 20 repeats. The cloud half is incomplete: 12 of its 60 requests hit the free tier's per-minute limit and the version that ran scored them as misses. That run is left out, and measurement now retries rate limits rather than scoring them. Until it is re-measured, Hausa follows the default list and routes to the cloud.
-- **Igbo, Hindi and Portuguese:** the project reached the Gemini free tier's limit of 500 requests per day for `gemini-3.5-flash-lite` before their cloud halves ran.
+Still to measure: Igbo, Hindi and Portuguese, which were stopped by the Gemini free tier's limit of 500 requests a day, and Hausa's cloud half, whose first run scored 12 rate-limited requests as misses and is excluded (Nano alone scored 29/60 = 48%). Measurement now retries rate limits instead of scoring them.
 
 The Coverage page pools every stored run, including two earlier 15-message quick runs, so its figures for English, Nigerian Pidgin and Yorùbá differ by a point or two from this table, which uses the full 60-message run only.
 
@@ -105,6 +104,14 @@ The Coverage page pools every stored run, including two earlier 15-message quick
 - **Human labels, not model judges.** Accuracy is computed in code against native-speaker labels.
 - **Nothing stores text.** Firestore rules allowlist every field and reject anything else.
 - **Pure core, thin shell.** Routing, statistics, language ID and pooling are pure functions with 96.8% line coverage (87 unit tests); the I/O shell is exercised end to end.
+
+**Stack:** TypeScript 5.9 in strict mode; React 19 and Vite for the app; Firebase AI Logic (Gemini Nano through Chrome's Prompt API, and `gemini-3.5-flash-lite` through the Gemini Developer API), Firestore, Anonymous Auth, Remote Config, App Check with reCAPTCHA Enterprise, and Firebase Hosting; Vitest, Playwright with axe, and the Firestore emulator for tests. One deployable static app, no server code. The decisions behind this, and the alternatives rejected, are in [docs/architecture.md](docs/architecture.md).
+
+**Where Firebase AI Logic runs:**
+
+- [`packages/ede/src/models.ts`](packages/ede/src/models.ts) builds the models with `getGenerativeModel()`, one per `InferenceMode`: `PREFER_ON_DEVICE`, `PREFER_IN_CLOUD`, `ONLY_ON_DEVICE` and `ONLY_IN_CLOUD`.
+- [`packages/ede/src/ede.ts`](packages/ede/src/ede.ts) calls `generateContent()` in `run()`, `measure()` and `compare()`, records `response.inferenceSource`, and calls `initializeDeviceModel()` in `prepareDevice()`.
+- [`apps/web/src/firebase.ts`](apps/web/src/firebase.ts) initialises App Check before `getAI()` with the Gemini Developer API backend.
 
 | Milestone                                                                       | State   |
 | ------------------------------------------------------------------------------- | ------- |
@@ -139,13 +146,47 @@ Open http://localhost:5173 in Chrome.
 
 ## Reproduce the results
 
-1. Run the unit tests: `pnpm test` (87 tests; coverage report for the pure core).
-2. Run the Firestore rules tests: `pnpm test:rules` (23 tests on the emulator).
-3. Check the labelled sets against their hashes: `pnpm data:check`.
-4. Rebuild the sets and lexicons from the published datasets: `pnpm data:sets` (writes `apps/web/public/sets/v1/` and `packages/ede/src/langid/lexicons.v1.json`).
-5. Score language ID on held-out rows: `pnpm eval:langid` (prints the table and writes `apps/web/src/generated/langid-report.json`).
-6. Run the end-to-end and accessibility tests: build with `e2e/ci.env`, then `pnpm test:e2e`.
-7. Measure Nano on your machine: open `/coverage` in Chrome with Gemini Nano and press **Measure 10 languages**. Results land in your Firestore `runs` collection. On the Gemini free tier, cloud calls are paced at 12 per minute and a project gets 500 requests per day per model, so the full run's 600 cloud answers take about 50 minutes and need two days of free quota, or a paid tier.
+From a clean clone, after `pnpm install`:
+
+1. Unit tests and coverage of the pure core. Expect `87 passed` and a coverage table.
+
+   ```bash
+   pnpm test
+   ```
+
+2. Firestore rules on the emulator (needs the Firebase CLI and Java). Expect `23 passed`.
+
+   ```bash
+   pnpm test:rules
+   ```
+
+3. Check the committed labelled sets against their hashes. Expect `ok: 10 sets match the manifest`.
+
+   ```bash
+   pnpm data:check
+   ```
+
+4. Rebuild the sets and lexicons from the published datasets. Writes `apps/web/public/sets/v1/` and `packages/ede/src/langid/lexicons.v1.json`, byte-identical except the manifest's timestamp.
+
+   ```bash
+   pnpm data:sets
+   ```
+
+5. Score language ID on the held-out rows. Prints a per-language table ending in `macro 85.1%` and writes `apps/web/src/generated/langid-report.json`.
+
+   ```bash
+   pnpm eval:langid
+   ```
+
+6. End-to-end and accessibility tests against a production build with placeholder config. Expect `20 passed`.
+
+   ```bash
+   pnpm --filter @ede/e2e exec playwright install chromium
+   set -a; . e2e/ci.env; set +a; pnpm build
+   pnpm test:e2e
+   ```
+
+7. Measure Gemini Nano on your machine: open `/coverage` in desktop Chrome with Gemini Nano and press **Measure 10 languages**. One run document per model per language lands in your Firestore `runs` collection, and the Coverage table and routes update as they do. On the Gemini free tier, cloud calls are paced at 12 per minute and a project gets 500 requests a day per model, so the run's 600 cloud answers take about 50 minutes and need two days of free quota, or a paid tier.
 
 ## Run it anywhere
 
@@ -160,6 +201,7 @@ Open http://localhost:5173 in Chrome.
 | Export                                                                                     | What it does                                                                                |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | `new Ede(options)`                                                                         | Wraps one feature: builds the four inference modes, paces cloud calls, records route events |
+| `ede.prepareDevice(onProgress?)`                                                           | Starts the Gemini Nano download from a user gesture; resolves when the model is ready       |
 | `ede.run(text, origin, privacy?)`                                                          | Identifies, routes and runs one request; returns the label, decision and inference source   |
 | `ede.route(text, privacy?)`                                                                | Returns the decision and reason without running anything                                    |
 | `ede.measure(options)`                                                                     | Measures Nano and the cloud on labelled items and stores one run per model per language     |
@@ -177,6 +219,7 @@ ede/
 │   └── public/sets/v1/    labelled messages per language, with a hashed manifest
 ├── examples/minimal/      the integration shown on the Install page, type-checked
 ├── scripts/data/          sampling, lexicon building, language-ID evaluation, hash checks
+├── scripts/brand/         renders the touch icon and share images from the SVG mark
 ├── tests/rules/           Firestore rules tests on the emulator
 ├── e2e/                   Playwright and axe tests
 ├── docs/                  architecture and measurement notes
@@ -193,7 +236,9 @@ ede/
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
 
-Scope: on-device inference runs in desktop Chrome. Web pages cannot read the Nano model version, so results are keyed by Chrome version. One feature, sentiment, is measured. Results come from the devices that measured.
+## Scope
+
+On-device inference runs in desktop Chrome. Web pages cannot read the Nano model version, so results are keyed by Chrome version. One feature, sentiment, is measured, on the devices that measured it.
 
 ## License
 
