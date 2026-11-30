@@ -54,6 +54,7 @@ export class Ede<L extends string> {
   #models: Models;
   #events: EventQueue;
   #device: DeviceState = { apiPresent: false, availability: 'unavailable', online: true };
+  #deviceChecked = false;
   #chromeMajor = 0;
   #thresholds: Thresholds = DEFAULT_THRESHOLDS;
   #coverage = new Map<MeasuredLang, LangStats>();
@@ -73,6 +74,11 @@ export class Ede<L extends string> {
     return this.#device;
   }
 
+  /** deviceChecked is false until the first availability check has finished. */
+  get deviceChecked(): boolean {
+    return this.#deviceChecked;
+  }
+
   /** chromeMajor is the running Chrome major version, or 0 outside Chrome. */
   get chromeMajor(): number {
     return this.#chromeMajor;
@@ -88,6 +94,7 @@ export class Ede<L extends string> {
   async refreshDevice(): Promise<void> {
     this.#device = await readDevice();
     this.#chromeMajor ||= (await chromeVersion())?.major ?? 0;
+    this.#deviceChecked = true;
     for (const listener of this.#listeners) listener();
   }
 
