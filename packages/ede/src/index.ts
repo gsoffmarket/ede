@@ -8,6 +8,8 @@ export {
   type RunResult,
 } from './ede.ts';
 export { type MeasureItem } from './measure.ts';
+export { loadConfig, REMOTE_CONFIG_DEFAULTS, type EdeConfig } from './config.ts';
+export { aggregate, type CoverageRow, type StoredRun } from './coverage.ts';
 export {
   decide,
   DEFAULT_THRESHOLDS,

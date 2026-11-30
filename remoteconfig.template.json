@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "ede_min_accuracy_lower": {
+      "defaultValue": {
+        "value": "0.45"
+      },
+      "description": "Lower 95% Wilson bound Nano must reach on a language to stay on-device",
+      "valueType": "NUMBER"
+    },
+    "ede_max_gap": {
+      "defaultValue": {
+        "value": "0.1"
+      },
+      "description": "Most accuracy (0 to 1) Nano may trail the cloud model and stay on-device",
+      "valueType": "NUMBER"
+    },
+    "ede_min_samples": {
+      "defaultValue": {
+        "value": "30"
+      },
+      "description": "Answers needed from each model before routing by measurement",
+      "valueType": "NUMBER"
+    },
+    "ede_min_language_confidence": {
+      "defaultValue": {
+        "value": "0.6"
+      },
+      "description": "Below this language-ID confidence, the language counts as unclear",
+      "valueType": "NUMBER"
+    },
+    "ede_unknown_language_route": {
+      "defaultValue": {
+        "value": "cloud"
+      },
+      "description": "Route for unclear languages: cloud or device",
+      "valueType": "STRING"
+    },
+    "ede_unmeasured_policy": {
+      "defaultValue": {
+        "value": "chrome_tested_list"
+      },
+      "description": "Route before measurement: chrome_tested_list, cloud or device",
+      "valueType": "STRING"
+    },
+    "ede_trusted_uids": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Comma-separated uids whose measurements count; empty trusts every measurer",
+      "valueType": "STRING"
+    }
+  }
+}

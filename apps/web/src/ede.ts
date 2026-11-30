@@ -15,6 +15,7 @@ export const ede = new Ede({
   auth,
   feature: sentiment,
   cloudModel: CLOUD_MODEL,
+  setVersion: 'v1',
   cloudPerMinute: CLOUD_PER_MINUTE,
 });
 

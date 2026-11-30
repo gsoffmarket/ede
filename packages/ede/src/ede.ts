@@ -1,6 +1,16 @@
 import type { AI } from 'firebase/ai';
 import type { Auth } from 'firebase/auth';
-import { addDoc, collection, serverTimestamp, type Firestore } from 'firebase/firestore';
+import {
+  addDoc,
+  collection,
+  limit,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  where,
+  type Firestore,
+} from 'firebase/firestore';
 import {
   decide,
   DEFAULT_THRESHOLDS,
@@ -17,6 +27,8 @@ import type { FeatureSpec } from './feature.ts';
 import { identifyRules, type LangResult, type Lexicons } from './langid/langid.ts';
 import lexicons from './langid/lexicons.v1.json';
 import type { MeasuredLang } from './languages.ts';
+import type { EdeConfig } from './config.ts';
+import { aggregate, type CoverageRow, type StoredRun } from './coverage.ts';
 import { EgressCounter } from './egress.ts';
 import { pickItems, stabilityOf, summarise, type Answer, type MeasureItem } from './measure.ts';
 import { createModels, type Models } from './models.ts';
@@ -39,6 +51,8 @@ export interface EdeOptions<L extends string> {
   auth: Auth;
   feature: FeatureSpec<L>;
   cloudModel: string;
+  /** setVersion names the labelled sets whose runs count, for example 'v1'. */
+  setVersion: string;
   /** cloudPerMinute caps cloud calls from this page; keep it under the project's quota. */
   cloudPerMinute: number;
 }
@@ -54,7 +68,6 @@ export interface MeasureOptions<L extends string> {
   languages: readonly MeasuredLang[];
   perLabel: number;
   quick: boolean;
-  setVersion: string;
   appVersion: string;
   signal?: AbortSignal;
   onProgress?: (progress: MeasureProgress) => void;
@@ -79,6 +92,8 @@ export interface LanguageOutcome {
 }
 
 const RUN_SCHEMA_VERSION = 1;
+// Coverage reads the newest runs only; 500 runs is 25 full measurements.
+const RUNS_READ_MAX = 500;
 const CLOUD_ATTEMPTS_MAX = 5;
 const BACKOFF_BASE_MS = 2_000;
 const BACKOFF_MAX_MS = 60_000;
@@ -96,6 +111,7 @@ export class Ede<L extends string> {
   #firestore: Firestore;
   #auth: Auth;
   #cloudModel: string;
+  #setVersion: string;
   #deviceId = deviceId();
   #cloudPacer: Pacer;
   #deviceSerial = new Serial();
@@ -103,6 +119,8 @@ export class Ede<L extends string> {
   #deviceChecked = false;
   #chromeMajor = 0;
   #thresholds: Thresholds = DEFAULT_THRESHOLDS;
+  #trustedUids: ReadonlySet<string> = new Set();
+  #runs: StoredRun[] = [];
   #coverage = new Map<MeasuredLang, LangStats>();
   #listeners = new Set<() => void>();
 
@@ -113,6 +131,7 @@ export class Ede<L extends string> {
     this.#firestore = options.firestore;
     this.#auth = options.auth;
     this.#cloudModel = options.cloudModel;
+    this.#setVersion = options.setVersion;
     this.#events = new EventQueue(options.firestore, options.auth, this.#deviceId);
     for (const event of ['focus', 'online', 'offline']) {
       globalThis.addEventListener?.(event, () => void this.refreshDevice());
@@ -143,7 +162,10 @@ export class Ede<L extends string> {
   /** refreshDevice re-reads model availability and notifies subscribers. */
   async refreshDevice(): Promise<void> {
     this.#device = await readDevice();
-    this.#chromeMajor ||= (await chromeVersion())?.major ?? 0;
+    if (this.#chromeMajor === 0) {
+      this.#chromeMajor = (await chromeVersion())?.major ?? 0;
+      this.#recomputeCoverage();
+    }
     this.#deviceChecked = true;
     for (const listener of this.#listeners) listener();
   }
@@ -156,6 +178,65 @@ export class Ede<L extends string> {
     if (!globalThis.LanguageModel) return;
     await this.#models.preferDevice.initializeDeviceModel(onProgress);
     await this.refreshDevice();
+  }
+
+  /** thresholds is the routing bar in force. */
+  get thresholds(): Thresholds {
+    return this.#thresholds;
+  }
+
+  /** deviceId identifies this browser in stored runs. */
+  get deviceId(): string {
+    return this.#deviceId;
+  }
+
+  /** configure applies thresholds and the trusted-measurer list from Remote Config. */
+  configure(config: EdeConfig): void {
+    this.#thresholds = config.thresholds;
+    this.#trustedUids = config.trustedUids;
+    this.#recomputeCoverage();
+  }
+
+  /**
+   * watchRuns keeps routing in step with stored measurements: every new run
+   * updates coverage, and routes follow on the next request. Returns an
+   * unsubscribe function.
+   */
+  watchRuns(onChange: () => void, onError: (error: Error) => void): () => void {
+    const runs = query(
+      collection(this.#firestore, 'runs'),
+      where('featureId', '==', this.feature.id),
+      where('promptVersion', '==', this.feature.version),
+      where('setVersion', '==', this.#setVersion),
+      orderBy('createdAt', 'desc'),
+      limit(RUNS_READ_MAX),
+    );
+    return onSnapshot(
+      runs,
+      (snapshot) => {
+        this.#runs = snapshot.docs.map((doc) => {
+          const data = doc.data({ serverTimestamps: 'estimate' });
+          return { ...data, createdAt: data.createdAt.toDate() } as StoredRun;
+        });
+        this.#recomputeCoverage();
+        onChange();
+      },
+      onError,
+    );
+  }
+
+  /** coverage returns pooled results for every device, or for this device only. */
+  coverage(scope: 'all' | 'device'): Map<MeasuredLang, CoverageRow> {
+    return aggregate(this.#runs, {
+      chromeMajor: this.#chromeMajor,
+      cloudModel: this.#cloudModel,
+      trustedUids: this.#trustedUids,
+      ...(scope === 'device' ? { deviceId: this.#deviceId } : {}),
+    });
+  }
+
+  #recomputeCoverage(): void {
+    this.#coverage = new Map([...this.coverage('all')].map(([lang, row]) => [lang, row.stats]));
   }
 
   /** identify returns the language of `text` using the on-device rules. */
@@ -264,7 +345,7 @@ export class Ede<L extends string> {
         runGroupId,
         featureId: this.feature.id,
         promptVersion: this.feature.version,
-        setVersion: options.setVersion,
+        setVersion: this.#setVersion,
         lang,
         chromeMajor: chrome.major,
         chromeFull: chrome.full,
