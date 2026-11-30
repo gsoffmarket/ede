@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { copy } from '../copy.ts';
 import { useDevice } from '../ede.ts';
+import { GitHubButton, GitHubIcon, REPOSITORY_URL } from './GitHubLink.tsx';
 import { navigate, usePath } from '../router.ts';
 
 const PAGES = [
@@ -91,6 +92,7 @@ export function TopBar({ privateMode }: { privateMode: boolean }) {
 
       <div className="topbar__end">
         <DeviceChip privateMode={privateMode} />
+        <GitHubButton />
         <button
           ref={menuButton}
           className="menu-button"
@@ -119,6 +121,17 @@ export function TopBar({ privateMode }: { privateMode: boolean }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <a className="sheet__link sheet__link--github" href={REPOSITORY_URL}>
+                <span className="sheet__index" aria-hidden="true">
+                  <GitHubIcon size={14} />
+                </span>
+                GitHub
+                <span className="sheet__arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
           </ul>
         </nav>
       </div>

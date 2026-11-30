@@ -440,6 +440,11 @@ a {
     display: inline-flex;
   }
 
+  /* The header GitHub button moves into the menu sheet on narrow screens. */
+  .topbar__end .icon-button {
+    display: none;
+  }
+
   .sheet {
     margin-inline: calc(-1 * var(--space-16));
     padding-inline: var(--space-16);
@@ -869,4 +874,454 @@ a {
 .list {
   margin: 0;
   padding-left: var(--space-24);
+}
+
+/* Readable measure for running text on every page. */
+.band p:not(.display):not(.message__text):not(.marquee *) {
+  max-width: 72ch;
+}
+
+.band--mist {
+  background: var(--color-soft-mist);
+}
+
+/* Round icon link (GitHub) in the header. */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-carbon);
+  transition:
+    background-color 120ms ease-out,
+    transform 180ms ease-out;
+}
+
+.icon-button:hover {
+  background: var(--color-sunburst);
+  transform: rotate(-8deg);
+}
+
+.button svg {
+  flex: none;
+}
+
+/* Landing hero: copy on the left, a sticker collage on the right. */
+.hero--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  align-items: center;
+  gap: var(--space-32);
+}
+
+/* In the split hero the headline shares the row with the collage, so it
+   scales to its column, not the whole window. */
+.hero--split .display {
+  font-size: clamp(32px, 5.4vw, 92px);
+}
+
+.hero__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.collage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.collage__mark {
+  width: min(280px, 72%);
+  height: auto;
+  margin-right: 6%;
+  transform: rotate(4deg);
+}
+
+.collage__sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: 100%;
+  padding: 10px 16px 10px 10px;
+  border: 2px solid var(--color-carbon);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 5px var(--color-paper);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* The device sticker overlaps the mark's tail, the cloud one cascades
+   below it, like decals slapped down by hand. */
+.collage__sticker--device {
+  align-self: flex-start;
+  margin-top: -56px;
+  background: var(--color-mint-pop);
+  transform: rotate(-4deg);
+}
+
+.collage__sticker--cloud {
+  margin-top: var(--space-16);
+  background: var(--color-lavender);
+  transform: rotate(3deg);
+}
+
+/* Marquee: the ten languages on black tape. */
+.marquee {
+  overflow: hidden;
+  border-block: var(--border);
+  background: var(--color-carbon);
+  color: var(--color-paper);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-16) var(--space-12);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee__star {
+  color: var(--color-sunburst);
+}
+
+.marquee--sun {
+  background: var(--color-sunburst);
+  color: var(--color-carbon);
+}
+
+.marquee--sun .marquee__star {
+  color: var(--color-carbon);
+}
+
+.marquee--sun .marquee__track {
+  animation-direction: reverse;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* How Ede decides: three numbered stickers. */
+.how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: var(--space-8) 0 0;
+  list-style: none;
+}
+
+.how__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border: var(--border);
+  border-radius: var(--radius-card-elevated);
+}
+
+.how__step--1 {
+  background: var(--color-sunburst);
+  transform: rotate(-1.5deg);
+}
+
+.how__step--2 {
+  background: var(--color-mint-pop);
+  transform: rotate(1deg);
+}
+
+.how__step--3 {
+  background: var(--color-lavender);
+  transform: rotate(-0.5deg);
+}
+
+.how__number {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.032em;
+}
+
+.how__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* Message cards: the dataset language as an eyebrow. */
+.message__eyebrow {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.032em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Coverage summary stickers. */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary__sticker {
+  padding: 10px 18px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.summary__sticker--device {
+  background: var(--color-mint-pop);
+}
+
+.summary__sticker--cloud {
+  background: var(--color-lavender);
+}
+
+.summary__sticker--answers {
+  background: var(--color-sunburst);
+}
+
+.summary__sticker--egress {
+  background: var(--color-carbon);
+  color: var(--color-paper);
+}
+
+.route-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* Device checklist marks. */
+.facts--checks dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.check {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.check--pass {
+  background: var(--color-mint-pop);
+}
+
+.check--fail {
+  background: var(--color-ember);
+}
+
+/* Footer: marquee tape, then the black band. */
+.footer {
+  background: var(--color-carbon);
+  color: var(--color-paper);
+}
+
+.footer a {
+  color: var(--color-paper);
+}
+
+.footer__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-48);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-48) var(--space-24);
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.footer__pitch {
+  max-width: 36ch;
+  color: #d9d9d9;
+}
+
+.footer__github {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-paper);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.footer__github:hover {
+  background: var(--color-sunburst);
+  color: var(--color-carbon);
+}
+
+.footer__heading {
+  margin-bottom: var(--space-12);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.032em;
+  text-transform: uppercase;
+  color: var(--color-sunburst);
+}
+
+.footer__heading--spaced {
+  margin-top: var(--space-24);
+}
+
+.footer__column ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__column a {
+  text-decoration: none;
+}
+
+.footer__column a:hover {
+  text-decoration: underline;
+}
+
+.footer__licence,
+.footer__built {
+  color: #d9d9d9;
+  font-size: 14px;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-12);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-24) var(--space-32);
+  border-top: 1px solid #3d3d3d;
+  font-size: var(--text-small);
+  color: #d9d9d9;
+}
+
+@media (max-width: 980px) {
+  .hero--split {
+    grid-template-columns: 1fr;
+  }
+
+  .collage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-24);
+    row-gap: var(--space-16);
+  }
+
+  .collage__mark {
+    grid-row: span 2;
+    width: 150px;
+    margin: 0;
+  }
+
+  .collage__sticker--device,
+  .collage__sticker--cloud {
+    justify-self: start;
+    margin: 0;
+  }
+
+  .how {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+
+  /* A tilt that reads as playful on a third-width card looks skewed when
+     the card spans the page, so wide stacked cards lean less. */
+  .how__step--1 {
+    transform: rotate(-0.6deg);
+  }
+
+  .how__step--2 {
+    transform: rotate(0.5deg);
+  }
+
+  .how__step--3 {
+    transform: rotate(-0.3deg);
+  }
+
+  .footer__body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .collage__mark {
+    width: 96px;
+  }
+
+  .collage__sticker {
+    font-size: 13px;
+    border-radius: var(--radius-card);
+  }
+
+  .footer__body {
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+  }
+}
+
+.actions--center {
+  justify-content: center;
 }

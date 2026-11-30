@@ -50,6 +50,8 @@ export const copy = {
     sortAll: 'Sort all messages',
     measure: 'Measure Nano on this device',
     addToApp: 'Add Ede to your app',
+    viewSource: 'View source',
+    showAll: (count: number) => `Show all ${count} messages`,
     sectionTitle: 'Incoming messages',
     sectionSubtitle: (count: number, languages: number) =>
       `${count} public tweets in ${languages} languages, labelled by native speakers. Ede sorts each by sentiment and picks where it runs.`,
@@ -146,6 +148,14 @@ export const copy = {
     failed: (message: string) => `Measurement stopped: ${message}`,
     loadError: (message: string) => `Can't load results: ${message}`,
     otherTab: 'A measurement is already running in another tab.',
+    summaryDevice: (count: number) =>
+      `${count} ${count === 1 ? 'language' : 'languages'} on-device`,
+    summaryCloud: (count: number) =>
+      `${count} ${count === 1 ? 'language' : 'languages'} to the cloud`,
+    summaryUnmeasured: (count: number) => `${count} not measured yet`,
+    summaryAnswers: (count: number) => `${count.toLocaleString('en')} labelled answers`,
+    summaryEgress: 'Every stored on-device run: 0 cloud requests',
+    defaultRoute: 'default',
   },
   why: {
     title: 'Why this route?',
@@ -226,6 +236,8 @@ export const copy = {
       'At least 22 GB free on the drive with your Chrome profile.',
       'An unlimited or unmetered connection for the one-time download.',
     ],
+    pass: 'Meets this requirement',
+    fail: 'Does not meet this requirement',
     managed: 'On managed computers, an administrator policy can turn the on-device model off.',
     endUser:
       "If your computer can't run Gemini Nano, nothing breaks: Ede sends your messages to Gemini in the cloud.",
@@ -234,6 +246,63 @@ export const copy = {
     downloadFailed:
       "The download didn't finish. Requests keep going to the cloud. Try again on an unmetered connection.",
     downloaded: 'Gemini Nano is ready on this device.',
+  },
+  footer: {
+    pitch:
+      'Language-aware routing for Firebase AI Logic hybrid inference. On-device where Gemini Nano holds up, cloud where it does not.',
+    github: 'View the source on GitHub',
+    productLabel: 'Product',
+    projectLabel: 'Project',
+    dataLabel: 'Labelled data',
+    builtLabel: 'Built with',
+    built:
+      'Firebase AI Logic, Gemini Nano in Chrome, Gemini 3.5 Flash-Lite, Firestore, Remote Config and App Check.',
+    source: 'Source code',
+    architecture: 'Architecture',
+    measuring: 'How measuring works',
+    security: 'Security policy',
+    contributing: 'Contributing',
+    licence: 'Apache-2.0',
+    privacy: 'No message text is ever stored',
+    event: 'Built for #BuildHybridAI 2026',
+  },
+  marquee: {
+    languages: [
+      'English',
+      'Français',
+      'Deutsch',
+      'Español',
+      'Naijá',
+      'Yorùbá',
+      'Hausa',
+      'Igbo',
+      'Hindī',
+      'Português',
+    ],
+  },
+  how: {
+    title: 'How Ede decides',
+    steps: [
+      {
+        title: 'Identify',
+        body: "Each message's language is identified on the device, by rules. Nothing leaves the browser to do it.",
+      },
+      {
+        title: 'Measure',
+        body: 'Gemini Nano and Gemini in the cloud answer the same messages, labelled by native speakers, in every language.',
+      },
+      {
+        title: 'Route',
+        body: 'Each request runs where its language scored well enough, and every row says why in one line.',
+      },
+    ],
+  },
+  collage: {
+    label: 'Measured routes',
+    deviceFallback: 'Where Nano holds up',
+    cloudFallback: "Where it doesn't",
+    score: (language: string, nano: number, cloud: number) =>
+      `${language} · Nano ${nano}% vs cloud ${cloud}%`,
   },
   labels: { positive: 'Positive', negative: 'Negative', neutral: 'Neutral' },
   errors: {

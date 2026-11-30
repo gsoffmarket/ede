@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { copy } from '../copy.ts';
 import { ede, useDevice } from '../ede.ts';
 
+// Chrome shipped the Prompt API to the web in version 148.
+const CHROME_MAJOR_MIN = 148;
+
 type Download =
   { kind: 'idle' } | { kind: 'running'; percent: number } | { kind: 'done' } | { kind: 'failed' };
 
@@ -9,6 +12,7 @@ type Download =
 export function Device() {
   const { device, checked } = useDevice();
   const [chromeFull, setChromeFull] = useState<string | null>(null);
+  const chromeMajor = Number.parseInt(chromeFull ?? '0', 10);
   const [download, setDownload] = useState<Download>({ kind: 'idle' });
 
   useEffect(() => {
@@ -41,15 +45,24 @@ export function Device() {
       </section>
       <section className="band band--paper">
         <div className="stack">
-          <dl className="facts card">
-            <dt>{copy.device.chrome}</dt>
+          <dl className="facts facts--checks card">
+            <dt>
+              <Check ok={chromeMajor >= CHROME_MAJOR_MIN} />
+              {copy.device.chrome}
+            </dt>
             <dd>
               {copy.device.chromeValue(chromeFull)} ·{' '}
               <span className="muted">{copy.device.chromeNeed}</span>
             </dd>
-            <dt>{copy.device.api}</dt>
+            <dt>
+              <Check ok={device.apiPresent} />
+              {copy.device.api}
+            </dt>
             <dd>{device.apiPresent ? copy.device.present : copy.device.absent}</dd>
-            <dt>{copy.device.availability}</dt>
+            <dt>
+              <Check ok={device.availability === 'available'} />
+              {copy.device.availability}
+            </dt>
             <dd>
               <span role="status">{checked ? device.availability : copy.chip.checking}</span>
             </dd>
@@ -82,5 +95,17 @@ export function Device() {
         </div>
       </section>
     </main>
+  );
+}
+
+function Check({ ok }: { ok: boolean }) {
+  return (
+    <span
+      className={`check ${ok ? 'check--pass' : 'check--fail'}`}
+      role="img"
+      aria-label={ok ? copy.device.pass : copy.device.fail}
+    >
+      {ok ? '✓' : '✕'}
+    </span>
   );
 }
