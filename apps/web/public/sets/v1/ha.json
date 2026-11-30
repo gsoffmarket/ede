@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "ha",
+  "items": [
+    {
+      "id": "ha-1198",
+      "text": "wannan rainin hankali ne halan ba su jinkalon news ko ba su social media ne da xa su ce ba su san yanda najeriya ta ke va mu dai kawai allah kawo mana sawki da kuma xaman lafiya aameeen",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1198
+      }
+    },
+    {
+      "id": "ha-1114",
+      "text": "allah yayafe mana gaba daya mal musa",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1114
+      }
+    },
+    {
+      "id": "ha-3711",
+      "text": "gaskia kam ana barin halak dan kunya allah ya kyauta abin dai bbu dadi ko kadan",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3711
+      }
+    },
+    {
+      "id": "ha-344",
+      "text": "ramu wannan dogon karan hancin naki har zai karye ai looking stunning tho",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 344
+      }
+    },
+    {
+      "id": "ha-843",
+      "text": "girman kuneh ae",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 843
+      }
+    },
+    {
+      "id": "ha-4941",
+      "text": "sufiso a chigaba da kashe mutane a kan titin",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4941
+      }
+    },
+    {
+      "id": "ha-3442",
+      "text": "yasha kayi ne",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3442
+      }
+    },
+    {
+      "id": "ha-4081",
+      "text": "kaico aimu yan nigeria bamu da bambamci da mulkin mallaka domin kuwa har yanxu talakawan nigeria bamu san menene dadin dumukadiyya ba sai daima muce indai haka dumukadiyya take to muna allah wadai da wannan dumukadiyya",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4081
+      }
+    },
+    {
+      "id": "ha-4023",
+      "text": "na rantse da allah buhari ko ceman yayi allah daya ne bazan yadda ba akwai tulin hujjoji atare dani quria ta allah ya isa mugu dan muguwasokosaunagilu",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4023
+      }
+    },
+    {
+      "id": "ha-264",
+      "text": "su rahama manya",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 264
+      }
+    },
+    {
+      "id": "ha-4525",
+      "text": "how is it okay to romanticize an abusive relationship it was so uneasy to tolerate kabir singh behavior yarinya tana ta rokonshi kamar ta bauta mishi amma ya gaura mata mari",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4525
+      }
+    },
+    {
+      "id": "ha-5138",
+      "text": "wannan ba karamin rashin hankali bane shikenan idan kun lalata gaunati zata gyara amma fa ba nan kusa ba kuma da kudin ku zaa gyara nonsense n ingredients",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 5138
+      }
+    },
+    {
+      "id": "ha-295",
+      "text": "no wonder kike da kyau ke yar barca ce shiyasa",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 295
+      }
+    },
+    {
+      "id": "ha-3288",
+      "text": "shawarata shine kawai yajanye idan bare iyaba",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3288
+      }
+    },
+    {
+      "id": "ha-4660",
+      "text": "mudai yan nigeria mushiga matsala tamakaranta wai dan allah a makaranta ne kawai za a kamu da korona amma koda ike ba asomiyi karatune amma ta allah batasuba",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4660
+      }
+    },
+    {
+      "id": "ha-2626",
+      "text": "yau ba face mask",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2626
+      }
+    },
+    {
+      "id": "ha-4322",
+      "text": "allah yasa yamutu hege",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4322
+      }
+    },
+    {
+      "id": "ha-537",
+      "text": "ameeen ya allah super director",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 537
+      }
+    },
+    {
+      "id": "ha-5194",
+      "text": "nabi kulle da gudu‍️‍️",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 5194
+      }
+    },
+    {
+      "id": "ha-4802",
+      "text": "gaskiya ya cika kasami kam ya mutun zai lashe amai kaikai",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4802
+      }
+    },
+    {
+      "id": "ha-2152",
+      "text": "daga jin wannan rahoton kaita ne ya rubuta ba ba",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2152
+      }
+    },
+    {
+      "id": "ha-3293",
+      "text": "wannan da tuzuru yayi kama",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3293
+      }
+    },
+    {
+      "id": "ha-2627",
+      "text": "oho kawai mudai yan najeriya mun san kowache kanwa ma ja che",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2627
+      }
+    },
+    {
+      "id": "ha-2687",
+      "text": "yana maganin korona",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2687
+      }
+    },
+    {
+      "id": "ha-375",
+      "text": "kiso mai sonki",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 375
+      }
+    },
+    {
+      "id": "ha-2445",
+      "text": "gaskiya neman kudinki yayi yawa",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2445
+      }
+    },
+    {
+      "id": "ha-4415",
+      "text": "yanzu duk musulman nigeria wannan shine oga kenan bama ka jinshi sai idan azumi yazo karshe musamman gejin ~zuwa~ bara haka kasa mukayi talatin bana kuwa ta sauya zani",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4415
+      }
+    },
+    {
+      "id": "ha-4765",
+      "text": "africa tayi babban rashi",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4765
+      }
+    },
+    {
+      "id": "ha-39",
+      "text": "is good muna goyan bayanta dari bisa dari",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 39
+      }
+    },
+    {
+      "id": "ha-161",
+      "text": "dan jarida kayi murna kaine mutum nafarko dayaga aljani kuma bai mutu ba",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 161
+      }
+    },
+    {
+      "id": "ha-3497",
+      "text": "eyya gaskiya ya mlm falalu yakamata akara time din kan atafi wutun but yau kam zamuga rikici shikuma taska sai kace kudin babansa har wani shewa yake",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3497
+      }
+    },
+    {
+      "id": "ha-329",
+      "text": "allah kawo mijin aure",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 329
+      }
+    },
+    {
+      "id": "ha-3079",
+      "text": "to ae daga nan ma ka gane zabiyan na bukatan gwajin nata kwakwalwar a rukunin farko",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3079
+      }
+    },
+    {
+      "id": "ha-4921",
+      "text": "hmm ai shine zaa ba hakuri wannan matsalar shi ce shawara ya rage wa mai shiga rijiya idan yaso ya fada ta kai",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4921
+      }
+    },
+    {
+      "id": "ha-3270",
+      "text": "kwado sunan wata dabara da akeyiwa tuwo",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3270
+      }
+    },
+    {
+      "id": "ha-2866",
+      "text": "to kunsan dayawa tsuntsu yake tashi bazai kamar maikiba dayawa turare yake kamshim bazaikai kamar al muskiba",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2866
+      }
+    },
+    {
+      "id": "ha-2730",
+      "text": "wannan ai carina capoor ce",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2730
+      }
+    },
+    {
+      "id": "ha-4511",
+      "text": "kee mufa bamu son rainin hankali kiyimana hausa yar gida ‍️",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4511
+      }
+    },
+    {
+      "id": "ha-4141",
+      "text": "national assembly yan buqulu mutsaya alayin zabe acikin awa biyu muzabeku kuje kuna diban miliyoyi kudimuda mukaje jamia mukayi shekara zuwa ga aikin bautar kasa jaha zuwa jaha akan kacal amma saida kuka samana ido to wallahi allah ya fiku",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4141
+      }
+    },
+    {
+      "id": "ha-4750",
+      "text": "kaji shirmen banza suje sambisa mana da dajin birnin gwari",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4750
+      }
+    },
+    {
+      "id": "ha-2024",
+      "text": "sai mun gani a kasa zamu tabbatar da gaske ne tun muna yara mukejin wannan maganganun",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2024
+      }
+    },
+    {
+      "id": "ha-1187",
+      "text": "wannan shine nasir salisu zango wlhi ban taba ganin shi bah ko a hoto sai yau wayyo dadi kashe ni",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1187
+      }
+    },
+    {
+      "id": "ha-2247",
+      "text": "an dade baa kara ba",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2247
+      }
+    },
+    {
+      "id": "ha-3054",
+      "text": "kaiii bbc kun iya kawo abin alajabi",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3054
+      }
+    },
+    {
+      "id": "ha-882",
+      "text": "subhanallahi allah ya kawo mana saukin wannan lamarin",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 882
+      }
+    },
+    {
+      "id": "ha-4866",
+      "text": "ka ban kunya ina maganin taurin dana sa ya kawo maka",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4866
+      }
+    },
+    {
+      "id": "ha-562",
+      "text": "i so much loves you aunty rahma inayinki irin sosai dinnan",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 562
+      }
+    },
+    {
+      "id": "ha-2953",
+      "text": "dama kun daina wahalar da kanku domin ilimi fa ya kunshi komai dazamu fada",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2953
+      }
+    },
+    {
+      "id": "ha-3537",
+      "text": "yaushe zaku dawo dikko dikko neh",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3537
+      }
+    },
+    {
+      "id": "ha-4519",
+      "text": "wai ni kam mutanen nan basu san sun girma su daina karya bahaaaaaaaaah",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4519
+      }
+    },
+    {
+      "id": "ha-3118",
+      "text": "hhhhhhhh lokacin b hoda foundation",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3118
+      }
+    },
+    {
+      "id": "ha-1047",
+      "text": "da kyau wai dansanda ya ga rawar soja",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1047
+      }
+    },
+    {
+      "id": "ha-282",
+      "text": "yanzu na gama karanta labarin tabbas suna hannunku amma ance daya ya mutu ai a asibiti gaskia mutanen wannan unguwar kun kyauta sosai",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 282
+      }
+    },
+    {
+      "id": "ha-4979",
+      "text": "ai kuwa da duk matan arewa sunada niima da kuwa mazajen arewa kowa yanada karfin mazakuta talauchi kesa aita qago wai miyar kuka nada amfani wallahi",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4979
+      }
+    },
+    {
+      "id": "ha-1867",
+      "text": "yaya tabar maka yaro a mota ohoooo ka dauka kafita wayau ko sai kaci gaba da raino kawai",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1867
+      }
+    },
+    {
+      "id": "ha-1612",
+      "text": "the queen kin yi kyau wlh",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1612
+      }
+    },
+    {
+      "id": "ha-1199",
+      "text": "masha allah allah ya karawa rayuwa albarkah",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1199
+      }
+    },
+    {
+      "id": "ha-448",
+      "text": "ya salam gaskiya allah shikyauta",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 448
+      }
+    },
+    {
+      "id": "ha-558",
+      "text": "allah ya taimaki maigida na kanawa",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 558
+      }
+    },
+    {
+      "id": "ha-4436",
+      "text": "mtws matsala taece",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4436
+      }
+    }
+  ],
+  "stabilityIds": [
+    "ha-2024",
+    "ha-3079",
+    "ha-4802",
+    "ha-537",
+    "ha-5138",
+    "ha-1187",
+    "ha-4141",
+    "ha-295",
+    "ha-3497",
+    "ha-2687",
+    "ha-39",
+    "ha-2730",
+    "ha-3270",
+    "ha-264",
+    "ha-448",
+    "ha-558",
+    "ha-4519",
+    "ha-2953",
+    "ha-375",
+    "ha-4941"
+  ],
+  "inboxIds": [
+    "ha-1114",
+    "ha-4511",
+    "ha-2247",
+    "ha-1867"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "setVersion": "v1",
+  "seeds": {
+    "sample": 20261130,
+    "stability": 20261201,
+    "inbox": 20261202
+  },
+  "createdAt": "2026-11-30T15:28:32.416Z",
+  "languages": {
+    "en": {
+      "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+      "licence": "CC BY 3.0",
+      "testUrl": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/main/data/english/test.jsonl",
+      "usableTestRows": 868,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "1d47becdd3c6ed8e92c2d4f49790756b976ad579a802323beec7039bd47e512b"
+    },
+    "fr": {
+      "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+      "licence": "CC BY 3.0",
+      "testUrl": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/main/data/french/test.jsonl",
+      "usableTestRows": 867,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "bd182f2bf0e69a6a4543fa0010d0ef4935872c3d6988079ead412c94ffb458be"
+    },
+    "de": {
+      "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+      "licence": "CC BY 3.0",
+      "testUrl": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/main/data/german/test.jsonl",
+      "usableTestRows": 815,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "ad66a5f56c2003c5efb194c7510a956509d4e604d716e615ab863235d7911cfb"
+    },
+    "es": {
+      "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+      "licence": "CC BY 3.0",
+      "testUrl": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/main/data/spanish/test.jsonl",
+      "usableTestRows": 870,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "84141d5d981ea556b66282db97ed8b51abb57bbd26c1fae31e4b2060d72e19cd"
+    },
+    "pcm": {
+      "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+      "licence": "CC BY 4.0",
+      "testUrl": "https://raw.githubusercontent.com/afrisenti-semeval/afrisent-semeval-2023/main/data/pcm/test.tsv",
+      "usableTestRows": 4154,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "6636476267ac675934bb41031f890397b7376bd86a084d558f64b0dce2626a9d"
+    },
+    "yo": {
+      "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+      "licence": "CC BY 4.0",
+      "testUrl": "https://raw.githubusercontent.com/afrisenti-semeval/afrisent-semeval-2023/main/data/yor/test.tsv",
+      "usableTestRows": 4515,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "de59e9df05757c17bd8fdfbb50fe1c2efdffd4e67b052429752c1d884bee70e3"
+    },
+    "ha": {
+      "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+      "licence": "CC BY 4.0",
+      "testUrl": "https://raw.githubusercontent.com/afrisenti-semeval/afrisent-semeval-2023/main/data/hau/test.tsv",
+      "usableTestRows": 5303,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "109c8ca2fe8cc089571bba60a50dd4015bad8747408573ab9da3a6cf98118c85"
+    },
+    "ig": {
+      "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+      "licence": "CC BY 4.0",
+      "testUrl": "https://raw.githubusercontent.com/afrisenti-semeval/afrisent-semeval-2023/main/data/ibo/test.tsv",
+      "usableTestRows": 3682,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "7ee92a1393bfff40593c91161fa2f73af78ea1a37f18b1630528902b5515a6c3"
+    },
+    "hi": {
+      "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+      "licence": "CC BY 3.0",
+      "testUrl": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/main/data/hindi/test.jsonl",
+      "usableTestRows": 811,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "73e9cde76ff64b6a971053261006aefd0212ca133d5b23d636bc26985ef25ff2"
+    },
+    "pt": {
+      "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+      "licence": "CC BY 3.0",
+      "testUrl": "https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual/resolve/main/data/portuguese/test.jsonl",
+      "usableTestRows": 866,
+      "items": 60,
+      "perLabel": {
+        "positive": 20,
+        "negative": 20,
+        "neutral": 20
+      },
+      "langidEvalRows": 100,
+      "sha256": "091fb29f2c0849e44465062dcaa66dc4233aa7eb57d82a1bdccfc2486b1841d3"
+    }
+  }
+}

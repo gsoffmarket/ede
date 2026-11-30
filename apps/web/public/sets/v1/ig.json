@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "ig",
+  "items": [
+    {
+      "id": "ig-608",
+      "text": "men na eti otiti chukwu gozie unu uwa di nma ka afia zuwa abeg",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 608
+      }
+    },
+    {
+      "id": "ig-1795",
+      "text": "egwu ogene for the kulture",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1795
+      }
+    },
+    {
+      "id": "ig-1649",
+      "text": "m gaemenwukwa ihe ndị oga like this",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1649
+      }
+    },
+    {
+      "id": "ig-2783",
+      "text": "ahịrịokwu nke ikpeazụ dara nnukwu ụda",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2783
+      }
+    },
+    {
+      "id": "ig-1785",
+      "text": "nna eji kwanu akpata a tụfuo e gote maybach",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1785
+      }
+    },
+    {
+      "id": "ig-3179",
+      "text": "nne ehn ike gwurru",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3179
+      }
+    },
+    {
+      "id": "ig-3021",
+      "text": "nezianu eze ndi nsogbu is complaining",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3021
+      }
+    },
+    {
+      "id": "ig-2894",
+      "text": "ima na anyi na enye nsogbu",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2894
+      }
+    },
+    {
+      "id": "ig-3098",
+      "text": "being naked is now girl power ndi nzuzu awon ọmọsàn tí ń kó póńpó báya rẹ̀",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3098
+      }
+    },
+    {
+      "id": "ig-1637",
+      "text": "oke soru ngwere ma mmiri mmiri ga ko ngwere mana oman ko oke",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1637
+      }
+    },
+    {
+      "id": "ig-1723",
+      "text": "onye na amaro is anyi so kwado",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1723
+      }
+    },
+    {
+      "id": "ig-965",
+      "text": "onye di ka gi onye di ka chukwu agu neche mba",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 965
+      }
+    },
+    {
+      "id": "ig-336",
+      "text": "nwa dibia adi anwu ka ofeke ikechukwu iga adi kechi maka echi adi agwu agwu gaa niru nwanne mmadu kwulu neziokwu ya gazie",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 336
+      }
+    },
+    {
+      "id": "ig-2847",
+      "text": "obi adịghị mma",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2847
+      }
+    },
+    {
+      "id": "ig-3058",
+      "text": "nwoke ahu bu onye iberibe",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3058
+      }
+    },
+    {
+      "id": "ig-2823",
+      "text": "hian nke a mgbagojuru m anya",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2823
+      }
+    },
+    {
+      "id": "ig-1282",
+      "text": "nwani biko mee ngwa ngwa",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1282
+      }
+    },
+    {
+      "id": "ig-901",
+      "text": "nna odi egwu daalu so",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 901
+      }
+    },
+    {
+      "id": "ig-3101",
+      "text": "ichie gbakwa oku",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3101
+      }
+    },
+    {
+      "id": "ig-1355",
+      "text": "ọnụ riwa la eriwa adigo committed",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1355
+      }
+    },
+    {
+      "id": "ig-3442",
+      "text": "i na atupulu onye na amaro ife na eme na anambra politics onu o ro ede ife na social media o wee malu ife n eme",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3442
+      }
+    },
+    {
+      "id": "ig-3310",
+      "text": "mechie ọnụ gi",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3310
+      }
+    },
+    {
+      "id": "ig-644",
+      "text": "omakazi ka nwanyi chukwu kere nubochi sunday",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 644
+      }
+    },
+    {
+      "id": "ig-1706",
+      "text": "malocclusion bụ nsogbu ezighi ezi nke nwere ike ibute nsogbu ahụike nke ọnụ ihe ọzọ ejiri mara ya bụ ezé ezé juru eju naagafe agafe naemebiga ihe ókè meghee emeghe ezé agaghị enwe ike ịrụ ọrụ dị mkpa ma ọ",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1706
+      }
+    },
+    {
+      "id": "ig-201",
+      "text": "a brother from a different mother chukwu gozie gi oga kossiture ibadan nigeria",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 201
+      }
+    },
+    {
+      "id": "ig-4",
+      "text": "she say make i come drink gulder njideka jide ka iji nwanyi oma",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4
+      }
+    },
+    {
+      "id": "ig-2513",
+      "text": "march nke galaga ka obu nke nabianu",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2513
+      }
+    },
+    {
+      "id": "ig-171",
+      "text": "where is the lie okwu gi kwu oto ka",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 171
+      }
+    },
+    {
+      "id": "ig-2049",
+      "text": "please which easterner hated ojukwu nwoke m kwukwaa nke ima",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2049
+      }
+    },
+    {
+      "id": "ig-2436",
+      "text": "oteela anyi matara naichoro ibu onye isi ala naijiria o dokwara anya mbo nile obj na ndi ozo gbara ma naagbakwa iji gbochie gi",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2436
+      }
+    },
+    {
+      "id": "ig-1280",
+      "text": "ugbua ka anyi naetete ura ndi akuku ala anyi ebe odida anyanwu bidoro ihe a kemgbe",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1280
+      }
+    },
+    {
+      "id": "ig-2381",
+      "text": "a dị m too loud bịa fụrụ your man o",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2381
+      }
+    },
+    {
+      "id": "ig-3140",
+      "text": "ndi bekee ga egbu mmadu",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3140
+      }
+    },
+    {
+      "id": "ig-1869",
+      "text": "np egwu m cc",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1869
+      }
+    },
+    {
+      "id": "ig-273",
+      "text": "dalụ nwannem eziokwu bụ ndụ",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 273
+      }
+    },
+    {
+      "id": "ig-724",
+      "text": "chineke nna bikonu zoputa m naka ndi ojooo",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 724
+      }
+    },
+    {
+      "id": "ig-2782",
+      "text": "nnaa gị na moe azogo ife before kedụzi ife menye gị udili ajọ obi a",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2782
+      }
+    },
+    {
+      "id": "ig-1427",
+      "text": "agụ nna ya mụrụ agụjiugo",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1427
+      }
+    },
+    {
+      "id": "ig-1896",
+      "text": "ndi ndewo nu mikel oke ọgọ unu kpọ anyi abia ala unu ngwa gwazie ndi yard unu",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1896
+      }
+    },
+    {
+      "id": "ig-771",
+      "text": "chineke no nenigwe udo",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 771
+      }
+    },
+    {
+      "id": "ig-2724",
+      "text": "màkà chi ọkwa nwanne dị na mba",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2724
+      }
+    },
+    {
+      "id": "ig-1753",
+      "text": "nne ihe na eme",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1753
+      }
+    },
+    {
+      "id": "ig-3674",
+      "text": "lmao gbafuo o bu oku",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3674
+      }
+    },
+    {
+      "id": "ig-3664",
+      "text": "ndị a likiri buhari ahụ ọ dịkwa ha isi ọ dịkwa ha mma",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3664
+      }
+    },
+    {
+      "id": "ig-2332",
+      "text": "ada hapụ nkwụ nnobiagbor ma ọ bụ ụdịmana ndị ụdị naakụ mmiri noge ekeresimesi",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2332
+      }
+    },
+    {
+      "id": "ig-1225",
+      "text": "ebe ana ekwu noria ezughi oke",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1225
+      }
+    },
+    {
+      "id": "ig-996",
+      "text": "nwoke m e chekwa m na ị bụ ezigbo mmadụ",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 996
+      }
+    },
+    {
+      "id": "ig-973",
+      "text": "philo ọ nweghị mmadụ ọzọ dịka gị chi gọzie gị na deemee na ihe niile ị mere na ụwa ije ọma it was a cold rainy but i never felt warmer love shining down than i do now mma anyi niile ji gị na",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 973
+      }
+    },
+    {
+      "id": "ig-2882",
+      "text": "ina anukwa akuko",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2882
+      }
+    },
+    {
+      "id": "ig-337",
+      "text": "dimkpa itaff tey oo kedu kwanu",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 337
+      }
+    },
+    {
+      "id": "ig-820",
+      "text": "palliative ụmụ nwa",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 820
+      }
+    },
+    {
+      "id": "ig-2787",
+      "text": "see you u followed the wrong account odi owu ite na sam kita adiro di mma obu na onwe nke e ji wete kam welu na gbati go di aru",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2787
+      }
+    },
+    {
+      "id": "ig-3632",
+      "text": "nne hapu ndi ara",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3632
+      }
+    },
+    {
+      "id": "ig-3072",
+      "text": "nigerian immigration bụ ndị mgbu ka fa ncha niile bụ",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3072
+      }
+    },
+    {
+      "id": "ig-1060",
+      "text": "happy birthday lalaotu chukwu gozie gi",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1060
+      }
+    },
+    {
+      "id": "ig-894",
+      "text": "hapi bday umunne abuoage wif grace",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 894
+      }
+    },
+    {
+      "id": "ig-721",
+      "text": "ezigbo nnaudo diri gi",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 721
+      }
+    },
+    {
+      "id": "ig-3258",
+      "text": "ibu nnoo ewu",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3258
+      }
+    },
+    {
+      "id": "ig-958",
+      "text": "amen gozikwaa gi o",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 958
+      }
+    },
+    {
+      "id": "ig-37",
+      "text": "daalu dede m o ga adiri anyi nile nma na afo ohuru a",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 37
+      }
+    }
+  ],
+  "stabilityIds": [
+    "ig-2724",
+    "ig-3140",
+    "ig-1355",
+    "ig-901",
+    "ig-965",
+    "ig-1753",
+    "ig-1896",
+    "ig-336",
+    "ig-1280",
+    "ig-1706",
+    "ig-2049",
+    "ig-2782",
+    "ig-273",
+    "ig-1637",
+    "ig-3258",
+    "ig-958",
+    "ig-337",
+    "ig-973",
+    "ig-201",
+    "ig-3179"
+  ],
+  "inboxIds": [
+    "ig-1060",
+    "ig-3674",
+    "ig-1795",
+    "ig-1427"
+  ]
+}

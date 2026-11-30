@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "pcm",
+  "items": [
+    {
+      "id": "pcm-2404",
+      "text": "somebody cannot even plan surprise for this one again small play i go don dey ka boroboro bi eye ibaka wan ti get mi",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2404
+      }
+    },
+    {
+      "id": "pcm-1506",
+      "text": "abeg with who dey play dis evening",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1506
+      }
+    },
+    {
+      "id": "pcm-459",
+      "text": "na so you sabi wetin time dey talk",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 459
+      }
+    },
+    {
+      "id": "pcm-3336",
+      "text": "i need new shoes for this place oooooo something should buy for me na im size",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3336
+      }
+    },
+    {
+      "id": "pcm-1081",
+      "text": "just try and shift her womb to the side wey twins dey",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1081
+      }
+    },
+    {
+      "id": "pcm-1299",
+      "text": "nengi na spec abeg",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1299
+      }
+    },
+    {
+      "id": "pcm-2992",
+      "text": "e don reach dangote turn now rules and regulations don comot evidence witnesses passport photographs unripe alligator pepper seeds milk from the left breast of a virgin mosquito oga sharrap",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2992
+      }
+    },
+    {
+      "id": "pcm-1129",
+      "text": "penissilin na pain reliever na",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1129
+      }
+    },
+    {
+      "id": "pcm-977",
+      "text": "if u are in a relationship with last born love dem cherish dem n advice dem because dos people no get sense",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 977
+      }
+    },
+    {
+      "id": "pcm-3959",
+      "text": "as for those wen want my waffi bros to comot d house na unah go pack unah load go",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3959
+      }
+    },
+    {
+      "id": "pcm-1478",
+      "text": "na when this man won talk e dey lower em mask",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1478
+      }
+    },
+    {
+      "id": "pcm-2126",
+      "text": "sing i no fit vex now baba don vex he no wan gree drop the album again life go just dey boring",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2126
+      }
+    },
+    {
+      "id": "pcm-45",
+      "text": "the fish wey get that tail na virgin",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 45
+      }
+    },
+    {
+      "id": "pcm-3369",
+      "text": "naija case be like man way fire dey him house and him carry water go dey quench the fire way dey him neighbour house",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3369
+      }
+    },
+    {
+      "id": "pcm-3855",
+      "text": "so a fine girl from this app messaged me we got talking i thought we were cool o my brothers and sisters na work i been wan chop it ended in gbas gbosguys how do you get girls on this app i need work book with examples pls",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3855
+      }
+    },
+    {
+      "id": "pcm-2905",
+      "text": "am not even sure of what will kill someone again corona dey outside hunger dey inside konji dey inside inside‍",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2905
+      }
+    },
+    {
+      "id": "pcm-1280",
+      "text": "today mark our th year in marriage we still dey carry go nobody waka na till the end of the world thank you for your prayers cheers gra benin cityedo state",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1280
+      }
+    },
+    {
+      "id": "pcm-987",
+      "text": "who dey go abroad for dream nor dey do wahala of visa",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 987
+      }
+    },
+    {
+      "id": "pcm-564",
+      "text": "e funny die cus the same thing wey you talk sey una dey cool and allna so e be me sef",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 564
+      }
+    },
+    {
+      "id": "pcm-865",
+      "text": "you know this white folks em fit don create taser for pussy like that we never can tell this one might be one e go jus do dem giz giz",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 865
+      }
+    },
+    {
+      "id": "pcm-3042",
+      "text": "if e come fast wahala dy be that naa",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3042
+      }
+    },
+    {
+      "id": "pcm-145",
+      "text": "arnold don dey curse o arnold na actor sha amvca awaits him",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 145
+      }
+    },
+    {
+      "id": "pcm-2665",
+      "text": "na person pikin yansh dem dey slap like that olorun",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2665
+      }
+    },
+    {
+      "id": "pcm-3544",
+      "text": "nipples be like belly buttons to south american girlsdem no care if you dey see am sef",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3544
+      }
+    },
+    {
+      "id": "pcm-1883",
+      "text": "imagine recommending books for sammy na me fuck up person wey dem use novel swear for",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1883
+      }
+    },
+    {
+      "id": "pcm-165",
+      "text": "it is all these kain shot shooting that we want this las las it wee na end in picking a date for weddingthen you wee na start sourcing for souvenirs you should remember thats",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 165
+      }
+    },
+    {
+      "id": "pcm-3849",
+      "text": "e be like say dem dey cook us inside oven",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3849
+      }
+    },
+    {
+      "id": "pcm-373",
+      "text": "legendary hustler wedding work na the work wey we dey do let me handle your event be",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 373
+      }
+    },
+    {
+      "id": "pcm-1822",
+      "text": "ebs still dey",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1822
+      }
+    },
+    {
+      "id": "pcm-562",
+      "text": "una geng wey sabi mix",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 562
+      }
+    },
+    {
+      "id": "pcm-2023",
+      "text": "lmao na dem dey break my heart sadly",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2023
+      }
+    },
+    {
+      "id": "pcm-3216",
+      "text": "its not funny oo dem don remove the transformer sef carry am go",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3216
+      }
+    },
+    {
+      "id": "pcm-2107",
+      "text": "na wa ooo awon feminist ti de una go dey alright people that are mad",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2107
+      }
+    },
+    {
+      "id": "pcm-1111",
+      "text": "bros abeg na that wey sabi dance don join our team so",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1111
+      }
+    },
+    {
+      "id": "pcm-475",
+      "text": "las las i don sabi toast girl hey girl does your mum sell okro cus you draw my attention",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 475
+      }
+    },
+    {
+      "id": "pcm-631",
+      "text": "but honestly the hype on this virus is too much more than the virus itself but guess what im a nigerian im safe i survived ebola i survived lassar ill survive corona too the same speed wey e use come na im e go use go no world is ending",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 631
+      }
+    },
+    {
+      "id": "pcm-3945",
+      "text": "how dem take fit na beauty to deciv tobi",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3945
+      }
+    },
+    {
+      "id": "pcm-476",
+      "text": "pls when is it gonna be my turn i need to get food stuffs for my parents pls na beg i dey beg first bank ezechukwu paschal c",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 476
+      }
+    },
+    {
+      "id": "pcm-2198",
+      "text": "oni iwo omo funsho yi lara gan oo naso dem vex you reach",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2198
+      }
+    },
+    {
+      "id": "pcm-2851",
+      "text": "wetin dey happen make rose dey calm down",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2851
+      }
+    },
+    {
+      "id": "pcm-1344",
+      "text": "based on logistics na we dey woooosh tonyt oooo",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1344
+      }
+    },
+    {
+      "id": "pcm-463",
+      "text": "frosh sturvs see as pesin pikin fine pass two pipo",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 463
+      }
+    },
+    {
+      "id": "pcm-1854",
+      "text": "be like that thing wey dem dey use kill fly with electric shock",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1854
+      }
+    },
+    {
+      "id": "pcm-1630",
+      "text": "season finale episode wetin dey a blitz of political analysis please listen retweet and share to expand our reach soundcloud podcasts",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1630
+      }
+    },
+    {
+      "id": "pcm-1557",
+      "text": "we dey play dorobucci by ontop wit",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1557
+      }
+    },
+    {
+      "id": "pcm-1645",
+      "text": "hey babe na who dey run am",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1645
+      }
+    },
+    {
+      "id": "pcm-1668",
+      "text": "wetin i dey do na to spill am inside plastic apply small heat for like min or less then rub on where you wan use am leave it till it dries of then use a moist cloth to slowly wipe and youd see magic",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1668
+      }
+    },
+    {
+      "id": "pcm-1519",
+      "text": "lol he say na winning mentality for draw wey una manage get oo",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1519
+      }
+    },
+    {
+      "id": "pcm-1750",
+      "text": "hannadon comot asin new seasonmake una de update person",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1750
+      }
+    },
+    {
+      "id": "pcm-1441",
+      "text": "bros na so e dey be for here o lol",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1441
+      }
+    },
+    {
+      "id": "pcm-1437",
+      "text": "alomo company don dey naija na",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1437
+      }
+    },
+    {
+      "id": "pcm-1634",
+      "text": "na im na",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1634
+      }
+    },
+    {
+      "id": "pcm-1403",
+      "text": "u sef de look",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1403
+      }
+    },
+    {
+      "id": "pcm-1709",
+      "text": "omo na who popo catch na him b criminal",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1709
+      }
+    },
+    {
+      "id": "pcm-1423",
+      "text": "shey na wey dey here",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1423
+      }
+    },
+    {
+      "id": "pcm-1733",
+      "text": "na una dey fly come benin airport",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1733
+      }
+    },
+    {
+      "id": "pcm-1589",
+      "text": "oga de ask questions about age you comot tomorrow na your mind go de boss",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1589
+      }
+    },
+    {
+      "id": "pcm-1469",
+      "text": "hmmm apart from me who else never faint since dem born am hmmm how does it feel rt lets know awa sef",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1469
+      }
+    },
+    {
+      "id": "pcm-1631",
+      "text": "u fit get starlet for k na",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1631
+      }
+    },
+    {
+      "id": "pcm-1635",
+      "text": "anyone with like million wey e no dey use will give you back in",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1635
+      }
+    }
+  ],
+  "stabilityIds": [
+    "pcm-1344",
+    "pcm-2107",
+    "pcm-865",
+    "pcm-987",
+    "pcm-2126",
+    "pcm-463",
+    "pcm-2198",
+    "pcm-45",
+    "pcm-2023",
+    "pcm-3544",
+    "pcm-1822",
+    "pcm-3945",
+    "pcm-475",
+    "pcm-3959",
+    "pcm-1469",
+    "pcm-1631",
+    "pcm-1441",
+    "pcm-1519",
+    "pcm-1883",
+    "pcm-1299"
+  ],
+  "inboxIds": [
+    "pcm-476",
+    "pcm-1854",
+    "pcm-1506",
+    "pcm-1423"
+  ]
+}

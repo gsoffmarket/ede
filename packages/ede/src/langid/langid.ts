@@ -10,8 +10,8 @@
  * from its lexicon (weak, weight 1). Lexicons are built from dataset train
  * splits only, so the published accuracy on held-out test rows is honest.
  */
-import type { LangCode, MeasuredLang } from '../languages';
-import { MEASURED_LANGS } from '../languages';
+import type { LangCode, MeasuredLang } from '../languages.ts';
+import { MEASURED_LANGS } from '../languages.ts';
 
 /** LangResult is the identified language with its confidence and origin. */
 export interface LangResult {
@@ -31,12 +31,14 @@ const PIDGIN_ONLY_HITS_MIN = 2;
 
 // Characters whose presence points at a language. Yorùbá and Igbo share
 // `ọ`; both score and the lexicon decides. French and Portuguese share `ç`.
+// Grave accents on à and è are left out of French: Yorùbá tone marks use
+// them constantly, while ì and ò with a grave are Yorùbá only.
 const CHAR_EVIDENCE: Partial<Record<MeasuredLang, RegExp>> = {
   ha: /[ɓɗƙƴ]|ʼy/gu,
-  yo: /[ẹọṣńǹḿ]|[ẹọ][̀́]/gu,
+  yo: /[ẹọṣńǹḿìò]|[ẹọ][̀́]/gu,
   ig: /[ụịọṅ]/gu,
   pt: /[ãõ]/gu,
-  fr: /[êèàùçœ]/gu,
+  fr: /[êçœ]/gu,
   de: /[ßäöü]/gu,
   es: /[ñ¿¡]/gu,
 };
@@ -83,6 +85,14 @@ export function identifyRules(text: string, lexicons: Lexicons): LangResult {
   const runnerUp = Math.max(...MEASURED_LANGS.filter((c) => c !== top).map((c) => scores[c]));
   const confidence = runnerUp === 0 ? 1 : scores[top] / (scores[top] + runnerUp);
   return { code: top, confidence, source: 'rules' };
+}
+
+/**
+ * tokens returns the normalised word tokens language ID scores. The lexicon
+ * builder uses the same function so lexicon words match at runtime.
+ */
+export function tokens(text: string): string[] {
+  return tokenise(normalise(text));
 }
 
 function normalise(text: string): string {

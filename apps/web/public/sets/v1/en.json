@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "en",
+  "items": [
+    {
+      "id": "en-46",
+      "text": "I'm crying over Richard and Leonard Cohen 😭😭😭 #GilmoreGirlsRevival",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 46
+      }
+    },
+    {
+      "id": "en-549",
+      "text": "@user So they seem to assume same posture as hardline rightists re:minorities: This bloc will never change, they're not really American",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 549
+      }
+    },
+    {
+      "id": "en-379",
+      "text": "@user aint in support with Israel nor Palestine! Hope this fire is settled soon & there's no more massacre in #Palestine either...",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 379
+      }
+    },
+    {
+      "id": "en-42",
+      "text": "@user Coward... well... why doesn't Poroshenko or Avakov or Saakasjvili travel to Crimea?",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 42
+      }
+    },
+    {
+      "id": "en-165",
+      "text": "📷 “Cuba sends physicians all over the world. The U.S. responds with an embargo.” Via USSR 2.0",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 165
+      }
+    },
+    {
+      "id": "en-520",
+      "text": "#Tesla Motors (TSLA) Model S Price Rise While #ElonMusk Says Trump Presidency Won’t Affect Company’s Finances",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 520
+      }
+    },
+    {
+      "id": "en-125",
+      "text": "Ashley Graham, Tami Roman + More Reveal Which Diva They're Most Excited To See",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 125
+      }
+    },
+    {
+      "id": "en-37",
+      "text": "Used Google earth with a VR headset and #jeez",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 37
+      }
+    },
+    {
+      "id": "en-445",
+      "text": "NGO calls for 'safe exits' for Mosul's trapped ciivlians #ISIS",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 445
+      }
+    },
+    {
+      "id": "en-436",
+      "text": "Not too late to enjoy #thanksgiving! Buy your fave #sextoys @ using discount coupon codes @user",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 436
+      }
+    },
+    {
+      "id": "en-710",
+      "text": "4. Kirk 3. Mrs. Kim 2. Emily 1. Michel #GilmoreGirlsTop4 and I'll throw in Sookie for good measure too as my #5",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 710
+      }
+    },
+    {
+      "id": "en-24",
+      "text": "@user @user @user Why is it that today society is casually comfortable about being pubicly distasteful?#deplorables",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 24
+      }
+    },
+    {
+      "id": "en-31",
+      "text": "cause like euthanasia get it? lmaooo",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 31
+      }
+    },
+    {
+      "id": "en-536",
+      "text": "@user Just caught up on #ThisIsUs. You were outstanding 👏🏼👏🏼👏🏼👏🏼 #Heartstrings😥",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 536
+      }
+    },
+    {
+      "id": "en-815",
+      "text": ".@UC_ArtSci Prof Chris Bachelder a #NBAwards finalist for novel dubbed \"comic masterpiece.\"",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 815
+      }
+    },
+    {
+      "id": "en-690",
+      "text": "This is what Oligarchy looks like. Democracy is dead and @user under Obama/Clinton(s)/Pelosi/Reid killed it.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 690
+      }
+    },
+    {
+      "id": "en-210",
+      "text": "Ask who wants new stuff and stop making it. Self serve check outs? NO! Self driving cars? NO. Mass unemployment? NO. Who benefits? #auspol",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 210
+      }
+    },
+    {
+      "id": "en-708",
+      "text": "Seems we can only count on them for tax cuts for the rich, gutting medicare, SSA, policies against women, LGBT, vot…",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 708
+      }
+    },
+    {
+      "id": "en-626",
+      "text": "I just want the semester to be over so I can watch Westworld and Insecure without guilt",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 626
+      }
+    },
+    {
+      "id": "en-215",
+      "text": "it's a bob dylan kinda night 🎧",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 215
+      }
+    },
+    {
+      "id": "en-526",
+      "text": "How in order to take ill an anent crinkle dash social security revive?: crIXQ",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 526
+      }
+    },
+    {
+      "id": "en-667",
+      "text": "Who does Ben Carson get his Xanax from? Asking for a friend.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 667
+      }
+    },
+    {
+      "id": "en-603",
+      "text": "#Angular is completely lost. They keep throwing out new versions. Versioning all over the place. They are hiding something. BAD HOMBRES",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 603
+      }
+    },
+    {
+      "id": "en-489",
+      "text": "@user @user To be honest, I don't even know where you Alt-Rightists get your swagger from, you got treated like bitches.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 489
+      }
+    },
+    {
+      "id": "en-798",
+      "text": "Trump supporters always think they're so cute calling themselves deplorables. So annoying lol",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 798
+      }
+    },
+    {
+      "id": "en-781",
+      "text": "yes, but see how Marine Le Pen made sure it was all color coded, as in, blonde?",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 781
+      }
+    },
+    {
+      "id": "en-474",
+      "text": "*white supremacists have ن in their bios*twitter: racists hate muslims because they're sad about how christians are treated in the ME",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 474
+      }
+    },
+    {
+      "id": "en-213",
+      "text": "Nov 19????.Busted !! WIKILEAKS anti TRUMP PROTESTS SponsorS BY HILLARY AND GEORGE...",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 213
+      }
+    },
+    {
+      "id": "en-730",
+      "text": "@user @user @user @user You do realize he lost the popular vote by 2 million. Most of that red is land.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 730
+      }
+    },
+    {
+      "id": "en-772",
+      "text": "@user MUHAMMAD BABAR ALI Howdy I invite you to this particular porn cam free sign up Click on my profile.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 772
+      }
+    },
+    {
+      "id": "en-686",
+      "text": "Since I wasn't here for thanksgiving, here's what I'm thankful for. I love you guys more than you'll ever know",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 686
+      }
+    },
+    {
+      "id": "en-21",
+      "text": "@user Everyone's thinking far too short-termed. When all fossil fuels run out with no substitutes, then the crisis will come.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 21
+      }
+    },
+    {
+      "id": "en-813",
+      "text": "Yeah, and I for one am already fed up with Trump, and his cabinet!",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 813
+      }
+    },
+    {
+      "id": "en-449",
+      "text": "@user @user I learned Basket Weaving for my deplorables.And I love a good mani/pedi & couples massage with you, handsome 😘",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 449
+      }
+    },
+    {
+      "id": "en-544",
+      "text": "@user @user @user @user 👇👍👍How Steve Bannon Sees The Entire World via @user @user",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 544
+      }
+    },
+    {
+      "id": "en-477",
+      "text": "Fuck my vegetarianism cause McChickens are literally crack",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 477
+      }
+    },
+    {
+      "id": "en-487",
+      "text": "I have four priorities. Give back to the French their sovereignty over ... #MarineLePen #quotes",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 487
+      }
+    },
+    {
+      "id": "en-592",
+      "text": "#Aleppo slaughter: #Russia #Assad guilty of bombing civilians, world guilty of doing nothing #UN #POTUS #EU @user",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 592
+      }
+    },
+    {
+      "id": "en-525",
+      "text": "SOMEONE SEND ME STATS ON ACCIDENT RATES OF SELF DRIVING CARS BC IM LOSING IT OVER HERE. SOS HELP PLEASE, ELON MUSK HAS FORSAKEN ME.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 525
+      }
+    },
+    {
+      "id": "en-413",
+      "text": "@user @user The team plays at a different level when you are in the game. It's great that you're back. Happy thanksgiving.",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 413
+      }
+    },
+    {
+      "id": "en-607",
+      "text": "@user @user @user @user 2018 may see the MOST ACTIVE Democratic primaries with more challenges than ever before.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 607
+      }
+    },
+    {
+      "id": "en-571",
+      "text": "MRC/YouGov Poll: Most Voters Saw, Rejected News #MediaBiashttps://t.co/toE24D1NlO #msm #tcot #uniteblue #maga #msmbias #p2 #liberalmedia",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 571
+      }
+    },
+    {
+      "id": "en-543",
+      "text": ".@ABC Pelosi looks like she has a Shop-Vac up her a-s.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 543
+      }
+    },
+    {
+      "id": "en-371",
+      "text": "The cast is onstage and sounding great! #BeautyandtheBeast opens next week! For tickets and more visit",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 371
+      }
+    },
+    {
+      "id": "en-576",
+      "text": "Which altogether uncommonly wants so as to go through the candor regarding needful trafficking robots: oEJe",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 576
+      }
+    },
+    {
+      "id": "en-832",
+      "text": "@user China has setup a Ukrainian-Chinese business association. It is also known that Mr. Poroshenko has dealing w/ the Communists.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 832
+      }
+    },
+    {
+      "id": "en-426",
+      "text": "@user It is racist to say voter id amounts to suppression. Minorities can get IDs just as easily as anyone else.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 426
+      }
+    },
+    {
+      "id": "en-406",
+      "text": "#Microsoft has become an active member of the open source community from #cloudcomputing to #networking to gaming. …",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 406
+      }
+    },
+    {
+      "id": "en-425",
+      "text": "@user @user I'm sure you understand how powerful his words can be, especially with some of his supporters.",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 425
+      }
+    },
+    {
+      "id": "en-397",
+      "text": "@user doesn't she know the whole DAPL protest was just to prevent it going on sacred land?? Not to protest fossil fuels",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 397
+      }
+    },
+    {
+      "id": "en-473",
+      "text": "Watching #thankyouobama on @user this @user 'u make me wanna' remix using that sweet sable 'old times sake' beat was 🔥🔥🔥very unexpected",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 473
+      }
+    },
+    {
+      "id": "en-171",
+      "text": "The shruggers are all white supremacists.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 171
+      }
+    },
+    {
+      "id": "en-608",
+      "text": "We just tried @user #VR in our @user and loved everything about it!https://t.co/TbrBW2fwx6",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 608
+      }
+    },
+    {
+      "id": "en-80",
+      "text": "Powerful words on sport and life. Full transcript of Tony Romo's statement:",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 80
+      }
+    },
+    {
+      "id": "en-152",
+      "text": "Good enough for me. He told her to concede. And I thought. That is rushing it a bit. Same with Gore. Dems have to g…",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 152
+      }
+    },
+    {
+      "id": "en-797",
+      "text": "Ludicrous road trip: Tesla Model S P90D from London to Berlin #Tesla #Models #car #Automotive #cars #Autos",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 797
+      }
+    },
+    {
+      "id": "en-401",
+      "text": "@user I hope they keep Pelosi so it's business as usual",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 401
+      }
+    },
+    {
+      "id": "en-311",
+      "text": "Black people are so dope #ThankYouObama #BET",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 311
+      }
+    },
+    {
+      "id": "en-776",
+      "text": "Exactly what we need. Thank you president elect... @user @user @user @user",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 776
+      }
+    },
+    {
+      "id": "en-5",
+      "text": "i'm not even catholic, but pope francis is my dude. like i just need him to hug me and tell me everything is okay.",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 5
+      }
+    }
+  ],
+  "stabilityIds": [
+    "en-607",
+    "en-813",
+    "en-215",
+    "en-708",
+    "en-24",
+    "en-571",
+    "en-525",
+    "en-31",
+    "en-686",
+    "en-489",
+    "en-730",
+    "en-487",
+    "en-544",
+    "en-436",
+    "en-311",
+    "en-776",
+    "en-397",
+    "en-406",
+    "en-798",
+    "en-520"
+  ],
+  "inboxIds": [
+    "en-152",
+    "en-543",
+    "en-592",
+    "en-549"
+  ]
+}
