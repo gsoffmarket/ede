@@ -425,8 +425,11 @@ a {
   }
 }
 
-/* Narrow screens: one-row header, pages in the sheet. */
-@media (max-width: 860px) {
+/*
+ * Below 1000px the six-page track, device chip and GitHub button no longer
+ * fit on one row, so the pages move into the sheet.
+ */
+@media (max-width: 1000px) {
   .topbar {
     grid-template-columns: 1fr auto;
     padding: var(--space-8) var(--space-16);
@@ -1125,6 +1128,77 @@ a {
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
+}
+
+/* Docs: a contents list beside the reference, stacked on phones. */
+
+.docs {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-48);
+  align-items: start;
+}
+
+.docs__toc {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: var(--space-12);
+}
+
+.docs__toc ul {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs__body {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.docs__body section {
+  scroll-margin-top: 96px;
+}
+
+.docs__api {
+  display: grid;
+  margin: 0;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.docs__api > div {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16);
+}
+
+.docs__api > div + div {
+  border-top: var(--border);
+}
+
+.docs__api dt code {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.docs__api dd {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  .docs__toc {
+    position: static;
+  }
 }
 
 /* Device checklist marks. */

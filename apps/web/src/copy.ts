@@ -7,6 +7,7 @@ export const copy = {
     inbox: 'Inbox',
     coverage: 'Coverage',
     install: 'Add to your app',
+    docs: 'Docs',
     data: 'Data',
     device: 'Device',
     label: 'Main',
@@ -199,6 +200,142 @@ export const copy = {
     parameter: 'Parameter',
     defaultValue: 'Default',
     meaning: 'Meaning',
+  },
+  docs: {
+    title: 'Ede docs',
+    intro:
+      'How Ede decides where each request runs, what it measures, and the API you call. To set it up, start with',
+    toc: 'On this page',
+    routingTitle: 'How a request is routed',
+    routingIntro:
+      'Ede checks these rules in order and the first one that matches decides. Every route carries its reason code and a one-line reason the user can read.',
+    condition: 'When',
+    route: 'Route',
+    reason: 'Reason code',
+    // Checklist: these rows mirror decide() in packages/ede/src/decide.ts.
+    // If the rule order or a reason code changes there, update them here.
+    rules: [
+      ['Private mode is on and Gemini Nano is ready', 'This device only', 'PRIVATE_MODE'],
+      ['Private mode is on and Gemini Nano is not ready', 'Not run', 'PRIVATE_MODE_NO_NANO'],
+      ['The browser has no Prompt API', 'Cloud', 'NO_ON_DEVICE_API'],
+      [
+        'Gemini Nano is unavailable, not downloaded or still downloading',
+        'Cloud',
+        'NANO_UNAVAILABLE, NANO_DOWNLOADABLE, NANO_DOWNLOADING',
+      ],
+      ['The browser is offline', 'On-device', 'OFFLINE'],
+      [
+        'Language ID is unsure of the language',
+        'ede_unknown_language_route (cloud by default)',
+        'LANGUAGE_UNCERTAIN',
+      ],
+      [
+        'The language has too few answers from either model',
+        'ede_unmeasured_policy (on-device only for languages Chrome tests, by default)',
+        'NOT_MEASURED_TESTED, NOT_MEASURED_UNTESTED',
+      ],
+      ['Nano clears the bar', 'On-device', 'MEASURED_OK'],
+      ['Nano misses the bar', 'Cloud', 'MEASURED_BELOW_BAR'],
+    ],
+    barTitle: 'The bar Nano has to clear',
+    bar: (minLower: string, maxGap: string, minN: number) =>
+      `A measured language stays on the device when the lower end of Nano's 95% Wilson interval is at least ${minLower} and Nano trails the cloud model by at most ${maxGap} points, with at least ${minN} answers from each model. The interval keeps a lucky small sample from passing.`,
+    barConfig:
+      'All three numbers live in Remote Config, so you can raise or lower the bar and routes change on the next fetch, with no redeploy. The parameters are listed on Add to your app.',
+    apiTitle: 'API',
+    apiIntro:
+      'Everything is exported from @ede/core. Create one Ede for each AI feature in your app.',
+    api: [
+      [
+        'new Ede({ ai, firestore, auth, feature, cloudModel, setVersion, cloudPerMinute })',
+        'Builds the on-device and cloud models for one feature. cloudPerMinute spaces cloud calls so they stay under your project quota.',
+      ],
+      [
+        'configure(await loadConfig(remoteConfig))',
+        'Applies the bar and the trusted-measurer list from Remote Config.',
+      ],
+      [
+        'watchRuns(onChange, onError)',
+        'Listens to stored measurements so routes follow new results. Returns an unsubscribe function.',
+      ],
+      [
+        'route(text, privacy?)',
+        'Returns where text would run and why, without running it. Use it to show the route before sending.',
+      ],
+      [
+        'run(text, origin, privacy?)',
+        'Routes text, runs it on the chosen model and records the route. Returns the label, the decision, the inference source and the latency.',
+      ],
+      [
+        'prepareDevice(onProgress?)',
+        'Starts the Gemini Nano download. Chrome only allows it from a user gesture, so call it from a click and do not wait for it before routing.',
+      ],
+      [
+        'measure(options)',
+        'Scores Nano and the cloud model on labelled items, language by language, and stores each language as soon as it finishes.',
+      ],
+      [
+        'compare(text)',
+        'Runs text on both models with no routing, to show the two answers side by side.',
+      ],
+      [
+        'coverage(scope)',
+        "Returns the pooled results per language, for every device ('all') or this one ('device').",
+      ],
+      ['identify(text)', 'Returns the language of text and the confidence, using on-device rules.'],
+      [
+        'device, subscribe(listener), refreshDevice()',
+        'The on-device model state, and a way to hear when it changes.',
+      ],
+    ],
+    measureTitle: 'How measuring works',
+    measure: [
+      'Both models get the same prompt and the same enum schema: responseConstraint on the device, responseSchema in the cloud.',
+      'The Nano half runs with ONLY_ON_DEVICE and the cloud half with ONLY_IN_CLOUD. The halves never overlap.',
+      'Answers are scored in code against labels written by native speakers. No model grades another.',
+      'Ede counts requests to the AI Logic endpoint during the Nano half. A Nano run that made any is not stored, and Firestore rules reject it.',
+      'Rate limits and network errors are retried and never scored as wrong answers.',
+      "Results pool across devices per Chrome major version, because the on-device model changes with Chrome. When ede_trusted_uids is set, only those measurers' runs move routes.",
+    ],
+    featureTitle: 'Your own feature',
+    featureIntro:
+      'Ede ships with sentiment. Any single-turn feature with a fixed set of answers works: pass a FeatureSpec with these fields, and labelled items to measure it with.',
+    field: 'Field',
+    purpose: 'Purpose',
+    feature: [
+      [
+        'id, version',
+        'Name the feature. Changing the prompt or schema needs a new version, which starts fresh coverage.',
+      ],
+      ['labels', 'The answers the model may give.'],
+      ['buildPrompt(text)', 'The prompt both models receive.'],
+      ['schema', 'The enum schema both models answer with.'],
+      ['parse(raw)', 'Turns a reply into a label, or null when it is not one.'],
+    ],
+    errorsTitle: 'Error codes',
+    code: 'Code',
+    meaning: 'Meaning',
+    errors: [
+      ['NANO_NOT_READY', 'Gemini Nano was not available when a device-only call was about to run.'],
+      ['NANO_LANGUAGE_REFUSED', 'Gemini Nano refused the input language.'],
+      ['PARSE_FAILED', 'The reply was not one of the labels.'],
+      ['CLOUD_RATE_LIMITED', 'The cloud model returned HTTP 429.'],
+      ['APP_CHECK_FAILED', 'App Check could not verify the page, so cloud calls are blocked.'],
+      ['NETWORK', 'The cloud model could not be reached.'],
+      ['PRIVATE_MODE_EGRESS', 'A request left the device while Private mode was on.'],
+      [
+        'EGRESS_DURING_DEVICE_RUN',
+        'A request left the device during the Nano half of a measurement.',
+      ],
+      ['ABORTED', 'The measurement was stopped.'],
+      ['UNKNOWN', 'Any other failure.'],
+    ],
+    moreTitle: 'Further reading',
+    more: [
+      ['Architecture', 'docs/architecture.md'],
+      ['How measuring works, with the platform checks', 'docs/measuring.md'],
+      ['README and measured results', 'README.md'],
+    ],
   },
   data: {
     title: 'The messages Ede measures with',

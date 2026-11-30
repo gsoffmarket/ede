@@ -8,6 +8,7 @@ const PAGES = [
   ['/', copy.nav.inbox],
   ['/coverage', copy.nav.coverage],
   ['/install', copy.nav.install],
+  ['/docs', copy.nav.docs],
   ['/data', copy.nav.data],
   ['/device', copy.nav.device],
 ] as const;

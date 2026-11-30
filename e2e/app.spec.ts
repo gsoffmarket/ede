@@ -27,6 +27,7 @@ const pages = [
   ['/', 'Gemini Nano is tested in 5 languages. Your users write in more.'],
   ['/coverage', 'Where Gemini Nano holds up'],
   ['/install', 'Add Ede to your Firebase AI Logic app'],
+  ['/docs', 'Ede docs'],
   ['/data', 'The messages Ede measures with'],
   ['/device', 'Can this computer run Gemini Nano?'],
 ] as const;
@@ -100,6 +101,19 @@ test('navigates between pages without a reload and marks the current page', asyn
   await expect(
     page.getByRole('banner').getByRole('navigation').getByRole('link', { name: 'Coverage' }),
   ).toHaveAttribute('aria-current', 'page');
+});
+
+test('docs state the routing bar the code applies and link each section', async ({ page }) => {
+  await page.goto('/docs');
+  await expect(page.locator('#bar')).toContainText(
+    "lower end of Nano's 95% Wilson interval is at least 0.45 and Nano trails the cloud model by at most 10 points, with at least 30 answers",
+  );
+  await page
+    .getByRole('navigation', { name: 'On this page' })
+    .getByRole('link', { name: 'Error codes' })
+    .click();
+  await expect(page).toHaveURL(/\/docs#errors$/);
+  await expect(page.getByRole('heading', { name: 'Error codes' })).toBeInViewport();
 });
 
 test('unknown paths show the not-found page', async ({ page }) => {
