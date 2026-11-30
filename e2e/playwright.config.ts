@@ -8,7 +8,9 @@ export default defineConfig({
   testDir: '.',
   timeout: 30_000,
   retries: 0,
-  use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4319' },
+  // Reduced motion stops the marquee and transitions, so axe never measures
+  // contrast on an element caught mid-animation.
+  use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4319', reducedMotion: 'reduce' },
   webServer: {
     command: 'pnpm --filter @ede/web exec vite preview --port 4319 --strictPort --bypass-lock',
     url: 'http://localhost:4319',
