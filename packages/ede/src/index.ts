@@ -1,4 +1,4 @@
-export { Ede, type EdeOptions, type Origin, type RunResult } from './ede';
+export { Ede, type EdeOptions, type Origin, type RunResult } from './ede.ts';
 export {
   decide,
   DEFAULT_THRESHOLDS,
@@ -10,16 +10,16 @@ export {
   type ReasonCode,
   type Route,
   type Thresholds,
-} from './decide';
-export { mapError, type ErrorCode } from './errors';
-export type { FeatureSpec } from './feature';
-export { sentiment, type SentimentLabel } from './features/sentiment';
-export { identifyRules, type LangResult } from './langid/langid';
+} from './decide.ts';
+export { mapError, type ErrorCode } from './errors.ts';
+export type { FeatureSpec } from './feature.ts';
+export { sentiment, type SentimentLabel } from './features/sentiment.ts';
+export { identifyRules, type LangResult } from './langid/langid.ts';
 export {
   CHROME_TESTED,
   LANG_NAMES,
   MEASURED_LANGS,
   type LangCode,
   type MeasuredLang,
-} from './languages';
-export { wilson, type Acc } from './stats';
+} from './languages.ts';
+export { wilson, type Acc } from './stats.ts';

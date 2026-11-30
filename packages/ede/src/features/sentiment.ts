@@ -1,5 +1,5 @@
 import { Schema } from 'firebase/ai';
-import type { FeatureSpec } from '../feature';
+import type { FeatureSpec } from '../feature.ts';
 
 const LABELS = ['positive', 'negative', 'neutral'] as const;
 

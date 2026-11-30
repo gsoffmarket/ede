@@ -5,9 +5,9 @@
  * line shown to the user is generated from the same Decision object the
  * code acts on, so the explanation can never drift from the behaviour.
  */
-import type { LangResult } from './langid/langid';
-import { CHROME_TESTED, LANG_NAMES } from './languages';
-import type { Acc } from './stats';
+import type { LangResult } from './langid/langid.ts';
+import { CHROME_TESTED, LANG_NAMES } from './languages.ts';
+import type { Acc } from './stats.ts';
 
 /** Route is where a request runs; `blocked` means it does not run. */
 export type Route = 'device' | 'cloud' | 'device_only' | 'blocked';

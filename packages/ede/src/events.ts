@@ -1,8 +1,8 @@
 import type { Auth } from 'firebase/auth';
 import { collection, doc, serverTimestamp, writeBatch, type Firestore } from 'firebase/firestore';
-import type { ReasonCode, Route } from './decide';
-import type { ErrorCode } from './errors';
-import type { LangResult } from './langid/langid';
+import type { ReasonCode, Route } from './decide.ts';
+import type { ErrorCode } from './errors.ts';
+import type { LangResult } from './langid/langid.ts';
 
 /**
  * RouteEvent is one routed call as recorded in Firestore. It never holds

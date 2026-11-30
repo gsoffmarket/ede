@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSentimentPrompt, parseSentiment } from '../src/features/sentiment';
+import { buildSentimentPrompt, parseSentiment } from '../src/features/sentiment.ts';
 
 describe('parseSentiment', () => {
   it.each([

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { wilson } from '../src/stats';
+import { wilson } from '../src/stats.ts';
 
 // Independent check: the Wilson bounds are the roots of
 // (n + z²)p² − (2c + z²)p + c²/n = 0, solved here with the quadratic formula.

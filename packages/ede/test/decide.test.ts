@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_THRESHOLDS, decide, type DecideInput, type LangStats } from '../src/decide';
-import { wilson } from '../src/stats';
+import { DEFAULT_THRESHOLDS, decide, type DecideInput, type LangStats } from '../src/decide.ts';
+import { wilson } from '../src/stats.ts';
 
 const yoruba = { code: 'yo', confidence: 0.94, source: 'rules' } as const;
 const english = { code: 'en', confidence: 0.9, source: 'rules' } as const;

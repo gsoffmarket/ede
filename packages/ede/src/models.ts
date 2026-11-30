@@ -1,6 +1,6 @@
 import { getGenerativeModel, InferenceMode, type AI, type GenerativeModel } from 'firebase/ai';
-import { nanoCreateOptions } from './device';
-import type { FeatureSpec } from './feature';
+import { nanoCreateOptions } from './device.ts';
+import type { FeatureSpec } from './feature.ts';
 
 /**
  * Models holds one GenerativeModel per inference mode, all configured with

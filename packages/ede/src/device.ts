@@ -1,4 +1,4 @@
-import type { Availability, DeviceState } from './decide';
+import type { Availability, DeviceState } from './decide.ts';
 
 interface LanguageModelStatic {
   availability(options?: object): Promise<Availability>;

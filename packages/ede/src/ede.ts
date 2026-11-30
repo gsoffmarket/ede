@@ -9,15 +9,15 @@ import {
   type LangStats,
   type Privacy,
   type Thresholds,
-} from './decide';
-import { chromeVersion, isNanoReady, readDevice } from './device';
-import { mapError, type ErrorCode } from './errors';
-import { EventQueue, type InferenceSourceRecord, type RouteEvent } from './events';
-import type { FeatureSpec } from './feature';
-import { identifyRules, type LangResult, type Lexicons } from './langid/langid';
+} from './decide.ts';
+import { chromeVersion, isNanoReady, readDevice } from './device.ts';
+import { mapError, type ErrorCode } from './errors.ts';
+import { EventQueue, type InferenceSourceRecord, type RouteEvent } from './events.ts';
+import type { FeatureSpec } from './feature.ts';
+import { identifyRules, type LangResult, type Lexicons } from './langid/langid.ts';
 import lexicons from './langid/lexicons.v1.json';
-import type { MeasuredLang } from './languages';
-import { createModels, type Models } from './models';
+import type { MeasuredLang } from './languages.ts';
+import { createModels, type Models } from './models.ts';
 
 /** RunResult is the outcome of one routed call. */
 export interface RunResult<L extends string> {

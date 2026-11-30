@@ -1,6 +1,6 @@
 import { AIError } from 'firebase/ai';
 import { describe, expect, it } from 'vitest';
-import { mapError } from '../src/errors';
+import { mapError } from '../src/errors.ts';
 
 describe('mapError', () => {
   it.each<[string, unknown, string]>([

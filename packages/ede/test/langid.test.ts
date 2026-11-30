@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { identifyRules, type Lexicons } from '../src/langid/langid';
+import { identifyRules, type Lexicons } from '../src/langid/langid.ts';
 import lexicons from '../src/langid/lexicons.v1.json';
 
 const lex = lexicons as Lexicons;
