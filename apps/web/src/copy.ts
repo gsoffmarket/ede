@@ -72,8 +72,8 @@ export const copy = {
     runBoth: 'Run on both models',
     composerLabel: 'Try your own message',
     composerPlaceholder: 'Type a message in any language…',
-    preSend: (route: string, language: string, reason: string) =>
-      `This will run: ${route} · ${language} · ${reason}`,
+    // The reason already opens with the route ("Cloud · …"), so it is not repeated.
+    preSend: (language: string, reason: string) => `This will run: ${language} · ${reason}`,
     send: 'Send',
     keepOnDevice: 'Keep on this device',
     privateLabel: 'Private mode',
