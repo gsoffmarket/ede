@@ -16,10 +16,6 @@ import { loadSets, type SetItem } from '../sets.ts';
 type Result = RunResult<SentimentLabel>;
 type RouteFilter = 'all' | 'device' | 'cloud';
 
-// Device calls share one on-device model, so they run one at a time; cloud
-// calls run two at a time to stay inside the free-tier request rate.
-const CLOUD_CONCURRENCY = 2;
-
 /** Inbox sorts 40 real labelled messages, each on the model Ede picks. */
 export function Inbox() {
   const [messages, setMessages] = useState<SetItem[] | null>(null);
@@ -63,10 +59,9 @@ export function Inbox() {
         record(item, await ede.run(item.text, 'inbox'));
       }
     };
-    await Promise.all([
-      lane(deviceQueue),
-      ...Array.from({ length: CLOUD_CONCURRENCY }, () => lane(cloudQueue)),
-    ]);
+    // Ede serialises device calls and paces cloud calls itself; one lane
+    // each lets device rows finish while cloud rows wait for their slot.
+    await Promise.all([lane(deviceQueue), lane(cloudQueue)]);
     await ede.flush().catch(() => undefined);
   }
 
@@ -231,7 +226,10 @@ function MessageRow({ item, result }: { item: SetItem; result: Result | undefine
         <p className="message__reason numeric">
           {result.decision.reasonText}
           {result.inferenceSource === 'in_cloud' && result.decision.route === 'device' && (
-            <> · {copy.inbox.sourceMismatch}</>
+            <> · {copy.inbox.ranInCloud}</>
+          )}
+          {result.inferenceSource === 'on_device' && result.decision.route === 'cloud' && (
+            <> · {copy.inbox.ranOnDevice}</>
           )}
         </p>
       )}

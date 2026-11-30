@@ -22,4 +22,5 @@ export {
   type LangCode,
   type MeasuredLang,
 } from './languages.ts';
+export { Pacer, Serial } from './pace.ts';
 export { wilson, type Acc } from './stats.ts';

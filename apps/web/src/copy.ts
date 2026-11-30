@@ -55,7 +55,8 @@ export const copy = {
     loadFailed: "The message sets didn't load. Reload the page.",
     languageTag: (name: string, confidence: number) => `${name} · ${confidence.toFixed(2)}`,
     unclearLanguage: 'Unclear language',
-    sourceMismatch: "Ran in the cloud: Nano wasn't available for this request",
+    ranInCloud: "Ran in the cloud: Nano wasn't available for this request",
+    ranOnDevice: 'Ran on this device: the cloud call failed, so Firebase fell back to Gemini Nano',
   },
   labels: { positive: 'Positive', negative: 'Negative', neutral: 'Neutral' },
   errors: {

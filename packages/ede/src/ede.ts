@@ -18,6 +18,7 @@ import { identifyRules, type LangResult, type Lexicons } from './langid/langid.t
 import lexicons from './langid/lexicons.v1.json';
 import type { MeasuredLang } from './languages.ts';
 import { createModels, type Models } from './models.ts';
+import { Pacer, Serial } from './pace.ts';
 
 /** RunResult is the outcome of one routed call. */
 export interface RunResult<L extends string> {
@@ -36,6 +37,8 @@ export interface EdeOptions<L extends string> {
   auth: Auth;
   feature: FeatureSpec<L>;
   cloudModel: string;
+  /** cloudPerMinute caps cloud calls from this page; keep it under the project's quota. */
+  cloudPerMinute: number;
 }
 
 /** Origin says which part of the product made a call, for the route log. */
@@ -53,6 +56,8 @@ export class Ede<L extends string> {
   readonly feature: FeatureSpec<L>;
   #models: Models;
   #events: EventQueue;
+  #cloudPacer: Pacer;
+  #deviceSerial = new Serial();
   #device: DeviceState = { apiPresent: false, availability: 'unavailable', online: true };
   #deviceChecked = false;
   #chromeMajor = 0;
@@ -63,6 +68,7 @@ export class Ede<L extends string> {
   constructor(options: EdeOptions<L>) {
     this.feature = options.feature;
     this.#models = createModels(options.ai, options.feature, options.cloudModel);
+    this.#cloudPacer = new Pacer(options.cloudPerMinute);
     this.#events = new EventQueue(options.firestore, options.auth, deviceId());
     for (const event of ['focus', 'online', 'offline']) {
       globalThis.addEventListener?.(event, () => void this.refreshDevice());
@@ -160,7 +166,11 @@ export class Ede<L extends string> {
       device_only: this.#models.onlyDevice,
     }[decision.route];
     try {
-      return this.#parse(await model.generateContent(prompt));
+      if (decision.route === 'cloud') {
+        await this.#cloudPacer.wait();
+        return this.#parse(await model.generateContent(prompt));
+      }
+      return this.#parse(await this.#deviceSerial.run(() => model.generateContent(prompt)));
     } catch (error) {
       const code = mapError(error);
       // Nano may refuse an untested language outright. Outside Private mode
