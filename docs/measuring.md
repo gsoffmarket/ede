@@ -1,0 +1,21 @@
+# Measuring
+
+How Ede measures Gemini Nano against the cloud model, and the platform
+facts the measurement depends on. Every fact here was checked on the build
+machine; the date and the observed value are recorded next to it.
+
+## Platform checks
+
+Checked 2026-11-30 on macOS, desktop Chrome 158.0.8127.37.
+
+| Check                                   | Observed                                                                                                                     | Consequence                                                                                                                                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prompt API on the web without flags     | `'LanguageModel' in self` is `true` on an https origin with default flags                                                    | No flag instructions needed for Chrome 148+                                                                                                                                            |
+| `LanguageModel.availability()` values   | `available` with no options and with `en` declared for input and output                                                      | Device state reads these strings directly                                                                                                                                              |
+| Availability with `expectedInputs` `yo` | `unavailable`                                                                                                                | Declaring the real input language would disable Nano for every untested language, so Ede declares `en` (the instruction and label language) and measures what Nano does with the input |
+| Non-English input with `en` declared    | Yorùbá, Hausa and Nigerian Pidgin prompts ran without `NotSupportedError` (5 hand-written smoke items, not measurement data) | Refusals are still mapped to `NANO_LANGUAGE_REFUSED` if they occur                                                                                                                     |
+| Enum `responseConstraint` output        | JSON-quoted label, for example `"positive"`                                                                                  | The parser strips quotes and punctuation before matching                                                                                                                               |
+| On-device latency                       | about 370 ms per call after the first (about 2 s cold)                                                                       | 800 Nano calls in a full run take about 5 minutes; the cloud half at 30 requests per minute dominates                                                                                  |
+| Chrome full version                     | `navigator.userAgentData.getHighEntropyValues(['fullVersionList'])` returns `158.0.8127.37`                                  | No user-agent string parsing needed in Chrome                                                                                                                                          |
+| Node.js                                 | 24.22.3                                                                                                                      | `.nvmrc` and `engines` pin 24                                                                                                                                                          |
+| `firebase` (JS SDK)                     | 13.4.0 is the latest release                                                                                                 | Pinned exactly                                                                                                                                                                         |
