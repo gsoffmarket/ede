@@ -39,10 +39,16 @@ remoteConfig.settings.minimumFetchIntervalMillis = 60_000;
 interface CoverageSnapshot {
   version: number;
   config: EdeConfig | null;
+  runsLoaded: boolean;
   error: string | null;
 }
 
-let coverageSnapshot: CoverageSnapshot = { version: 0, config: null, error: null };
+let coverageSnapshot: CoverageSnapshot = {
+  version: 0,
+  config: null,
+  runsLoaded: false,
+  error: null,
+};
 const coverageListeners = new Set<() => void>();
 
 function publish(change: Partial<CoverageSnapshot>): void {
@@ -56,7 +62,7 @@ export async function startCoverage(): Promise<void> {
   ede.configure(config);
   publish({ config });
   ede.watchRuns(
-    () => publish({ error: null }),
+    () => publish({ runsLoaded: true, error: null }),
     (error) => publish({ error: error.message }),
   );
 }

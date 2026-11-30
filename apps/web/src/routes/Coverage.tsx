@@ -34,7 +34,7 @@ type Status =
 /** Coverage shows measured accuracy per language and runs new measurements. */
 export function Coverage() {
   const { device } = useDevice();
-  const { config, error } = useCoverage();
+  const { config, runsLoaded, error } = useCoverage();
   const [scope, setScope] = useState<'all' | 'device'>('all');
   const [sets, setSets] = useState<Sets | null>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
@@ -119,7 +119,7 @@ export function Coverage() {
               thresholds.minLower,
               thresholds.maxGap,
               thresholds.minN,
-              config?.fromDefaults ?? true,
+              config?.fromDefaults ?? false,
             )}
           </p>
           <div className="actions">
@@ -191,7 +191,8 @@ export function Coverage() {
               {copy.coverage.scopeDevice}
             </button>
           </div>
-          {rows.size === 0 && <p className="muted">{copy.coverage.empty}</p>}
+          {!runsLoaded && !error && <p className="muted">{copy.coverage.loading}</p>}
+          {runsLoaded && rows.size === 0 && <p className="muted">{copy.coverage.empty}</p>}
           <CoverageTable rows={rows} />
         </div>
       </section>

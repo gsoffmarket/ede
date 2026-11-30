@@ -102,6 +102,7 @@ export const copy = {
     measureFull: (minutes: number) => `Measure 10 languages (about ${minutes} min)`,
     measureQuick: (minutes: number) => `Quick measure (3 languages, about ${minutes} min)`,
     stop: 'Stop',
+    loading: 'Loading measured results…',
     empty:
       'No measurements yet for "Sort by sentiment" v1. Run one on a Chrome with Gemini Nano and this table fills in.',
     noNano:
