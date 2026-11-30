@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.firebase/
+*.log
+firebase-debug.log*
+firestore-debug.log*
+.env
+.env.*
+!.env.example
+verify-report.json
+playwright-report/
+test-results/
+coverage/
+*.tsbuildinfo
+.DS_Store
+# planning and research: never public
+PRD*.md
+*PRD*.md
+RESEARCH_NOTES.md
+SPONSOR_BEHAVIOUR.md
+planning/
+notes/
+internal/
+# media: video goes to YouTube only
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.zip

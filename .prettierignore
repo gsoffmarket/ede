@@ -1,0 +1,4 @@
+LICENSE
+pnpm-lock.yaml
+**/dist/
+apps/web/public/sets/
