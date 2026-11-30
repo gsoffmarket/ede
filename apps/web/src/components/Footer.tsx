@@ -34,6 +34,9 @@ export function Footer() {
               <Link to="/install">{copy.nav.install}</Link>
             </li>
             <li>
+              <Link to="/docs">{copy.nav.docs}</Link>
+            </li>
+            <li>
               <Link to="/data">{copy.nav.data}</Link>
             </li>
             <li>

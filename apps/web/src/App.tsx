@@ -9,6 +9,7 @@ import { usePath } from './router.ts';
 import { Coverage } from './routes/Coverage.tsx';
 import { Data } from './routes/Data.tsx';
 import { Device } from './routes/Device.tsx';
+import { Docs } from './routes/Docs.tsx';
 import { Inbox } from './routes/Inbox.tsx';
 import { Install } from './routes/Install.tsx';
 import { NotFound } from './routes/NotFound.tsx';
@@ -46,6 +47,8 @@ function page(path: string, privacy: Privacy, setPrivacy: (p: Privacy) => void) 
       return <Coverage />;
     case '/install':
       return <Install />;
+    case '/docs':
+      return <Docs />;
     case '/data':
       return <Data />;
     case '/device':
