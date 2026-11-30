@@ -1,0 +1,151 @@
+rules_version = '2';
+
+// Ede stores two kinds of document, both create-only:
+//   runs/{id}    one measurement of one model on one language
+//   events/{id}  one routed call, as write-only telemetry
+// Every field is allowlisted with its type and range, and no field can
+// hold message text. If you change a document shape in packages/ede,
+// update the matching validator here and bump its schema number.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function langs() {
+      return ['en', 'fr', 'de', 'es', 'hi', 'pt', 'pcm', 'yo', 'ha', 'ig'];
+    }
+
+    function errorCodes() {
+      return ['NANO_NOT_READY', 'NANO_LANGUAGE_REFUSED', 'PARSE_FAILED', 'CLOUD_RATE_LIMITED',
+              'APP_CHECK_FAILED', 'NETWORK', 'PRIVATE_MODE_EGRESS', 'EGRESS_DURING_DEVICE_RUN',
+              'ABORTED', 'UNKNOWN'];
+    }
+
+    function reasonCodes() {
+      return ['PRIVATE_MODE', 'PRIVATE_MODE_NO_NANO', 'NO_ON_DEVICE_API', 'NANO_UNAVAILABLE',
+              'NANO_DOWNLOADABLE', 'NANO_DOWNLOADING', 'OFFLINE', 'LANGUAGE_UNCERTAIN',
+              'NOT_MEASURED_TESTED', 'NOT_MEASURED_UNTESTED', 'MEASURED_OK', 'MEASURED_BELOW_BAR'];
+    }
+
+    function shortString(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function intIn(value, low, high) {
+      return value is int && value >= low && value <= high;
+    }
+
+    function numberIn(value, low, high) {
+      return (value is int || value is float) && value >= low && value <= high;
+    }
+
+    function owned(data) {
+      return data.uid == request.auth.uid
+        && data.deviceId is string && data.deviceId.size() == 36
+        && data.createdAt == request.time;
+    }
+
+    function validLabelRow(row, n) {
+      return row.keys().hasOnly(['positive', 'negative', 'neutral'])
+        && (!('positive' in row) || intIn(row.positive, 0, n))
+        && (!('negative' in row) || intIn(row.negative, 0, n))
+        && (!('neutral' in row) || intIn(row.neutral, 0, n));
+    }
+
+    function validConfusion(confusion, n) {
+      return confusion is map
+        && confusion.keys().hasOnly(['positive', 'negative', 'neutral'])
+        && (!('positive' in confusion) || validLabelRow(confusion.positive, n))
+        && (!('negative' in confusion) || validLabelRow(confusion.negative, n))
+        && (!('neutral' in confusion) || validLabelRow(confusion.neutral, n));
+    }
+
+    function validErrors(errors, n) {
+      return errors is map && errors.size() <= 12 && errors.keys().hasOnly(errorCodes());
+    }
+
+    function validRun(data) {
+      return data.keys().hasOnly(['schema', 'uid', 'deviceId', 'runGroupId', 'featureId',
+               'promptVersion', 'setVersion', 'lang', 'model', 'cloudModel', 'chromeMajor',
+               'chromeFull', 'n', 'correct', 'errors', 'confusion', 'latencyMsP50',
+               'latencyMsP90', 'egressCount', 'stability', 'misses', 'quick', 'appVersion',
+               'createdAt'])
+        && data.keys().hasAll(['schema', 'uid', 'deviceId', 'runGroupId', 'featureId',
+               'promptVersion', 'setVersion', 'lang', 'model', 'chromeMajor', 'chromeFull', 'n',
+               'correct', 'errors', 'confusion', 'latencyMsP50', 'latencyMsP90', 'egressCount',
+               'misses', 'quick', 'appVersion', 'createdAt'])
+        && data.schema == 1
+        && owned(data)
+        && data.runGroupId is string && data.runGroupId.size() == 36
+        && data.featureId == 'sentiment'
+        && data.promptVersion == 'sentiment-v1'
+        && data.setVersion == 'v1'
+        && data.lang in langs()
+        && (data.model == 'nano' || data.model == 'cloud')
+        && (data.model == 'cloud') == ('cloudModel' in data)
+        && (!('cloudModel' in data) || shortString(data.cloudModel, 64))
+        && intIn(data.chromeMajor, 100, 300)
+        && shortString(data.chromeFull, 32)
+        && intIn(data.n, 1, 200)
+        && intIn(data.correct, 0, data.n)
+        && validErrors(data.errors, data.n)
+        && validConfusion(data.confusion, data.n)
+        && numberIn(data.latencyMsP50, 0, 120000)
+        && numberIn(data.latencyMsP90, 0, 120000)
+        && intIn(data.egressCount, 0, 10000)
+        && (data.model != 'nano' || data.egressCount == 0)
+        && (data.model == 'nano') == ('stability' in data)
+        && (!('stability' in data)
+            || (data.stability.keys().hasOnly(['n', 'agree'])
+                && intIn(data.stability.n, 0, 20)
+                && intIn(data.stability.agree, 0, data.stability.n)))
+        && data.misses is list && data.misses.size() <= 15
+        && data.quick is bool
+        && shortString(data.appVersion, 20);
+    }
+
+    function validEvent(data) {
+      return data.keys().hasOnly(['schema', 'uid', 'deviceId', 'featureId', 'promptVersion',
+               'lang', 'langConfidence', 'langSource', 'route', 'reason', 'inferenceSource',
+               'sourceMismatch', 'ok', 'errorCode', 'latencyMs', 'chromeMajor', 'origin',
+               'createdAt'])
+        && data.keys().hasAll(['schema', 'uid', 'deviceId', 'featureId', 'promptVersion',
+               'lang', 'langConfidence', 'langSource', 'route', 'reason', 'inferenceSource',
+               'sourceMismatch', 'ok', 'errorCode', 'latencyMs', 'chromeMajor', 'origin',
+               'createdAt'])
+        && data.schema == 1
+        && owned(data)
+        && data.featureId == 'sentiment'
+        && data.promptVersion == 'sentiment-v1'
+        && (data.lang in langs() || data.lang == 'und')
+        && numberIn(data.langConfidence, 0, 1)
+        && data.langSource in ['rules', 'nano', 'none']
+        && data.route in ['device', 'cloud', 'device_only', 'blocked']
+        && data.reason in reasonCodes()
+        && data.inferenceSource in ['on_device', 'in_cloud', 'none']
+        && data.sourceMismatch is bool
+        && data.ok is bool
+        && (data.errorCode in errorCodes() || data.errorCode == 'none')
+        && numberIn(data.latencyMs, 0, 120000)
+        && intIn(data.chromeMajor, 0, 300)
+        && data.origin in ['inbox', 'composer', 'compare'];
+    }
+
+    match /runs/{runId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validRun(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /events/{eventId} {
+      allow read: if false;
+      allow create: if signedIn() && validEvent(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
