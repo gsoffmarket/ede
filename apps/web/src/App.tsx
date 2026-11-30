@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { TopBar } from './components/TopBar.tsx';
 import { copy } from './copy.ts';
-import { ede } from './ede.ts';
+import { ede, startCoverage } from './ede.ts';
 import { signIn } from './firebase.ts';
 import { usePath } from './router.ts';
+import { Coverage } from './routes/Coverage.tsx';
 import { Inbox } from './routes/Inbox.tsx';
 import { NotFound } from './routes/NotFound.tsx';
 
@@ -13,7 +14,10 @@ export function App() {
   useEffect(() => {
     void ede.refreshDevice();
     // Writes queue until sign-in completes; inference does not wait for it.
-    signIn().catch(() => undefined);
+    // Runs are readable only when signed in, so coverage starts after.
+    signIn()
+      .then(startCoverage)
+      .catch(() => undefined);
   }, []);
   return (
     <>
@@ -22,9 +26,20 @@ export function App() {
       </a>
       <TopBar privateMode={false} />
       {!online && <p className="banner offline-banner">{copy.offline}</p>}
-      <div id="content">{path === '/' ? <Inbox /> : <NotFound />}</div>
+      <div id="content">{page(path)}</div>
     </>
   );
+}
+
+function page(path: string) {
+  switch (path) {
+    case '/':
+      return <Inbox />;
+    case '/coverage':
+      return <Coverage />;
+    default:
+      return <NotFound />;
+  }
 }
 
 function useOnline(): boolean {

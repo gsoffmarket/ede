@@ -58,6 +58,67 @@ export const copy = {
     ranInCloud: "Ran in the cloud: Nano wasn't available for this request",
     ranOnDevice: 'Ran on this device: the cloud call failed, so Firebase fell back to Gemini Nano',
   },
+  coverage: {
+    title: 'Where Gemini Nano holds up',
+    subline:
+      'Accuracy on native-speaker labels for the feature "Sort by sentiment", prompt v1. Routing follows this table.',
+    scopeAll: 'All devices',
+    scopeDevice: 'This device',
+    scopeLabel: 'Results from',
+    columns: {
+      language: 'Language',
+      tested: 'Chrome tests it',
+      nano: 'Nano accuracy (95% CI)',
+      cloud: 'Cloud accuracy',
+      gap: 'Gap',
+      answers: 'Answers',
+      lastMeasured: 'Last measured',
+      route: 'Route',
+    },
+    yes: 'Yes',
+    no: 'No',
+    notMeasured: 'Not measured',
+    otherVersion: (major: number) => `Chrome ${major}`,
+    routeNotMeasured: (tested: boolean) =>
+      tested
+        ? 'Not measured → On-device (Chrome tests it)'
+        : "Not measured → Cloud (Chrome doesn't test it)",
+    bar: (lower: number, gap: number, n: number, defaults: boolean) =>
+      `Your bar: Nano's lower 95% bound ≥ ${Math.round(lower * 100)}%, and at most ${Math.round(gap * 100)} points behind the cloud, on at least ${n} answers. Change it in Remote Config without redeploying.${defaults ? ' (defaults)' : ''}`,
+    measureFull: (minutes: number) => `Measure 10 languages (about ${minutes} min)`,
+    measureQuick: (minutes: number) => `Quick measure (3 languages, about ${minutes} min)`,
+    stop: 'Stop',
+    empty:
+      'No measurements yet for "Sort by sentiment" v1. Run one on a Chrome with Gemini Nano and this table fills in.',
+    noNano:
+      'Measuring needs Gemini Nano in this Chrome. You can still see results from all devices below.',
+    measuring: (
+      language: string,
+      nanoDone: number,
+      cloudDone: number,
+      total: number,
+      perMinute: number,
+    ) =>
+      `Measuring ${language} · Nano ${nanoDone}/${total} · Cloud ${cloudDone}/${total} · cloud calls paced at ${perMinute} per minute`,
+    egress: (count: number) =>
+      `Requests to the AI Logic endpoint during the on-device half: ${count}`,
+    success: (languages: number, answers: number, changes: string) =>
+      `Measured ${languages} languages · ${answers.toLocaleString('en')} answers · 0 cloud requests during the on-device half. ${changes}`,
+    noRouteChanges: 'No routes changed.',
+    routeChanges: (toCloud: string[], toDevice: string[]) =>
+      [
+        toCloud.length ? `${toCloud.join(' and ')} → Cloud` : '',
+        toDevice.length ? `${toDevice.join(' and ')} → On-device` : '',
+      ]
+        .filter(Boolean)
+        .join('; ') + '.',
+    discarded: (language: string, count: number) =>
+      `${language}: ${count} requests reached the AI Logic endpoint during the on-device half, so Nano's results for it were discarded.`,
+    stopped: 'Stopped. Languages that finished are saved.',
+    failed: (message: string) => `Measurement stopped: ${message}`,
+    loadError: (message: string) => `Can't load results: ${message}`,
+    otherTab: 'A measurement is already running in another tab.',
+  },
   labels: { positive: 'Positive', negative: 'Negative', neutral: 'Neutral' },
   errors: {
     CLOUD_RATE_LIMITED:
