@@ -49,7 +49,11 @@ declare global {
 // localhost is an allowed domain on the reCAPTCHA key, so dev builds use the
 // real provider by default. The debug provider is opt-in, for machines where
 // reCAPTCHA cannot run, and never exists in production builds.
-if (env.DEV && env.VITE_APPCHECK_DEBUG === 'true') self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+// import.meta.env is read directly here so Vite removes the branch from
+// production builds; CI checks the bundle for the assignment.
+if (import.meta.env.DEV && import.meta.env.VITE_APPCHECK_DEBUG === 'true') {
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+}
 
 export const app = initializeApp(firebaseConfig);
 
