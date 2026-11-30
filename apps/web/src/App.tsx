@@ -6,7 +6,10 @@ import { ede, startCoverage } from './ede.ts';
 import { signIn } from './firebase.ts';
 import { usePath } from './router.ts';
 import { Coverage } from './routes/Coverage.tsx';
+import { Data } from './routes/Data.tsx';
+import { Device } from './routes/Device.tsx';
 import { Inbox } from './routes/Inbox.tsx';
+import { Install } from './routes/Install.tsx';
 import { NotFound } from './routes/NotFound.tsx';
 
 export function App() {
@@ -39,6 +42,12 @@ function page(path: string, privacy: Privacy, setPrivacy: (p: Privacy) => void) 
       return <Inbox privacy={privacy} onPrivacyChange={setPrivacy} />;
     case '/coverage':
       return <Coverage />;
+    case '/install':
+      return <Install />;
+    case '/data':
+      return <Data />;
+    case '/device':
+      return <Device />;
     default:
       return <NotFound />;
   }

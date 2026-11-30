@@ -551,3 +551,43 @@ a {
 .facts dd {
   margin: 0;
 }
+
+/* Install, Data, Device */
+
+.steps {
+  display: grid;
+  gap: var(--space-16);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.code {
+  margin: 0;
+  padding: var(--space-16);
+  overflow-x: auto;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  background: var(--color-carbon);
+  color: var(--color-paper);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-16);
+}
+
+.table--wrap th,
+.table--wrap td {
+  white-space: normal;
+}
+
+.list {
+  margin: 0;
+  padding-left: var(--space-24);
+}

@@ -7,6 +7,6 @@
     "jsx": "react-jsx",
     "types": ["vite/client"]
   },
-  "include": ["src"],
+  "include": ["src", "src/**/*.json", "../../remoteconfig.template.json"],
   "references": [{ "path": "../../packages/ede" }]
 }
