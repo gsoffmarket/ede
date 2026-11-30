@@ -103,3 +103,34 @@ test('Private mode answers at once while Gemini Nano is still downloadable', asy
   await page.getByRole('button', { name: 'Send' }).click();
   await expect(page.getByText('was not run and not sent anywhere')).toBeVisible({ timeout: 3000 });
 });
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  test('keeps the header to one row and moves pages into a menu sheet', async ({ page }) => {
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'Menu' });
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
+    await expect(page.getByRole('button', { name: 'Close' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await expect(page.getByRole('navigation').getByRole('link', { name: /Inbox/ })).toBeFocused();
+    await expectNoSeriousViolations(page);
+    await page.getByRole('navigation').getByRole('link', { name: /Data/ }).click();
+    await expect(page).toHaveURL(/\/data$/);
+    await expect(page.getByRole('button', { name: 'Menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+  });
+
+  test('closes the menu sheet with Escape and returns focus to the button', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
+    await expect(page.getByRole('navigation')).toHaveCount(0);
+  });
+});
