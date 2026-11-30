@@ -127,6 +127,17 @@ test('Private mode answers at once while Gemini Nano is still downloadable', asy
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
+  for (const [path] of pages) {
+    test(`${path} fits the screen without sideways scrolling`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `${path} is ${overflow}px wider than the screen`).toBe(0);
+    });
+  }
+
   test('keeps the header to one row and moves pages into a menu sheet', async ({ page }) => {
     await page.goto('/');
     const menu = page.getByRole('button', { name: 'Menu' });

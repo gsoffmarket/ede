@@ -840,6 +840,9 @@ a {
 
 .steps {
   display: grid;
+  /* minmax(0, 1fr): a grid track otherwise grows to its widest content,
+     and one long line of code would widen the whole page on a phone. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
   max-width: var(--content-max);
   margin: 0 auto;
@@ -847,7 +850,12 @@ a {
   list-style: none;
 }
 
+.steps > li {
+  min-width: 0;
+}
+
 .code {
+  max-width: 100%;
   margin: 0;
   padding: var(--space-16);
   overflow-x: auto;
@@ -1324,4 +1332,85 @@ a {
 
 .actions--center {
   justify-content: center;
+}
+
+@media (max-width: 640px) {
+  /* Label-value lists stack on a phone so long labels never push the
+     value off the screen. */
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+  }
+
+  .facts dd {
+    margin-bottom: var(--space-12);
+    overflow-wrap: anywhere;
+  }
+
+  .facts--checks dt {
+    margin-top: var(--space-8);
+  }
+
+  .code {
+    font-size: 12px;
+  }
+
+  /* A three-column reference table becomes one card per row on a phone,
+     each cell labelled, instead of a squeezed grid that hides a column. */
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table--stack,
+  .table--stack tbody,
+  .table--stack tr,
+  .table--stack th,
+  .table--stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .table--stack tr {
+    padding: var(--space-16);
+    border-bottom: var(--border);
+  }
+
+  .table--stack tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .table--stack th,
+  .table--stack td {
+    padding: 0;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .table--stack th code {
+    font-size: 14px;
+  }
+
+  .table--stack td {
+    margin-top: var(--space-8);
+  }
+
+  .table--stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: var(--text-caption);
+    font-weight: 700;
+    letter-spacing: 0.032em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .table--stack + * {
+    margin-top: 0;
+  }
 }

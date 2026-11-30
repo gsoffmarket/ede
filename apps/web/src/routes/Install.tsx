@@ -60,7 +60,7 @@ export function Install() {
             role="region"
             aria-label={copy.install.configTitle}
           >
-            <table className="table table--wrap">
+            <table className="table table--wrap table--stack">
               <thead>
                 <tr>
                   <th scope="col">{copy.install.parameter}</th>
@@ -74,8 +74,10 @@ export function Install() {
                     <th scope="row">
                       <code>{name}</code>
                     </th>
-                    <td className="numeric">{parameter.defaultValue.value || '—'}</td>
-                    <td>{parameter.description}</td>
+                    <td className="numeric" data-label={copy.install.defaultValue}>
+                      {parameter.defaultValue.value || '—'}
+                    </td>
+                    <td data-label={copy.install.meaning}>{parameter.description}</td>
                   </tr>
                 ))}
               </tbody>
