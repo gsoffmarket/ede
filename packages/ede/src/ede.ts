@@ -1,6 +1,6 @@
 import type { AI } from 'firebase/ai';
 import type { Auth } from 'firebase/auth';
-import type { Firestore } from 'firebase/firestore';
+import { addDoc, collection, serverTimestamp, type Firestore } from 'firebase/firestore';
 import {
   decide,
   DEFAULT_THRESHOLDS,
@@ -17,6 +17,8 @@ import type { FeatureSpec } from './feature.ts';
 import { identifyRules, type LangResult, type Lexicons } from './langid/langid.ts';
 import lexicons from './langid/lexicons.v1.json';
 import type { MeasuredLang } from './languages.ts';
+import { EgressCounter } from './egress.ts';
+import { pickItems, stabilityOf, summarise, type Answer, type MeasureItem } from './measure.ts';
 import { createModels, type Models } from './models.ts';
 import { Pacer, Serial } from './pace.ts';
 
@@ -46,6 +48,41 @@ export type Origin = RouteEvent['origin'];
 
 type Outcome<L extends string> = Omit<RunResult<L>, 'decision' | 'latencyMs'>;
 
+/** MeasureOptions selects what one press of Measure runs. */
+export interface MeasureOptions<L extends string> {
+  sets: ReadonlyMap<MeasuredLang, { items: MeasureItem<L>[]; stabilityIds: ReadonlySet<string> }>;
+  languages: readonly MeasuredLang[];
+  perLabel: number;
+  quick: boolean;
+  setVersion: string;
+  appVersion: string;
+  signal?: AbortSignal;
+  onProgress?: (progress: MeasureProgress) => void;
+}
+
+/** MeasureProgress reports where a measurement is, for the progress panel. */
+export interface MeasureProgress {
+  lang: MeasuredLang;
+  phase: 'nano' | 'cloud';
+  nanoDone: number;
+  cloudDone: number;
+  total: number;
+  egressCount: number;
+}
+
+/** LanguageOutcome is what one language's measurement produced. */
+export interface LanguageOutcome {
+  lang: MeasuredLang;
+  nano?: { correct: number; n: number; egressCount: number; discarded: boolean };
+  cloud?: { correct: number; n: number };
+  error?: ErrorCode;
+}
+
+const RUN_SCHEMA_VERSION = 1;
+const CLOUD_ATTEMPTS_MAX = 5;
+const BACKOFF_BASE_MS = 2_000;
+const BACKOFF_MAX_MS = 60_000;
+
 const DEVICE_ID_KEY = 'ede.deviceId';
 
 /**
@@ -56,6 +93,10 @@ export class Ede<L extends string> {
   readonly feature: FeatureSpec<L>;
   #models: Models;
   #events: EventQueue;
+  #firestore: Firestore;
+  #auth: Auth;
+  #cloudModel: string;
+  #deviceId = deviceId();
   #cloudPacer: Pacer;
   #deviceSerial = new Serial();
   #device: DeviceState = { apiPresent: false, availability: 'unavailable', online: true };
@@ -69,7 +110,10 @@ export class Ede<L extends string> {
     this.feature = options.feature;
     this.#models = createModels(options.ai, options.feature, options.cloudModel);
     this.#cloudPacer = new Pacer(options.cloudPerMinute);
-    this.#events = new EventQueue(options.firestore, options.auth, deviceId());
+    this.#firestore = options.firestore;
+    this.#auth = options.auth;
+    this.#cloudModel = options.cloudModel;
+    this.#events = new EventQueue(options.firestore, options.auth, this.#deviceId);
     for (const event of ['focus', 'online', 'offline']) {
       globalThis.addEventListener?.(event, () => void this.refreshDevice());
     }
@@ -145,6 +189,184 @@ export class Ede<L extends string> {
     };
     this.#events.enqueue(toEvent(this.feature, decision, result, origin, this.#chromeMajor));
     return result;
+  }
+
+  /**
+   * measure runs each language's labelled items through Nano (ONLY_ON_DEVICE)
+   * and then through the cloud model (ONLY_IN_CLOUD), and stores one run
+   * document per model. The halves never overlap, so the egress count for
+   * the Nano half covers only Nano calls; a Nano run with any egress is
+   * discarded. Each language is written as soon as it finishes, so Stop
+   * keeps completed languages.
+   */
+  async measure(options: MeasureOptions<L>): Promise<LanguageOutcome[]> {
+    if (!(await isNanoReady()))
+      throw new Error('measure: Gemini Nano is not available in this browser');
+    const uid = this.#auth.currentUser?.uid;
+    if (!uid) throw new Error('measure: not signed in; anonymous sign-in must finish first');
+    const chrome = await chromeVersion();
+    if (!chrome) throw new Error('measure: Chrome version unknown');
+    const runGroupId = crypto.randomUUID();
+    const outcomes: LanguageOutcome[] = [];
+
+    for (const lang of options.languages) {
+      if (options.signal?.aborted) break;
+      const set = options.sets.get(lang);
+      if (!set) throw new Error(`measure: no labelled set for ${lang}`);
+      const items = pickItems(set.items, this.feature.labels, options.perLabel);
+      const progress: MeasureProgress = {
+        lang,
+        phase: 'nano',
+        nanoDone: 0,
+        cloudDone: 0,
+        total: items.length,
+        egressCount: 0,
+      };
+      const report = () => options.onProgress?.({ ...progress });
+      report();
+
+      const egress = new EgressCounter();
+      egress.start();
+      const nanoAnswers: Answer<L>[] = [];
+      for (const item of items) {
+        if (options.signal?.aborted) break;
+        nanoAnswers.push(await this.#answer(item, () => this.#models.onlyDevice));
+        progress.nanoDone += 1;
+        report();
+      }
+      const stabilityItems = items.filter((item) => set.stabilityIds.has(item.id));
+      const repeats: Answer<L>[] = [];
+      for (const item of stabilityItems) {
+        if (options.signal?.aborted) break;
+        repeats.push(await this.#answer(item, () => this.#models.onlyDevice));
+      }
+      progress.egressCount = await egress.stop();
+      progress.phase = 'cloud';
+      report();
+      if (options.signal?.aborted) break;
+
+      const cloudAnswers: Answer<L>[] = [];
+      for (const item of items) {
+        if (options.signal?.aborted) break;
+        cloudAnswers.push(await this.#answerInCloud(item));
+        progress.cloudDone += 1;
+        report();
+        if (cloudAnswers.at(-1)?.errorCode === 'APP_CHECK_FAILED') {
+          throw new Error('measure: App Check rejected the cloud call; reload the page');
+        }
+      }
+      if (options.signal?.aborted) break;
+
+      const base = {
+        schema: RUN_SCHEMA_VERSION,
+        uid,
+        deviceId: this.#deviceId,
+        runGroupId,
+        featureId: this.feature.id,
+        promptVersion: this.feature.version,
+        setVersion: options.setVersion,
+        lang,
+        chromeMajor: chrome.major,
+        chromeFull: chrome.full,
+        quick: options.quick,
+        appVersion: options.appVersion,
+        createdAt: serverTimestamp(),
+      };
+      const nano = summarise(nanoAnswers);
+      const cloud = summarise(cloudAnswers);
+      const discarded = progress.egressCount > 0;
+      const runs = collection(this.#firestore, 'runs');
+      // Rules reject a Nano run with egress, so a contaminated half is
+      // reported to the caller but never stored.
+      if (!discarded) {
+        await addDoc(runs, {
+          ...base,
+          ...nano,
+          model: 'nano',
+          egressCount: 0,
+          stability: stabilityOf(nanoAnswers, repeats),
+        });
+      }
+      await addDoc(runs, {
+        ...base,
+        ...cloud,
+        model: 'cloud',
+        cloudModel: this.#cloudModel,
+        egressCount: 0,
+      });
+      outcomes.push({
+        lang,
+        nano: { correct: nano.correct, n: nano.n, egressCount: progress.egressCount, discarded },
+        cloud: { correct: cloud.correct, n: cloud.n },
+      });
+    }
+    return outcomes;
+  }
+
+  async #answer(item: MeasureItem<L>, model: () => Models['onlyDevice']): Promise<Answer<L>> {
+    const started = performance.now();
+    try {
+      const result = await this.#deviceSerial.run(() =>
+        model().generateContent(this.feature.buildPrompt(item.text)),
+      );
+      const got = this.feature.parse(result.response.text());
+      const answer: Answer<L> = {
+        itemId: item.id,
+        expected: item.label,
+        got,
+        latencyMs: performance.now() - started,
+      };
+      if (got === null) answer.errorCode = 'PARSE_FAILED';
+      return answer;
+    } catch (error) {
+      return {
+        itemId: item.id,
+        expected: item.label,
+        got: null,
+        errorCode: mapError(error),
+        latencyMs: performance.now() - started,
+      };
+    }
+  }
+
+  // Cloud answers retry on 429 with exponential backoff and jitter; any
+  // other failure is a miss with its error code.
+  async #answerInCloud(item: MeasureItem<L>): Promise<Answer<L>> {
+    let answer: Answer<L> | undefined;
+    for (let attempt = 0; attempt < CLOUD_ATTEMPTS_MAX; attempt++) {
+      await this.#cloudPacer.wait();
+      const started = performance.now();
+      try {
+        const result = await this.#models.onlyCloud.generateContent(
+          this.feature.buildPrompt(item.text),
+        );
+        const got = this.feature.parse(result.response.text());
+        answer = {
+          itemId: item.id,
+          expected: item.label,
+          got,
+          latencyMs: performance.now() - started,
+        };
+        if (got === null) answer.errorCode = 'PARSE_FAILED';
+        return answer;
+      } catch (error) {
+        const code = mapError(error);
+        answer = {
+          itemId: item.id,
+          expected: item.label,
+          got: null,
+          errorCode: code,
+          latencyMs: performance.now() - started,
+        };
+        if (code !== 'CLOUD_RATE_LIMITED') return answer;
+        const backoff = Math.min(BACKOFF_MAX_MS, BACKOFF_BASE_MS * 2 ** attempt);
+        await new Promise((resolve) =>
+          setTimeout(resolve, backoff / 2 + Math.random() * (backoff / 2)),
+        );
+      }
+    }
+    if (!answer) throw new Error('answerInCloud: no attempt ran');
+    return answer;
   }
 
   /** flush writes any queued route events now. */
@@ -225,6 +447,7 @@ function toEvent<L extends string>(
   };
 }
 
+// Stored per browser so runs from one machine can be grouped and counted.
 function deviceId(): string {
   const existing = globalThis.localStorage?.getItem(DEVICE_ID_KEY);
   if (existing) return existing;

@@ -1,4 +1,13 @@
-export { Ede, type EdeOptions, type Origin, type RunResult } from './ede.ts';
+export {
+  Ede,
+  type EdeOptions,
+  type LanguageOutcome,
+  type MeasureOptions,
+  type MeasureProgress,
+  type Origin,
+  type RunResult,
+} from './ede.ts';
+export { type MeasureItem } from './measure.ts';
 export {
   decide,
   DEFAULT_THRESHOLDS,
