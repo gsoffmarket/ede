@@ -9,7 +9,8 @@
   "scripts": {
     "typecheck": "tsc -b",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "pnpm -r test"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
