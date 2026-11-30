@@ -11,7 +11,11 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "pnpm --filter \"!@ede/rules-tests\" -r test",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-ede \"pnpm --filter @ede/rules-tests test\""
+    "test:rules": "firebase emulators:exec --only firestore --project demo-ede \"pnpm --filter @ede/rules-tests test\"",
+    "build": "pnpm --filter @ede/web build",
+    "data:sets": "node scripts/data/sets.ts",
+    "data:check": "node scripts/data/check.ts",
+    "eval:langid": "node scripts/data/eval-langid.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
@@ -19,5 +23,10 @@
     "prettier": "3.10.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.74.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@grpc/grpc-js@<1.13.6": "1.14.7"
+    }
   }
 }

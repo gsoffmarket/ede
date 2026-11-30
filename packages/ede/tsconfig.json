@@ -7,5 +7,5 @@
     "outDir": "dist/types",
     "types": []
   },
-  "include": ["src", "src/**/*.json", "test"]
+  "include": ["src", "src/**/*.json", "test", "vitest.config.ts"]
 }
