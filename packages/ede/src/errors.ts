@@ -42,3 +42,14 @@ export function mapError(error: unknown): ErrorCode {
   if (error instanceof Error && /app ?check/i.test(error.message)) return 'APP_CHECK_FAILED';
   return 'UNKNOWN';
 }
+
+const INFRASTRUCTURE_ERRORS: ReadonlySet<ErrorCode> = new Set(['CLOUD_RATE_LIMITED', 'NETWORK']);
+
+/**
+ * isInfrastructureError reports failures that say nothing about the model's
+ * answer, such as a rate limit or a dropped connection. Measurement retries
+ * them and never scores them as misses.
+ */
+export function isInfrastructureError(code: string): boolean {
+  return INFRASTRUCTURE_ERRORS.has(code as ErrorCode);
+}

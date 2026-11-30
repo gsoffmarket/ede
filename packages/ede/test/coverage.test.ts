@@ -75,6 +75,18 @@ describe('aggregate', () => {
     expect(rows.get('yo')?.stats.nano).toMatchObject({ correct: 30, n: 60 });
   });
 
+  it('leaves out runs that scored rate limits as misses', () => {
+    const rateLimited = cloud({ correct: 34, errors: { CLOUD_RATE_LIMITED: 12 } });
+    const rows = aggregate([run({}), rateLimited, cloud({ correct: 41 })], scope);
+    expect(rows.get('yo')?.stats.cloud).toMatchObject({ correct: 41, n: 60 });
+    expect(aggregate([run({}), rateLimited], scope).has('yo')).toBe(false);
+  });
+
+  it("keeps runs whose only errors are the model's own", () => {
+    const rows = aggregate([run({ errors: { PARSE_FAILED: 2 } }), cloud()], scope);
+    expect(rows.get('yo')?.stats.nano).toMatchObject({ correct: 30, n: 60 });
+  });
+
   it('needs both models before a language has a row', () => {
     expect(aggregate([run({})], scope).size).toBe(0);
   });
