@@ -21,7 +21,7 @@ import {
   type Thresholds,
 } from './decide.ts';
 import { chromeVersion, isNanoReady, readDevice } from './device.ts';
-import { mapError, type ErrorCode } from './errors.ts';
+import { isInfrastructureError, mapError, type ErrorCode } from './errors.ts';
 import { EventQueue, type InferenceSourceRecord, type RouteEvent } from './events.ts';
 import type { FeatureSpec } from './feature.ts';
 import { identifyRules, type LangResult, type Lexicons } from './langid/langid.ts';
@@ -97,7 +97,7 @@ export interface LanguageOutcome {
 const RUN_SCHEMA_VERSION = 1;
 // Coverage reads the newest runs only; 500 runs is 25 full measurements.
 const RUNS_READ_MAX = 500;
-const CLOUD_ATTEMPTS_MAX = 5;
+const CLOUD_ATTEMPTS_MAX = 8;
 const BACKOFF_BASE_MS = 2_000;
 const BACKOFF_MAX_MS = 60_000;
 
@@ -415,10 +415,12 @@ export class Ede<L extends string> {
     }
   }
 
-  // Cloud answers retry on 429 with exponential backoff and jitter; any
-  // other failure is a miss with its error code.
+  // A rate limit or a dropped connection says nothing about the model, so
+  // it is retried with exponential backoff and jitter and never scored. If
+  // it persists, the language is not stored: a run is either fully scored
+  // or absent. Any other failure is the model's and counts as a miss.
   async #answerInCloud(item: MeasureItem<L>): Promise<Answer<L>> {
-    let answer: Answer<L> | undefined;
+    let lastCode: ErrorCode = 'UNKNOWN';
     for (let attempt = 0; attempt < CLOUD_ATTEMPTS_MAX; attempt++) {
       await this.#cloudPacer.wait();
       const started = performance.now();
@@ -427,7 +429,7 @@ export class Ede<L extends string> {
           this.feature.buildPrompt(item.text),
         );
         const got = this.feature.parse(result.response.text());
-        answer = {
+        const answer: Answer<L> = {
           itemId: item.id,
           expected: item.label,
           got,
@@ -436,23 +438,25 @@ export class Ede<L extends string> {
         if (got === null) answer.errorCode = 'PARSE_FAILED';
         return answer;
       } catch (error) {
-        const code = mapError(error);
-        answer = {
-          itemId: item.id,
-          expected: item.label,
-          got: null,
-          errorCode: code,
-          latencyMs: performance.now() - started,
-        };
-        if (code !== 'CLOUD_RATE_LIMITED') return answer;
+        lastCode = mapError(error);
+        if (!isInfrastructureError(lastCode)) {
+          return {
+            itemId: item.id,
+            expected: item.label,
+            got: null,
+            errorCode: lastCode,
+            latencyMs: performance.now() - started,
+          };
+        }
         const backoff = Math.min(BACKOFF_MAX_MS, BACKOFF_BASE_MS * 2 ** attempt);
         await new Promise((resolve) =>
           setTimeout(resolve, backoff / 2 + Math.random() * (backoff / 2)),
         );
       }
     }
-    if (!answer) throw new Error('answerInCloud: no attempt ran');
-    return answer;
+    throw new Error(
+      `measure: cloud ${lastCode} persisted after ${CLOUD_ATTEMPTS_MAX} attempts on ${item.id}; language not stored`,
+    );
   }
 
   /** flush writes any queued route events now. */

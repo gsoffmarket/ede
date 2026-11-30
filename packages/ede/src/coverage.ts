@@ -8,6 +8,7 @@
  */
 import type { LangStats } from './decide.ts';
 import type { MeasuredLang } from './languages.ts';
+import { isInfrastructureError } from './errors.ts';
 import { wilson } from './stats.ts';
 
 /** StoredRun is the part of a run document coverage reads. */
@@ -21,6 +22,7 @@ export interface StoredRun {
   correct: number;
   n: number;
   egressCount: number;
+  errors?: Partial<Record<string, number>>;
   createdAt: Date;
 }
 
@@ -47,6 +49,7 @@ export function aggregate(
 ): Map<MeasuredLang, CoverageRow> {
   const usable = runs.filter(
     (run) =>
+      !hasInfrastructureFailures(run) &&
       (scope.trustedUids.size === 0 || scope.trustedUids.has(run.uid)) &&
       (scope.deviceId === undefined || run.deviceId === scope.deviceId),
   );
@@ -80,4 +83,13 @@ function pool(runs: readonly StoredRun[]) {
   const correct = runs.reduce((sum, r) => sum + r.correct, 0);
   const n = runs.reduce((sum, r) => sum + r.n, 0);
   return wilson(correct, n);
+}
+
+// Runs stored before rate limits were retried counted each 429 as a wrong
+// answer, which understates the model. Such a run is left out of pooling
+// rather than corrected, because the missing answers cannot be recovered.
+function hasInfrastructureFailures(run: StoredRun): boolean {
+  return Object.entries(run.errors ?? {}).some(
+    ([code, count]) => isInfrastructureError(code) && (count ?? 0) > 0,
+  );
 }

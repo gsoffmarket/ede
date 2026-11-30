@@ -1,6 +1,6 @@
 import { AIError } from 'firebase/ai';
 import { describe, expect, it } from 'vitest';
-import { mapError } from '../src/errors.ts';
+import { isInfrastructureError, mapError } from '../src/errors.ts';
 
 describe('mapError', () => {
   it.each<[string, unknown, string]>([
@@ -39,5 +39,17 @@ describe('mapError', () => {
     ['anything else', new Error('boom'), 'UNKNOWN'],
   ])('maps %s', (_name, error, want) => {
     expect(mapError(error)).toBe(want);
+  });
+});
+
+describe('isInfrastructureError', () => {
+  it.each([
+    ['CLOUD_RATE_LIMITED', true],
+    ['NETWORK', true],
+    ['PARSE_FAILED', false],
+    ['NANO_LANGUAGE_REFUSED', false],
+    ['APP_CHECK_FAILED', false],
+  ])('classifies %s as %s', (code, want) => {
+    expect(isInfrastructureError(code)).toBe(want);
   });
 });
