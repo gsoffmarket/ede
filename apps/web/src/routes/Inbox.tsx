@@ -50,8 +50,10 @@ export function Inbox({
 
   async function sortAll() {
     if (!messages) return;
-    // The click is the user gesture Chrome requires before a model download.
-    await ede.prepareDevice().catch(() => undefined);
+    // The click is the user gesture Chrome needs to start a model download.
+    // Not awaited: the SDK resolves only when the download finishes, which
+    // can take many minutes, and requests route to the cloud meanwhile.
+    void ede.prepareDevice().catch(() => undefined);
     setResults(new Map());
     let done = 0;
     setProgress({ done });

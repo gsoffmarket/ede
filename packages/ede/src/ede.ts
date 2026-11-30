@@ -174,8 +174,10 @@ export class Ede<L extends string> {
   }
 
   /**
-   * prepareDevice starts or joins the Gemini Nano download. Chrome only
-   * allows the download from a user gesture, so call it from a click.
+   * prepareDevice starts or joins the Gemini Nano download and resolves
+   * when the model is ready, which can take many minutes on a first
+   * download. Chrome only allows the download from a user gesture, so call
+   * it from a click; do not await it before routing a request.
    */
   async prepareDevice(onProgress?: (fraction: number) => void): Promise<void> {
     if (!globalThis.LanguageModel) return;

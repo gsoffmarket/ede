@@ -38,7 +38,10 @@ export function Composer({
 
   async function send(sendPrivacy: Privacy) {
     setRunning(true);
-    await ede.prepareDevice().catch(() => undefined);
+    // The click is the user gesture Chrome needs to start a model download.
+    // Not awaited: the SDK resolves only when the download finishes, which
+    // can take many minutes, and requests route to the cloud meanwhile.
+    void ede.prepareDevice().catch(() => undefined);
     onResult(text, await ede.run(text, 'composer', sendPrivacy));
     setRunning(false);
   }

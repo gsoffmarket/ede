@@ -51,8 +51,10 @@ export function Coverage() {
 
   async function measure(languages: MeasuredLang[], perLabel: number, quick: boolean) {
     if (!sets) return;
-    // The click is the user gesture Chrome requires before a model download.
-    await ede.prepareDevice().catch(() => undefined);
+    // The click is the user gesture Chrome needs to start a model download.
+    // Not awaited: the SDK resolves only when the download finishes, which
+    // can take many minutes, and requests route to the cloud meanwhile.
+    void ede.prepareDevice().catch(() => undefined);
     const before = routesFor(ede.coverage('all'));
     const controller = new AbortController();
     abort.current = controller;
