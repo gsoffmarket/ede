@@ -190,24 +190,20 @@ a {
 }
 
 .brand__mark {
-  display: grid;
-  place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border: var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--color-sunburst);
-  font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 1;
-  transform: rotate(-8deg);
-  transition: transform 180ms ease-out;
+  /* The bubble fills the top of the mark and the tail hangs below, so it is
+     drawn larger than the bar's 44px rhythm and nudged down to centre the
+     bubble, not the box, on the wordmark. */
+  width: 54px;
+  height: 54px;
+  margin: -2px -4px -10px -6px;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* The sticker wobbles on hover, like a decal being pressed down. */
 .brand:hover .brand__mark,
 .brand:focus-visible .brand__mark {
-  transform: rotate(4deg) scale(1.04);
+  transform: rotate(10deg) scale(1.08);
 }
 
 .brand__text {

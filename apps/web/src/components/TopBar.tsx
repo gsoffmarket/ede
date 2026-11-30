@@ -70,9 +70,7 @@ export function TopBar({ privateMode }: { privateMode: boolean }) {
   return (
     <header className="topbar">
       <Link to="/" className="brand">
-        <span className="brand__mark" aria-hidden="true">
-          E
-        </span>
+        <img className="brand__mark" src="/logo-mark.svg" alt="" width="54" height="54" />
         <span className="brand__text">
           <span className="brand__name">Ede</span>
           <span className="brand__descriptor">{copy.nav.descriptor}</span>
