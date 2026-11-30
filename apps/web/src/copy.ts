@@ -43,7 +43,8 @@ export const copy = {
     private: "Nothing leaves this device. Messages Nano can't run are not sent.",
   },
   inbox: {
-    heroTitle: 'Gemini Nano is tested in 5 languages. Your users write in more.',
+    heroTitleLead: 'Gemini Nano is tested in 5 languages.',
+    heroTitleTurn: 'Your users write in more.',
     heroSubline:
       "Ede scores Nano against Gemini in the cloud on labelled messages in each language, then routes every request from your Firebase AI Logic app: on-device where Nano holds up, cloud where it doesn't.",
     sortAll: 'Sort all messages',
