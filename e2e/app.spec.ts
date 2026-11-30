@@ -46,10 +46,26 @@ test('shows the not-in-this-browser chip where Chrome has no on-device model', a
   );
 });
 
-test('loads 40 labelled messages into the Inbox', async ({ page }) => {
+test('previews 12 of the 40 labelled messages and shows the rest on request', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.message')).toHaveCount(40);
   await expect(page.getByText('40 public tweets in 10 languages')).toBeVisible();
+  await expect(page.locator('.message')).toHaveCount(12);
+  await page.getByRole('button', { name: 'Show all 40 messages' }).click();
+  await expect(page.locator('.message')).toHaveCount(40);
+});
+
+test('links to the GitHub repository from the header, the hero and the footer', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const repo = 'https://github.com/gsoffmarket/ede';
+  await expect(
+    page.getByRole('banner').getByRole('link', { name: 'View the source on GitHub' }),
+  ).toHaveAttribute('href', repo);
+  await expect(page.getByRole('link', { name: 'View source' })).toHaveAttribute('href', repo);
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: 'View the source on GitHub' }),
+  ).toHaveAttribute('href', repo);
 });
 
 test('composer routes a Yorùbá message to the cloud before sending, with the reason', async ({
@@ -75,10 +91,14 @@ test('Private mode without Nano blocks the message instead of sending it', async
 
 test('navigates between pages without a reload and marks the current page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('link', { name: 'Coverage' }).click();
+  await page
+    .getByRole('banner')
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Coverage' })
+    .click();
   await expect(page).toHaveURL(/\/coverage$/);
   await expect(
-    page.getByRole('navigation').getByRole('link', { name: 'Coverage' }),
+    page.getByRole('banner').getByRole('navigation').getByRole('link', { name: 'Coverage' }),
   ).toHaveAttribute('aria-current', 'page');
 });
 
@@ -116,9 +136,9 @@ test.describe('on a phone', () => {
       'aria-expanded',
       'true',
     );
-    await expect(page.getByRole('navigation').getByRole('link', { name: /Inbox/ })).toBeFocused();
+    await expect(page.getByRole('banner').getByRole('link', { name: /Inbox/ })).toBeFocused();
     await expectNoSeriousViolations(page);
-    await page.getByRole('navigation').getByRole('link', { name: /Data/ }).click();
+    await page.getByRole('banner').getByRole('link', { name: /Data/ }).click();
     await expect(page).toHaveURL(/\/data$/);
     await expect(page.getByRole('button', { name: 'Menu' })).toHaveAttribute(
       'aria-expanded',
@@ -131,6 +151,6 @@ test.describe('on a phone', () => {
     await page.getByRole('button', { name: 'Menu' }).click();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
-    await expect(page.getByRole('navigation')).toHaveCount(0);
+    await expect(page.getByRole('banner').getByRole('navigation')).toHaveCount(0);
   });
 });

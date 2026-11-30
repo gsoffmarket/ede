@@ -1,5 +1,6 @@
 import type { Privacy } from '@ede/core';
 import { useEffect, useState } from 'react';
+import { Footer } from './components/Footer.tsx';
 import { TopBar } from './components/TopBar.tsx';
 import { copy } from './copy.ts';
 import { ede, startCoverage } from './ede.ts';
@@ -32,6 +33,7 @@ export function App() {
       <TopBar privateMode={privacy === 'device_only'} />
       {!online && <p className="banner offline-banner">{copy.offline}</p>}
       <div id="content">{page(path, privacy, setPrivacy)}</div>
+      <Footer />
     </>
   );
 }

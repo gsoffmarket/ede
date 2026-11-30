@@ -9,6 +9,9 @@ import {
 } from '@ede/core';
 import { useEffect, useMemo, useState } from 'react';
 import { Composer } from '../components/Composer.tsx';
+import { GitHubIcon, REPOSITORY_URL } from '../components/GitHubLink.tsx';
+import { HeroCollage } from '../components/HeroCollage.tsx';
+import { Marquee } from '../components/Marquee.tsx';
 import { RouteBadge } from '../components/RouteBadge.tsx';
 import { Link } from '../components/TopBar.tsx';
 import { WhyDialog } from '../components/WhyDialog.tsx';
@@ -18,6 +21,9 @@ import { loadSets, type SetItem } from '../sets.ts';
 
 type Result = RunResult<SentimentLabel>;
 type RouteFilter = 'all' | 'device' | 'cloud';
+
+// Twelve cards fill a 3x4 grid on desktop; the rest wait behind a button.
+const PREVIEW_COUNT = 12;
 
 /** Inbox sorts 40 real labelled messages, each on the model Ede picks. */
 export function Inbox({
@@ -37,6 +43,7 @@ export function Inbox({
     current?: SetItem;
     route?: Route;
   } | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [langFilter, setLangFilter] = useState<MeasuredLang | 'all'>('all');
   const [routeFilter, setRouteFilter] = useState<RouteFilter>('all');
 
@@ -97,44 +104,82 @@ export function Inbox({
   return (
     <main>
       <section className="band band--sky" aria-labelledby="hero-title">
-        <div className="hero">
-          <h1 id="hero-title" className="display">
-            {copy.inbox.heroTitleLead}{' '}
-            <span className="display__mark">{copy.inbox.heroTitleTurn}</span>
-          </h1>
-          <p className="subheading hero__subline">{copy.inbox.heroSubline}</p>
-          <div className="actions">
-            <button
-              className="button button--primary"
-              onClick={() => void sortAll()}
-              disabled={!messages || sorting}
-            >
-              {copy.inbox.sortAll}
-            </button>
-            <Link to="/coverage" className="button">
-              {copy.inbox.measure}
-            </Link>
-            <Link to="/install" className="button">
-              {copy.inbox.addToApp}
-            </Link>
+        <div className="hero hero--split">
+          <div className="hero__main">
+            <h1 id="hero-title" className="display">
+              {copy.inbox.heroTitleLead}{' '}
+              <span className="display__mark">{copy.inbox.heroTitleTurn}</span>
+            </h1>
+            <p className="subheading hero__subline">{copy.inbox.heroSubline}</p>
+            <div className="actions">
+              <button
+                className="button button--primary"
+                onClick={() => void sortAll()}
+                disabled={!messages || sorting}
+              >
+                {copy.inbox.sortAll}
+              </button>
+              <Link to="/coverage" className="button">
+                {copy.inbox.measure}
+              </Link>
+              <Link to="/install" className="button">
+                {copy.inbox.addToApp}
+              </Link>
+              <a className="button" href={REPOSITORY_URL}>
+                <GitHubIcon />
+                {copy.inbox.viewSource}
+              </a>
+            </div>
+            <label className="toggle">
+              <input
+                type="checkbox"
+                checked={privacy === 'device_only'}
+                onChange={(event) =>
+                  onPrivacyChange(event.target.checked ? 'device_only' : 'default')
+                }
+              />
+              <span className="toggle__text">
+                <strong>{copy.inbox.privateLabel}</strong>
+                <span className="muted">{copy.inbox.privateHelp}</span>
+              </span>
+            </label>
           </div>
-          <label className="toggle">
-            <input
-              type="checkbox"
-              checked={privacy === 'device_only'}
-              onChange={(event) =>
-                onPrivacyChange(event.target.checked ? 'device_only' : 'default')
-              }
-            />
-            <span className="toggle__text">
-              <strong>{copy.inbox.privateLabel}</strong>
-              <span className="muted">{copy.inbox.privateHelp}</span>
-            </span>
-          </label>
+          <HeroCollage />
         </div>
       </section>
 
-      <section className="band band--paper" aria-labelledby="inbox-title">
+      <Marquee />
+
+      <section className="band band--paper" aria-labelledby="how-title">
+        <div className="stack">
+          <h2 id="how-title" className="heading">
+            {copy.how.title}
+          </h2>
+          <ol className="how">
+            {copy.how.steps.map((step, index) => (
+              <li key={step.title} className={`how__step how__step--${index + 1}`}>
+                <span className="how__number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="how__title">{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          {!showAll &&
+            langFilter === 'all' &&
+            routeFilter === 'all' &&
+            visible.length > PREVIEW_COUNT && (
+              <div className="actions actions--center">
+                <button className="button" onClick={() => setShowAll(true)}>
+                  {copy.inbox.showAll(visible.length)}
+                </button>
+              </div>
+            )}
+        </div>
+      </section>
+
+      <section className="band band--mist" aria-labelledby="inbox-title">
         <div className="stack">
           <header className="stack stack--tight">
             <h2 id="inbox-title" className="heading">
@@ -228,7 +273,10 @@ export function Inbox({
           )}
 
           <ol className="messages">
-            {visible.map((item) => (
+            {(showAll || langFilter !== 'all' || routeFilter !== 'all'
+              ? visible
+              : visible.slice(0, PREVIEW_COUNT)
+            ).map((item) => (
               <MessageRow
                 key={item.id}
                 item={item}
@@ -270,6 +318,7 @@ function MessageRow({
 }) {
   return (
     <li className="message card">
+      <p className="message__eyebrow">{LANG_NAMES[item.lang]}</p>
       <p className="message__text" lang={htmlLang(item.lang)}>
         {item.text}
       </p>

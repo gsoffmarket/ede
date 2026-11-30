@@ -193,6 +193,7 @@ export function Coverage() {
           </div>
           {!runsLoaded && !error && <p className="muted">{copy.coverage.loading}</p>}
           {runsLoaded && rows.size === 0 && <p className="muted">{copy.coverage.empty}</p>}
+          {runsLoaded && rows.size > 0 && <Summary rows={rows} />}
           <CoverageTable rows={rows} />
         </div>
       </section>
@@ -244,11 +245,15 @@ function CoverageTable({ rows }: { rows: Map<MeasuredLang, CoverageRow> }) {
                     : '—'}
                 </td>
                 <td>
-                  {stats ? (
+                  <span
+                    className="route-cell"
+                    title={stats ? undefined : copy.coverage.routeNotMeasured(tested)}
+                  >
                     <RouteBadge route={routes.get(lang) ?? 'cloud'} />
-                  ) : (
-                    copy.coverage.routeNotMeasured(tested)
-                  )}
+                    {!measuredEnough(stats) && (
+                      <span className="muted">{copy.coverage.defaultRoute}</span>
+                    )}
+                  </span>
                 </td>
               </tr>
             );
@@ -295,4 +300,39 @@ function estimateMinutes(languages: number, perLanguage: number): number {
   const cloudMinutes = (languages * perLanguage) / CLOUD_PER_MINUTE;
   const nanoMinutes = (languages * (perLanguage + STABILITY_ITEMS) * NANO_SECONDS_PER_CALL) / 60;
   return Math.ceil(cloudMinutes + nanoMinutes);
+}
+
+function measuredEnough(stats: CoverageRow['stats'] | undefined): boolean {
+  const minN = ede.thresholds.minN;
+  return !!stats && stats.nano.n >= minN && stats.cloud.n >= minN;
+}
+
+// Summary turns the table into its headline: how many languages measured
+// on-device, how many to the cloud, how much evidence, and the egress fact
+// the Firestore rules guarantee for every stored on-device run.
+function Summary({ rows }: { rows: Map<MeasuredLang, CoverageRow> }) {
+  const routes = routesFor(rows);
+  const measured = MEASURED_LANGS.filter((lang) => measuredEnough(rows.get(lang)?.stats));
+  const onDevice = measured.filter((lang) => routes.get(lang) === 'device').length;
+  const answers = [...rows.values()].reduce(
+    (sum, row) => sum + row.stats.nano.n + row.stats.cloud.n,
+    0,
+  );
+  return (
+    <ul className="summary" aria-label={copy.coverage.title}>
+      <li className="summary__sticker summary__sticker--device">
+        {copy.coverage.summaryDevice(onDevice)}
+      </li>
+      <li className="summary__sticker summary__sticker--cloud">
+        {copy.coverage.summaryCloud(measured.length - onDevice)}
+      </li>
+      <li className="summary__sticker">
+        {copy.coverage.summaryUnmeasured(MEASURED_LANGS.length - measured.length)}
+      </li>
+      <li className="summary__sticker summary__sticker--answers">
+        {copy.coverage.summaryAnswers(answers)}
+      </li>
+      <li className="summary__sticker summary__sticker--egress">{copy.coverage.summaryEgress}</li>
+    </ul>
+  );
 }
