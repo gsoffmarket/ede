@@ -201,7 +201,7 @@ function CoverageTable({ rows }: { rows: Map<MeasuredLang, CoverageRow> }) {
   const routes = useMemo(() => routesFor(rows), [rows]);
   const percent = (x: number) => `${Math.round(x * 100)}%`;
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label={copy.coverage.title}>
       <table className="table numeric">
         <thead>
           <tr>

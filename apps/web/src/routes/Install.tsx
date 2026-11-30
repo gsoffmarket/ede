@@ -54,7 +54,12 @@ export function Install() {
           <h2 id="config-title" className="heading">
             {copy.install.configTitle}
           </h2>
-          <div className="table-wrap">
+          <div
+            className="table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label={copy.install.configTitle}
+          >
             <table className="table table--wrap">
               <thead>
                 <tr>

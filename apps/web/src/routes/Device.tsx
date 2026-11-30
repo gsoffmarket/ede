@@ -50,7 +50,9 @@ export function Device() {
             <dt>{copy.device.api}</dt>
             <dd>{device.apiPresent ? copy.device.present : copy.device.absent}</dd>
             <dt>{copy.device.availability}</dt>
-            <dd role="status">{checked ? device.availability : copy.chip.checking}</dd>
+            <dd>
+              <span role="status">{checked ? device.availability : copy.chip.checking}</span>
+            </dd>
           </dl>
           <div className="actions">
             <button

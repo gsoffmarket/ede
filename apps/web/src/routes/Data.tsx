@@ -86,7 +86,7 @@ export function Data() {
           <p className="numeric">
             <strong>{copy.data.macro(percent(report.macroAccuracy))}</strong>
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={copy.data.langidTitle}>
             <table className="table numeric">
               <thead>
                 <tr>
