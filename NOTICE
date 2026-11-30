@@ -1,0 +1,21 @@
+Ede
+Copyright 2026 George Ekere
+
+This product includes labelled data from the following datasets. Message
+text is redistributed unchanged except for whitespace normalisation;
+mentions were replaced with @user and URLs removed by the dataset authors.
+
+AfriSenti-SemEval 2023 (Hausa, Igbo, Nigerian Pidgin, Yorùbá)
+  https://github.com/afrisenti-semeval/afrisent-semeval-2023
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  Muhammad, S. H., et al. (2023). AfriSenti: A Twitter Sentiment Analysis
+  Benchmark for African Languages. arXiv:2302.08956.
+
+Tweet Sentiment Multilingual (English, French, German, Spanish, Hindi,
+Portuguese)
+  https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual
+  Licence: Creative Commons Attribution 3.0 Unported (CC BY 3.0); use must
+  also comply with the X (Twitter) Terms of Service.
+  Barbieri, F., Espinosa Anke, L., and Camacho-Collados, J. (2022). XLM-T:
+  Multilingual Language Models in Twitter for Sentiment Analysis and Beyond.
+  LREC 2022.

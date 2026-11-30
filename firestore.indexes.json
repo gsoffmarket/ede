@@ -1,0 +1,15 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "runs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "featureId", "order": "ASCENDING" },
+        { "fieldPath": "promptVersion", "order": "ASCENDING" },
+        { "fieldPath": "setVersion", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

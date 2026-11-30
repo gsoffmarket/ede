@@ -1,0 +1,9 @@
+{
+  "name": "@ede/example-minimal",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ede/core": "workspace:*",
+    "firebase": "13.4.0"
+  }
+}

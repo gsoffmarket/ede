@@ -1,0 +1,21 @@
+{
+  "name": "@ede/core",
+  "version": "1.0.0",
+  "description": "Language-aware routing for Firebase AI Logic hybrid inference",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --coverage"
+  },
+  "peerDependencies": {
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "firebase": "13.4.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -27,3 +27,4 @@ internal/
 *.webm
 *.mkv
 *.zip
+scripts/data/.cache/

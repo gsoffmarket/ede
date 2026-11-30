@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "hi",
+  "items": [
+    {
+      "id": "hi-727",
+      "text": "sandhya slman bat nai karega",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 727
+      }
+    },
+    {
+      "id": "hi-596",
+      "text": "ramzaan aur eid bahut bahut Mubarak ho i love u",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 596
+      }
+    },
+    {
+      "id": "hi-364",
+      "text": "main ye pic dekhne ke liye taiyar hu salman bhai",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 364
+      }
+    },
+    {
+      "id": "hi-251",
+      "text": "yaar guddu bilkul bachpan ki yaade ttro-taaza kr deta hai . . missing my childhood . . . :(",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 251
+      }
+    },
+    {
+      "id": "hi-378",
+      "text": "Muslim brothers sisters plz salman khan ko unlike karo aor lanat bhejo salman khan pr salman khan hindu higaya hai islo ezzat mat do bezaty karo Allah ki lanat hu is bodhy baba par",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 378
+      }
+    },
+    {
+      "id": "hi-470",
+      "text": "aaahuhuhu . . . . papa alwz do this . . . . muma part . . . . muma mana krti thi . . . papa de dete te chup k se . . . oh dad . . . i nvr forget nd will do same to u . . . when u get retire .",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 470
+      }
+    },
+    {
+      "id": "hi-717",
+      "text": "This page has become boring after that Gandalf's chutiyapa .",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 717
+      }
+    },
+    {
+      "id": "hi-541",
+      "text": "manav viggap to laddu wale ho , game to apne kabhi khele hi nhi :p",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 541
+      }
+    },
+    {
+      "id": "hi-403",
+      "text": "Picg hai woh ? ?",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 403
+      }
+    },
+    {
+      "id": "hi-669",
+      "text": "Iski ma chod do salman ki",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 669
+      }
+    },
+    {
+      "id": "hi-849",
+      "text": "and koi bhi match nhi hua with the graphics shown in the photo :3",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 849
+      }
+    },
+    {
+      "id": "hi-384",
+      "text": "if she ws frm SRCC mjhe to fir Oxford se hona chaiye tha !",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 384
+      }
+    },
+    {
+      "id": "hi-352",
+      "text": "Koun se page par hogi baat bhai koi soon RHA hay",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 352
+      }
+    },
+    {
+      "id": "hi-127",
+      "text": "To ,. . Dear Rupee ,. . . . . . . . . . . . . You Need To Calm Down Bro ! ! !. . D D D",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 127
+      }
+    },
+    {
+      "id": "hi-848",
+      "text": "sign up kijiye or daily 150 ka free recharge kijiye !",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 848
+      }
+    },
+    {
+      "id": "hi-510",
+      "text": "hahhahahaha . . so true . . doosre section wale toh chhupa diya karte the . . kehte the aagaye fir maangne . . :-(",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 510
+      }
+    },
+    {
+      "id": "hi-261",
+      "text": "tention lene se kuch ni hota",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 261
+      }
+    },
+    {
+      "id": "hi-737",
+      "text": "Bohot ache May this season of color bring you cheer and happiness. May the colors of the Holi continues to illuminate your life and",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 737
+      }
+    },
+    {
+      "id": "hi-651",
+      "text": "Ab kis baat bheek mang rha rha hath faila kr eid pr",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 651
+      }
+    },
+    {
+      "id": "hi-179",
+      "text": "we demand aap . . . . . . . . . . . . is bar bhi jeet aam admi ki hogi . . . . . . . . . . . . corruption walo ki nahiii",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 179
+      }
+    },
+    {
+      "id": "hi-78",
+      "text": "they tried to pull a fast one and say today is margarita day but that is false . we may be drinking margaritas but it is not margarita day !",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 78
+      }
+    },
+    {
+      "id": "hi-65",
+      "text": "Anand preparingg forg mainsg",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 65
+      }
+    },
+    {
+      "id": "hi-800",
+      "text": "@someUSER lowry's getting $12 mil over 2 years , lin's getting $25 over 3 but $14 . 8 mil in the 3rd year . i'd say toronto got better value .",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 800
+      }
+    },
+    {
+      "id": "hi-247",
+      "text": "@someUSER hey mick ! do you know what time you'll be signing in indianapolis on the 18th ?",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 247
+      }
+    },
+    {
+      "id": "hi-43",
+      "text": "Poojjya Narendra modiji good evning mera ek swpna hi aapkasaat ek selpy pooto chaiea anugrha deejia ples",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 43
+      }
+    },
+    {
+      "id": "hi-180",
+      "text": "bahut ho gaya ghumna phirna. ab paani sar se upar jaa raha hai.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 180
+      }
+    },
+    {
+      "id": "hi-757",
+      "text": "voo pajii tusi kitee chale gaye c",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 757
+      }
+    },
+    {
+      "id": "hi-484",
+      "text": "ye to sabne kiya hai , girls & boys , alike",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 484
+      }
+    },
+    {
+      "id": "hi-593",
+      "text": "Han bhaiyya.. Hindustani garv divas ki hardik badhaiyyan",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 593
+      }
+    },
+    {
+      "id": "hi-473",
+      "text": "tum ple aisa mat kro , tumhare liye bahut difficult hoga apne ghr mai batana bt u hve to do tht ple .. tum cmmnt b nh pad rhe hoge , ple admin aapko toh pata hoga ye kaun h aap toh kuch kar skte ho isse phele woh koi galat step le please ... thts my rqust ple",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 473
+      }
+    },
+    {
+      "id": "hi-374",
+      "text": "@vivekguptabmr rates the #unionbudget2015 as 'excellent'! @ibnlive",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 374
+      }
+    },
+    {
+      "id": "hi-97",
+      "text": "mujhe samajh nhi aa rha kya comment karu jo socha wo sabi logo ne kar diye . .",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 97
+      }
+    },
+    {
+      "id": "hi-34",
+      "text": "Pm ky sath videsh mantri bhi h modi",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 34
+      }
+    },
+    {
+      "id": "hi-85",
+      "text": "smooches from fido: yea or nay ? - july 6th was international kissing day (of the human sort) . later in the month , ca . . . http/URL",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 85
+      }
+    },
+    {
+      "id": "hi-634",
+      "text": "bhaijaan kaha ho",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 634
+      }
+    },
+    {
+      "id": "hi-666",
+      "text": "bhai i know . . . tabhi harami laundo ko hi tag kara tha",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 666
+      }
+    },
+    {
+      "id": "hi-276",
+      "text": "beta agr aisi hi achi life chahta hai to ladkiyo k chakkar me mt padiyo . kutta bna deti hain .",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 276
+      }
+    },
+    {
+      "id": "hi-799",
+      "text": "wah wah Turkes",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 799
+      }
+    },
+    {
+      "id": "hi-274",
+      "text": "Yr posesivenes ek had tk thk h par atleast freedm nd space relatinshp mein hna chahye bht jaruri h relnshp mein .",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 274
+      }
+    },
+    {
+      "id": "hi-72",
+      "text": "aayega ni to pitega",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 72
+      }
+    },
+    {
+      "id": "hi-27",
+      "text": "band karo ye atyachaar. #indvsuae",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 27
+      }
+    },
+    {
+      "id": "hi-213",
+      "text": "ek baar toh guddu ko bhi chalaney detey . . ya idhar bhi pair nahi pahunch rahe ? :p",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 213
+      }
+    },
+    {
+      "id": "hi-524",
+      "text": "Acchi hai mam",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 524
+      }
+    },
+    {
+      "id": "hi-6",
+      "text": "result me konsa bc univrsty tope mari ... jo itna wait kr rha h",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 6
+      }
+    },
+    {
+      "id": "hi-675",
+      "text": "my every year's story :|",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 675
+      }
+    },
+    {
+      "id": "hi-694",
+      "text": "@someUSER hi bob . 'm fine . tomorrow is a holiday here , all souls' day 'n the 15th republic day , another holiday . now i'm a little busy . . .",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 694
+      }
+    },
+    {
+      "id": "hi-31",
+      "text": "Thk h na kaam karenge",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 31
+      }
+    },
+    {
+      "id": "hi-57",
+      "text": "ye fhoole wale desh ki janta . ko fool ban rha h",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 57
+      }
+    },
+    {
+      "id": "hi-752",
+      "text": "\" my heart is gold , my twat is glass , c'mon baby can't ya see ? \" yes . . a glass twat . . better known as a \" womb with a view \" ;d lol !",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 752
+      }
+    },
+    {
+      "id": "hi-26",
+      "text": "rare , 300kg meteorite discovered in poland , biggest in eastern europe and may provide clues about earth's core: http/URL",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 26
+      }
+    },
+    {
+      "id": "hi-616",
+      "text": "Bhai aap kha baat krogge",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 616
+      }
+    },
+    {
+      "id": "hi-491",
+      "text": "after 2 days #fuckuover is the 20th most played song on my ipod . only another 400 or so plays til it beats what makes you beautiful",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 491
+      }
+    },
+    {
+      "id": "hi-39",
+      "text": "Dukkar h salman suwar kahi ka",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 39
+      }
+    },
+    {
+      "id": "hi-697",
+      "text": "add me gril",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 697
+      }
+    },
+    {
+      "id": "hi-51",
+      "text": "chor kamina kejriwala congress k corruption k bareme bolke 28seats kamaya aur congress k 8seat k support leka cm bangaya . .",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 51
+      }
+    },
+    {
+      "id": "hi-11",
+      "text": "aisa school ho to me kabhi ghar hi na jau . . .",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 11
+      }
+    },
+    {
+      "id": "hi-98",
+      "text": "are tera basic point h puri delhi ko free wi - fi dena . . . . ok",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 98
+      }
+    },
+    {
+      "id": "hi-839",
+      "text": "pehle pakistan ki taraf ek dal do . . . . sare terrorist khatam . . .",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 839
+      }
+    },
+    {
+      "id": "hi-551",
+      "text": "i recorded the wanted on celebrity juice so if anyone missed it , i'll stream it again on saturday if anyone wants to see it ?",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 551
+      }
+    },
+    {
+      "id": "hi-500",
+      "text": "Kash Modiji Aap Manmohan Singh se phly aa gy hoty....aj 2015 humara Desh kha phuch gya hota",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 500
+      }
+    }
+  ],
+  "stabilityIds": [
+    "hi-27",
+    "hi-34",
+    "hi-179",
+    "hi-737",
+    "hi-384",
+    "hi-213",
+    "hi-274",
+    "hi-352",
+    "hi-374",
+    "hi-247",
+    "hi-593",
+    "hi-276",
+    "hi-634",
+    "hi-669",
+    "hi-839",
+    "hi-551",
+    "hi-26",
+    "hi-57",
+    "hi-43",
+    "hi-470"
+  ],
+  "inboxIds": [
+    "hi-524",
+    "hi-51",
+    "hi-799",
+    "hi-596"
+  ]
+}

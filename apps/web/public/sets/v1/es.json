@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "es",
+  "items": [
+    {
+      "id": "es-40",
+      "text": "@user @user pobre @user ...le habrá dejado la mano roja de agarrarle tan fuerte",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 40
+      }
+    },
+    {
+      "id": "es-112",
+      "text": "Dicen que hay una primera vez para todo no",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 112
+      }
+    },
+    {
+      "id": "es-408",
+      "text": "@user si que me deja, pero no me deja elegir pincel, boligrafo, etc como en el tutorial y hace que quede un poco raro",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 408
+      }
+    },
+    {
+      "id": "es-683",
+      "text": "@user son mucho más emotivos",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 683
+      }
+    },
+    {
+      "id": "es-496",
+      "text": "@user trankila colorada ya saldra el sol paciencia",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 496
+      }
+    },
+    {
+      "id": "es-667",
+      "text": "Tengo tantas ideas y tantas cosas nuevas pensadas para hacer y tan pocos medios...",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 667
+      }
+    },
+    {
+      "id": "es-412",
+      "text": "@user la verdad es que estamos buscando full time",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 412
+      }
+    },
+    {
+      "id": "es-688",
+      "text": "@user En una hora me paso por vuestro espacio para grabar vídeos para mi canal de YouTube",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 688
+      }
+    },
+    {
+      "id": "es-337",
+      "text": "Pues última noche en Puente Genil hasta dentro de un tiempo! Mañana a comenzar una nueva etapa!!",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 337
+      }
+    },
+    {
+      "id": "es-703",
+      "text": "Que entro al youtube i casi tots los videos son de haul material escolar i pos mira",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 703
+      }
+    },
+    {
+      "id": "es-268",
+      "text": "Nos referimos a que hablas bien de los dentistas en general cuando todos nos tienen miedo @user Solo eso. Saluda al Coleta mayor!",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 268
+      }
+    },
+    {
+      "id": "es-528",
+      "text": "Me siento rara y muy incómoda porque he tenido que usar sujetador porque esta camiseta transparenta odio la vida",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 528
+      }
+    },
+    {
+      "id": "es-21",
+      "text": "@user @user @user @user HAHAHAHHA MMM NOS VAMOS EN 2 semanas y no tenemos ni hotel Pa la primera noche 😂😂😂",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 21
+      }
+    },
+    {
+      "id": "es-637",
+      "text": "@user No te estoy acusando... Pero estaba viendo esto... Y no se, me parecía raro. REPITO, NO ACUSO. http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 637
+      }
+    },
+    {
+      "id": "es-130",
+      "text": "Si tu día esta amargo \"pues dale una movida\" aveces el azúcar esta en el fondo.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 130
+      }
+    },
+    {
+      "id": "es-279",
+      "text": "Qué bonito es ser mujer y que te joda los planes que tenias y que te despierte el dolor de ovarios 😡😡😡😡",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 279
+      }
+    },
+    {
+      "id": "es-212",
+      "text": "@user OMG que rico. Quiero quiero , pero fijo soy el peor alumno pero quiero",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 212
+      }
+    },
+    {
+      "id": "es-853",
+      "text": "@user @user yo también tuve los libros de AMP y no me convecieron :/, yo pasé los exámenes pero gracias a los exámenes viejos",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 853
+      }
+    },
+    {
+      "id": "es-587",
+      "text": "hoy dia fue un di de genial y de compartir con los niños",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 587
+      }
+    },
+    {
+      "id": "es-174",
+      "text": "tío nadie que me siga es del fandom de twenty one pilots? que ha todos les gustan pero no son del fandom y",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 174
+      }
+    },
+    {
+      "id": "es-583",
+      "text": "@user a la próxima a ver si os veo",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 583
+      }
+    },
+    {
+      "id": "es-402",
+      "text": "Estoy demasiado perdida con todas las colaboraciones de los chicos en los eventos de año nuevo",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 402
+      }
+    },
+    {
+      "id": "es-104",
+      "text": "los rts de Leila son los mejores",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 104
+      }
+    },
+    {
+      "id": "es-770",
+      "text": ".@user @user @user Genial, muchas gracias Si te gusta, no olvides suscribirte. #MktCineMN #MarketerosNocturnos",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 770
+      }
+    },
+    {
+      "id": "es-714",
+      "text": "Acabo de ver una chamaca con un piercing de mota en el ombligo. Lo peor es que tiene cara de que lo que fuma es jamón",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 714
+      }
+    },
+    {
+      "id": "es-701",
+      "text": "@user a mi me renovaron y no me tocaron (hasta ahora) el sueldo así que ando más o menos easy",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 701
+      }
+    },
+    {
+      "id": "es-686",
+      "text": "@user No lo sabía y me hace mucha ilusión. Muchas gracias, buenos días",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 686
+      }
+    },
+    {
+      "id": "es-214",
+      "text": "Hoy hace una semana de la II Cadena Humana al Refugio Elorrieta, y hoy estrenamos el vídeo oficial!! Comparte http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 214
+      }
+    },
+    {
+      "id": "es-123",
+      "text": "@user Bueno, no es tanto lo mayor como cuánto de campo sea usted. Sos cartaguito en cada aspecto de tu vida, por lo visto.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 123
+      }
+    },
+    {
+      "id": "es-115",
+      "text": "No era a ti, pero tu también vente @user",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 115
+      }
+    },
+    {
+      "id": "es-343",
+      "text": "@user Feliz Navidad Marita... Un fuerte abrazo",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 343
+      }
+    },
+    {
+      "id": "es-512",
+      "text": "@user , no hay que sentirse mal por ya no querer creo que es bueno saber lo que uno quiere y lo que no",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 512
+      }
+    },
+    {
+      "id": "es-384",
+      "text": "#LatinaTeMaltrata achachaaaaay, primero los \"intocables\" de los realities y ahora esto, se dan cuenta quiénes dirigen la Tv Basura?",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 384
+      }
+    },
+    {
+      "id": "es-632",
+      "text": "Estos panes integrales de #ProsanaFoods están riquísimos. Disponibles hoy! Más información en…",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 632
+      }
+    },
+    {
+      "id": "es-697",
+      "text": "@user La próxima vez que no vea lo entrevisto y pregunto que escucha.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 697
+      }
+    },
+    {
+      "id": "es-854",
+      "text": "@user me fascinas , me provocas , me arrechas !!!! Quiero conocerte y cogerte como nunca e cogido a nadie",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 854
+      }
+    },
+    {
+      "id": "es-832",
+      "text": "@user de fijoooo. Y luego juntos olvidamos que fuimos a Palmares",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 832
+      }
+    },
+    {
+      "id": "es-313",
+      "text": "@user @user @user @user ese es Seve que se pone exquisito. Yo más de andar por casa (menos florida)",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 313
+      }
+    },
+    {
+      "id": "es-19",
+      "text": "@user @user @user @userMujer que trabajo tan sufrido se pasa mál verdad jajaja eso es bueno muchos mimos",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 19
+      }
+    },
+    {
+      "id": "es-419",
+      "text": "un libro en mis manos era un motivo para ser feliz",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 419
+      }
+    },
+    {
+      "id": "es-117",
+      "text": "@user pues ya no le quiero tanto, como dices en tu último vídeo es que no ha sido nada épico ni emotivo, esta vez me ha decepcionado",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 117
+      }
+    },
+    {
+      "id": "es-200",
+      "text": "#ElRegaloQueNuncaLlegó fue el vaquero Wody y su caballo, los imprimi ise mi recortable pero no lo niego fui feliz con lo que me alcanzaba",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 200
+      }
+    },
+    {
+      "id": "es-467",
+      "text": "@user abrazo sororoso nos encontraremos",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 467
+      }
+    },
+    {
+      "id": "es-804",
+      "text": "@user y en Chile hubo terremoto de 7,7. El 2016 es el peor año.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 804
+      }
+    },
+    {
+      "id": "es-522",
+      "text": "@user faltabas mi samo, la familia unida jajajajaja, te extraño, venn",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 522
+      }
+    },
+    {
+      "id": "es-24",
+      "text": "No me sorprende que 2ne1 se haya separado, man. Pero aún así me dio en el cora bc es un grupo legendario y empecé mi era kpop con ellas",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 24
+      }
+    },
+    {
+      "id": "es-798",
+      "text": "@user ..por cierto, en USA obligan a parir a una niña de 12 años, embarazada a caua de una violación..? (Es para unas amigas)",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 798
+      }
+    },
+    {
+      "id": "es-777",
+      "text": "@user La sensación térmica va de la mano de la humedad, a más humedad peor y más bochorno, la cosa estaba seca en ese momento!",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 777
+      }
+    },
+    {
+      "id": "es-276",
+      "text": "He llegado a mi casa (AL FIN), y el dolor del sacro ha empezado a agudirzarse",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 276
+      }
+    },
+    {
+      "id": "es-558",
+      "text": "Como destrozaba el puto movil ahora mismo",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 558
+      }
+    },
+    {
+      "id": "es-179",
+      "text": "@user felices 24 caballero un placer leerte!",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 179
+      }
+    },
+    {
+      "id": "es-473",
+      "text": "@user Ya, estoy jugando al ratón y al gato. No solo voy, me quedo a dormir mañana en vuestro hotel. Quedamos fijo.",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 473
+      }
+    },
+    {
+      "id": "es-627",
+      "text": "@user @user @user @user @user @user @user @user Vamos mal, no... peor",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 627
+      }
+    },
+    {
+      "id": "es-734",
+      "text": "@user qué bien suena una nórdica hablando en argento",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 734
+      }
+    },
+    {
+      "id": "es-614",
+      "text": "@user Anda que no nos hemos subido ahí tu y yo en el paseo nuevo, en fiestas de semana grande ...",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 614
+      }
+    },
+    {
+      "id": "es-221",
+      "text": "@user @user @user @user Si es así el spoiler, me va a emocionar ver esa localización en concreto",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 221
+      }
+    },
+    {
+      "id": "es-401",
+      "text": "@user Bienvenida a mi TL!",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 401
+      }
+    },
+    {
+      "id": "es-164",
+      "text": "Nivel de inglés Sra @user ? Alto. Traduzca juguete. Toy. Úselo en una oración. Toy triste. Awww, vengache pa' acá",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 164
+      }
+    },
+    {
+      "id": "es-585",
+      "text": "Cuando cuando estás taaann cansado que no podes dormir",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 585
+      }
+    },
+    {
+      "id": "es-441",
+      "text": "@user @user @user @user Limbo administrativo que dura ya casi 9 años...",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 441
+      }
+    }
+  ],
+  "stabilityIds": [
+    "es-117",
+    "es-384",
+    "es-174",
+    "es-853",
+    "es-528",
+    "es-200",
+    "es-19",
+    "es-21",
+    "es-343",
+    "es-770",
+    "es-123",
+    "es-832",
+    "es-697",
+    "es-703",
+    "es-164",
+    "es-585",
+    "es-558",
+    "es-777",
+    "es-714",
+    "es-667"
+  ],
+  "inboxIds": [
+    "es-467",
+    "es-528",
+    "es-112",
+    "es-313"
+  ]
+}

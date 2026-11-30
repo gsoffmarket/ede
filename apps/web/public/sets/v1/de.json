@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "de",
+  "items": [
+    {
+      "id": "de-758",
+      "text": "ALEMANHA (4-5-1): Neuer; Schmelzer, Hummels, Mertesacker, Lahm; Gündogan, Khedira, Özil, Müller, Reus; Klose",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 758
+      }
+    },
+    {
+      "id": "de-759",
+      "text": "@user Ganz schön lange, äh, langsame Leitung :-)",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 759
+      }
+    },
+    {
+      "id": "de-425",
+      "text": "neues von #catrice ♥ meine kleine, aber sehr feine Ausbeute #beauty #newin #iloveit #pinkerbell #blush… http",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 425
+      }
+    },
+    {
+      "id": "de-854",
+      "text": "@user @user live Stream vom Boot aus geniale Idee",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 854
+      }
+    },
+    {
+      "id": "de-5",
+      "text": "@user ah. Hatte nur bis radolfzell geschaut wegen ticket. Aber so isses fast normal ;)",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 5
+      }
+    },
+    {
+      "id": "de-173",
+      "text": "Morgen beginnt die Schule *-* endlich :*",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 173
+      }
+    },
+    {
+      "id": "de-390",
+      "text": "@user ...oh, Packung leer. Mist.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 390
+      }
+    },
+    {
+      "id": "de-498",
+      "text": "wieso zeigt twitter jetzt einfach so fotos an?? als wär dieser conversation-scheiß nicht schon schlimm genug gewesen... fuck you twitter",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 498
+      }
+    },
+    {
+      "id": "de-145",
+      "text": ".@user:Bundestagswahl: Steinbrücks Erfahrungen http #faz",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 145
+      }
+    },
+    {
+      "id": "de-668",
+      "text": "RT @user: YES da seid ihr richtig! RT @user: 1031 #S21-Gegner demonstrieren jetzt im Rathaus bei Gemeinderatssitzung z…",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 668
+      }
+    },
+    {
+      "id": "de-72",
+      "text": "Hab morgen nicht viel Zeit zu packen &amp; noch nichts gepackt..tja.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 72
+      }
+    },
+    {
+      "id": "de-683",
+      "text": "Endlich wieder! (@ Stadionbad w/ @user) http",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 683
+      }
+    },
+    {
+      "id": "de-491",
+      "text": "@user Ich:*ihn anschauen* *lach* Jtz hast dus versaut!*neben ihn in bett leg*",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 491
+      }
+    },
+    {
+      "id": "de-507",
+      "text": "Wenigstens weiß ich, dass meine Fotos nicht besonders gut sind.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 507
+      }
+    },
+    {
+      "id": "de-367",
+      "text": "Ich wäre gerne schwarz geboren. - tanzen - nie wieder bräunen - geile haare - einfach Nice ass- just black",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 367
+      }
+    },
+    {
+      "id": "de-769",
+      "text": "\"Die Sonntagszeitungen müssen sich stärker in Richtung Magazin entwickeln.\" NZZaS-Chef Felix E. Müller im Interview http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 769
+      }
+    },
+    {
+      "id": "de-99",
+      "text": "Meine Billig-Drillisch-Deutschland-SIM roamed nicht mal. Bin also quasi komplett abschnur. (Simkarte kaufen war mir zu nervig)",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 99
+      }
+    },
+    {
+      "id": "de-373",
+      "text": "RT @user: Übrigens ist GarageBand für iOS aktuell gratis, für alle. http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 373
+      }
+    },
+    {
+      "id": "de-24",
+      "text": "RT @user: liebe @user, dein Duschgel schmeckt nicht #tranzparenztweet",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 24
+      }
+    },
+    {
+      "id": "de-204",
+      "text": "stoner...paul musste seine geliebte katze louie einschläfern raucht 1 für louie &amp; ihn...&amp; schreibt was zum video http",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 204
+      }
+    },
+    {
+      "id": "de-67",
+      "text": "RT @user: Nix Mecker: Schlagende Argumente gegen autofahrende Frauen in Saudi-Arabien http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 67
+      }
+    },
+    {
+      "id": "de-172",
+      "text": "RT @user: #Bundestagswahl 2013: 40,5 Prozent der Wahlberechtigten sind nicht im Bundestag vertreten #btw13 #cdu #spd #linke http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 172
+      }
+    },
+    {
+      "id": "de-545",
+      "text": "@user @user @user @user @user @user @user ich kann nicht mehr warten auf die Daten!!",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 545
+      }
+    },
+    {
+      "id": "de-371",
+      "text": "@user sei nicht so böse D:",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 371
+      }
+    },
+    {
+      "id": "de-149",
+      "text": "@user Oh ja, bitte mal Bescheid geben, wenn Helene Fischer dran ist!",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 149
+      }
+    },
+    {
+      "id": "de-106",
+      "text": "@user in der S71, ich versuch schnell Martin zu erreichen",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 106
+      }
+    },
+    {
+      "id": "de-791",
+      "text": "Freunde! Wat sin wir fickerig! Dat wird wat jaaanz großes morgen, versprochen. Wie immer eigentlich. Und der... http",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 791
+      }
+    },
+    {
+      "id": "de-156",
+      "text": "@user ich sitz neben ihr und muss catch the millionäääär schauen ja, denkste das ist SPANNEND?",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 156
+      }
+    },
+    {
+      "id": "de-530",
+      "text": "@user #HalaMadrid Hihi da haste was verpasst ;) Danke fürs folgen. Und viel Spaß auf meiner TL :)",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 530
+      }
+    },
+    {
+      "id": "de-591",
+      "text": "@user der Thies haut sich die Knie wund.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 591
+      }
+    },
+    {
+      "id": "de-577",
+      "text": "Uh, Andrew Garfield bei Doctor Who. Muss immer lachen, wegen seinem komischen Kopf",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 577
+      }
+    },
+    {
+      "id": "de-239",
+      "text": "RT @user: @user Kein Problem. Wir müssen was machen, damit Cody überall bekannt wird und mehr Konzerte in Deutschland ma…",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 239
+      }
+    },
+    {
+      "id": "de-646",
+      "text": "@user ich auch nicht. *genius*",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 646
+      }
+    },
+    {
+      "id": "de-796",
+      "text": "RT @user: 1017 Starkes Polizeiaufgebot riegelt die unübersichtliche Gegend ab. #MaHe",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 796
+      }
+    },
+    {
+      "id": "de-46",
+      "text": "ähm @user gugg ma was dieses paderborn mit düsseldorf macht. o.O",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 46
+      }
+    },
+    {
+      "id": "de-538",
+      "text": "Österreich: Koller bleibt Nationaltrainer http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 538
+      }
+    },
+    {
+      "id": "de-702",
+      "text": "Nase sitzt zu. Muss aufs Klo. Hasse es.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 702
+      }
+    },
+    {
+      "id": "de-83",
+      "text": "@user @user Ich schrecke eben vor nichts zurück - wohl auch dank Amnesie :DD",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 83
+      }
+    },
+    {
+      "id": "de-77",
+      "text": "Witzige Auseinandersetzung mit Neurosen. mlG. Kurt (@user http",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 77
+      }
+    },
+    {
+      "id": "de-682",
+      "text": "#Nottingham #Forest führt im Capital One Cup mit 1-0 gegen #Millwall durch #Derbyshire.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 682
+      }
+    },
+    {
+      "id": "de-777",
+      "text": "Bitte sagt mir, dass es noch eine andere Bedeutung für 'chicken grease' gibt, als die im Urban Dict!!! #manchmalwillichswirklichnichtwissen",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 777
+      }
+    },
+    {
+      "id": "de-474",
+      "text": "RT @user: Spackos #wiepeinlich #S04BVB",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 474
+      }
+    },
+    {
+      "id": "de-619",
+      "text": "\"Wenn mer Glück ham, nibbelt se ab.\" #tatort",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 619
+      }
+    },
+    {
+      "id": "de-516",
+      "text": ":( RT @user: Puasa hari terakhir 1434H. Sedih banget rasanyaaaaa:( Zeit vergeht so schnell:(",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 516
+      }
+    },
+    {
+      "id": "de-301",
+      "text": "Einfach + Ehrlich + Erfolgreich Keine Konkurenz zu Ihrem jetzigen Geschäft http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 301
+      }
+    },
+    {
+      "id": "de-555",
+      "text": "Kalt. Kopfschmerzen und keine Lust. -.-",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 555
+      }
+    },
+    {
+      "id": "de-120",
+      "text": "@user Aus diesem Internet. #Teufelszeug. Irgend so eine Seite in Paris ...^^",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 120
+      }
+    },
+    {
+      "id": "de-472",
+      "text": "@user besser wirds dadurch leider auch nicht ;-)",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 472
+      }
+    },
+    {
+      "id": "de-421",
+      "text": "Blutige Burger (Mittags-Pausen-Krimi) eBook: Manuela Mendez: Amazon.de: Kindle-Shop http kostenlos #kindle",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 421
+      }
+    },
+    {
+      "id": "de-469",
+      "text": "Steinbach: Gegen Menschenhandel mit aller Kraft vorgehen http",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 469
+      }
+    },
+    {
+      "id": "de-532",
+      "text": "Never mention oben “@neb68: Zwerg (unten) mag Platzzuweisungen.”",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 532
+      }
+    },
+    {
+      "id": "de-419",
+      "text": "@user Gerne doch, lieber Tim. :D [Oder wer verwendet noch Janetter bei euch?^^]",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 419
+      }
+    },
+    {
+      "id": "de-776",
+      "text": "\"Mika Todd und Chelsea Ching werden heiraten\" .. ja, das war bevor @user mir mitteilte, dass Chelsea sich verlobt hat *g*",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 776
+      }
+    },
+    {
+      "id": "de-21",
+      "text": "Unnötiger scheiß. Ernsthaft.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 21
+      }
+    },
+    {
+      "id": "de-632",
+      "text": "@user die Schönheit ankommt. Endlich mir folgt. Thanks heaps :)",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 632
+      }
+    },
+    {
+      "id": "de-476",
+      "text": "@user Hahaha der würde sich vor lauter McLachflashs nicht mehr einkriegen 😂😂😂",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 476
+      }
+    },
+    {
+      "id": "de-501",
+      "text": "RT @user: Mopedfahrer nach Verkehrsunfall in Radebeul leicht verletzt – Polizei sucht nach Zeugen. http",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 501
+      }
+    },
+    {
+      "id": "de-700",
+      "text": "Ich misstraue jedem, der seine Pizza mit Besteck ist.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 700
+      }
+    },
+    {
+      "id": "de-60",
+      "text": "Mit DE-Mail können die Behörden™ weiterhin über TKÜV bei den DE-Mail-Providern zentral abschnorcheln. Bei end-to-end s/mime (ala SigV) nicht",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 60
+      }
+    },
+    {
+      "id": "de-192",
+      "text": "Head-Ache Die Down",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 192
+      }
+    }
+  ],
+  "stabilityIds": [
+    "de-777",
+    "de-646",
+    "de-204",
+    "de-373",
+    "de-683",
+    "de-474",
+    "de-77",
+    "de-491",
+    "de-577",
+    "de-371",
+    "de-530",
+    "de-702",
+    "de-46",
+    "de-668",
+    "de-700",
+    "de-60",
+    "de-469",
+    "de-472",
+    "de-149",
+    "de-173"
+  ],
+  "inboxIds": [
+    "de-83",
+    "de-759",
+    "de-619",
+    "de-632"
+  ]
+}

@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": []
+  "references": [{ "path": "packages/ede" }, { "path": "apps/web" }, { "path": "examples/minimal" }]
 }

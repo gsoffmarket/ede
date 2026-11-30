@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "pt",
+  "items": [
+    {
+      "id": "pt-249",
+      "text": "EU NAO ACREDITO QUE O AZUL PERDEU NAO ACREDITO #MasterChefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 249
+      }
+    },
+    {
+      "id": "pt-36",
+      "text": "ALGUÉM POR FAVOR ELIMINA A MIRIAM E FAZ MEU VITOR B VOLTAR #MasterChefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 36
+      }
+    },
+    {
+      "id": "pt-488",
+      "text": "Só eu que tô shippando o chef convidado Com Douglas? Scr #MasterChefBR",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 488
+      }
+    },
+    {
+      "id": "pt-779",
+      "text": "Eu rindo da Sophia fazendo carão no #VideoShowAoVivo kkkkkk #SophiaNoVídeoShowAoVivo",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 779
+      }
+    },
+    {
+      "id": "pt-713",
+      "text": "E essa intro felomenal com o cazalbé no #TheNoite",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 713
+      }
+    },
+    {
+      "id": "pt-74",
+      "text": "Vendo o lindo do @user no #TheNoite 😍",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 74
+      }
+    },
+    {
+      "id": "pt-23",
+      "text": "fátima bernardes maravilhosa no #VideoShowAoVivo",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 23
+      }
+    },
+    {
+      "id": "pt-267",
+      "text": "Triste demais ver que o Danilo tá tão focado assim na política e perdendo a essência dele #TheNoite",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 267
+      }
+    },
+    {
+      "id": "pt-255",
+      "text": "Não acredito que vou ter que esperar... #FicaVitorB #MasterChefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 255
+      }
+    },
+    {
+      "id": "pt-805",
+      "text": "#AltasHoras bora que tem pra hoje ..",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 805
+      }
+    },
+    {
+      "id": "pt-52",
+      "text": "@user dançando no #Encontro me lembrou o pedro no bbb 😂😂😂",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 52
+      }
+    },
+    {
+      "id": "pt-210",
+      "text": "Assistindo o #encontro , bateu aquela saudade da mamãe , abraço dela o castigo dela e o amor de sempre , coração apertado",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 210
+      }
+    },
+    {
+      "id": "pt-21",
+      "text": "Vanessa da Mata acabou com a fofurice do parto da mala da Bela Gil kkkkkk #AltasHoras",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 21
+      }
+    },
+    {
+      "id": "pt-855",
+      "text": "Só pelo rolê da Mirian hj.. tá demorando! #MasterChefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 855
+      }
+    },
+    {
+      "id": "pt-56",
+      "text": "#altashoras vários boyzinhos na plateia do altas horas",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 56
+      }
+    },
+    {
+      "id": "pt-86",
+      "text": "Essa menina sou eu na vida hahahaha #Encontro",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 86
+      }
+    },
+    {
+      "id": "pt-214",
+      "text": "Além do prefeito do município, Joares Ponticelli, e o vice, Caio Tokarski. #AgoraéTubarao #conselheiros #encontro #gestao #catubarao",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 214
+      }
+    },
+    {
+      "id": "pt-486",
+      "text": "#MasterChefBR torta crua, não pode!",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 486
+      }
+    },
+    {
+      "id": "pt-536",
+      "text": "Gente que graça esse filho do Groisman s2 #papapaparalizou #tchan #AltasHoras",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 536
+      }
+    },
+    {
+      "id": "pt-24",
+      "text": "Alô NET, voces tão fora do ar?! Arrumem por favor que eu quero assistir #MasterChefBR hojeeee",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 24
+      }
+    },
+    {
+      "id": "pt-775",
+      "text": "Galera, reprise de #MasterChefBR hoje ás 19h30 no @user, quem perdeu terça na @user, assistam. Rumores de que tá incrível!",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 775
+      }
+    },
+    {
+      "id": "pt-114",
+      "text": "Aprendam, enviar vídeo ou fotos pode ser também crime #Encontro",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 114
+      }
+    },
+    {
+      "id": "pt-582",
+      "text": "Vergonha alheia #Encontro",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 582
+      }
+    },
+    {
+      "id": "pt-509",
+      "text": "Sophia Abrahão chorando, me representou! #AltasHoras",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 509
+      }
+    },
+    {
+      "id": "pt-425",
+      "text": "Sandy sempre maravilhosa ❤ #Encontro",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 425
+      }
+    },
+    {
+      "id": "pt-30",
+      "text": "Se alguém me fala que é termogênico, eu devolvo o prato na hora #MasterChefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 30
+      }
+    },
+    {
+      "id": "pt-493",
+      "text": "#MaisVoce..Ana o FGTS não é descontado..é benefício..mas é direito nosso. O meu estava ok",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 493
+      }
+    },
+    {
+      "id": "pt-175",
+      "text": "Após #TheNoite tem @user no comando do #sbtnoticias com as principais notícias do Brasil e do mundo! #NãoPercam! #RT?!",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 175
+      }
+    },
+    {
+      "id": "pt-794",
+      "text": "Ana Maria tá em matando de vontade de comer esses sanduíches doces...que arraso isso 😍 #MaisVocê",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 794
+      }
+    },
+    {
+      "id": "pt-399",
+      "text": "#VideoShowAoVivo não gosto da atuação dessa Antônia Morais,a Cléo e bem melhor.",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 399
+      }
+    },
+    {
+      "id": "pt-38",
+      "text": "Srta Iozzi no #VideoShowAoVivo foi que pedi mesmo! 😍😍",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 38
+      }
+    },
+    {
+      "id": "pt-80",
+      "text": "#MasterChefBR Já estou aqui ansiosa pra assistir. 😬😬😬😬😬",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 80
+      }
+    },
+    {
+      "id": "pt-31",
+      "text": "\"Parece meu pai me emprestando o carro\" REAL OFICIAL #MasterChefBR",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 31
+      }
+    },
+    {
+      "id": "pt-691",
+      "text": "#VideoShowAoVivo manda um abraço pra minha MÃE no Maranhão que está passando um momento difícil",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 691
+      }
+    },
+    {
+      "id": "pt-824",
+      "text": "Lua maravilhosa, segue normal #Encontro",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 824
+      }
+    },
+    {
+      "id": "pt-97",
+      "text": "Quem aparece no clipe do Guilherme Arantes, é a Totia Meireles #VideoShowAoVivo",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 97
+      }
+    },
+    {
+      "id": "pt-830",
+      "text": "@user para presidente do Brasil! #ConversaComBial #CarênciaPolítica",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 830
+      }
+    },
+    {
+      "id": "pt-814",
+      "text": "#Encontro Meu pai teve 8 irmãos, minha mãe 9, eu Jesue tive 4 irmãos, eu tive 2 filhos, tempos diferentes.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 814
+      }
+    },
+    {
+      "id": "pt-170",
+      "text": "Começou o #TheNoite com o Charlie Hunnam",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 170
+      }
+    },
+    {
+      "id": "pt-400",
+      "text": "\"A Mayara tem um negócio assim (...) ahhh vou ter que falar\" hahaha Coisa de Irmãs #ConversaComBial #MaiaraeMaraisaNoBial @user",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 400
+      }
+    },
+    {
+      "id": "pt-543",
+      "text": "vitor b é o menino que cortou o dedo ele não tem mais nome #MasterChefBr",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 543
+      }
+    },
+    {
+      "id": "pt-649",
+      "text": "Vendo @user no #TheNoite falando de #desarmamento",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 649
+      }
+    },
+    {
+      "id": "pt-468",
+      "text": "Esse ep ia ser o mlhr se a Miriam tivesse saído #MasterChefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 468
+      }
+    },
+    {
+      "id": "pt-91",
+      "text": "#MaisVoce nos tts = Qual o acidente dessa vez com a Ana maria?",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 91
+      }
+    },
+    {
+      "id": "pt-665",
+      "text": "Chorando junto... Adoção ❤ #Encontro",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 665
+      }
+    },
+    {
+      "id": "pt-625",
+      "text": "Catra vai ser pai again, novidade nenhuma kfjfondpzmdldmdl #TheNoite",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 625
+      }
+    },
+    {
+      "id": "pt-608",
+      "text": "#videoshowaovivo Totia Meirelles é a musa do clipe Guilherme Arantes.",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 608
+      }
+    },
+    {
+      "id": "pt-102",
+      "text": "#MasterChefBR Ai eu só sei que perdi o programa quando entro no twitter e vejo o top .😢",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 102
+      }
+    },
+    {
+      "id": "pt-634",
+      "text": "Vanessa da Matta tá parecendo a Beth Carvalho #altashoras",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 634
+      }
+    },
+    {
+      "id": "pt-310",
+      "text": "Só esperando pra ver qual será a treta da Mirian hoje #MasterChefBR",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 310
+      }
+    },
+    {
+      "id": "pt-251",
+      "text": "@user cantando nossa musa eterna #elisregina no #ConversaComBial",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 251
+      }
+    },
+    {
+      "id": "pt-525",
+      "text": "Quem é pra sair tá ficando, e quem é pra ficar tá saindo 🤔 Não tô entendendo nada #MasterChefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 525
+      }
+    },
+    {
+      "id": "pt-517",
+      "text": "se fosse eu eu ia fazer macarrão com sardinha enlatada kkkkkkkk #MasterChefBr",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 517
+      }
+    },
+    {
+      "id": "pt-377",
+      "text": "Tomara que os cara continue cortando o dedo pra ter provas assim! Hehe #MasterChefBR",
+      "label": "positive",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 377
+      }
+    },
+    {
+      "id": "pt-177",
+      "text": "Mirian, vem ser escrota aqui fora #MasterchefBR",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 177
+      }
+    },
+    {
+      "id": "pt-318",
+      "text": "#VideoShowAoVivo fiquei \"aguarrada\" na TV achando que era a Claudia Raia 🙄",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 318
+      }
+    },
+    {
+      "id": "pt-672",
+      "text": "\"quando ela é mais velha\" alô #encontro quando vai ter o dos boy e colocar a madame @user pq homem pode mas mulher nao ne",
+      "label": "negative",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 672
+      }
+    },
+    {
+      "id": "pt-235",
+      "text": "Querem evitar ser vítima de abuso. Mas e cm se evita q novos abusadores surjam? Ser um abusador tem uma causa. Temos q trata-la!! #Encontro",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 235
+      }
+    },
+    {
+      "id": "pt-688",
+      "text": "A mãe de Sophia Abrahão é a cara de Sheila Mello 😂 #AltasHoras",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 688
+      }
+    },
+    {
+      "id": "pt-784",
+      "text": "#VideoShowAoVivo É a Fátima Bernardes disfarçada. Bjos Joca e Ota.",
+      "label": "neutral",
+      "source": {
+        "dataset": "cardiffnlp/tweet_sentiment_multilingual",
+        "split": "test",
+        "row": 784
+      }
+    }
+  ],
+  "stabilityIds": [
+    "pt-543",
+    "pt-31",
+    "pt-24",
+    "pt-486",
+    "pt-210",
+    "pt-649",
+    "pt-170",
+    "pt-21",
+    "pt-38",
+    "pt-509",
+    "pt-794",
+    "pt-830",
+    "pt-824",
+    "pt-805",
+    "pt-235",
+    "pt-688",
+    "pt-310",
+    "pt-102",
+    "pt-425",
+    "pt-74"
+  ],
+  "inboxIds": [
+    "pt-377",
+    "pt-468",
+    "pt-814",
+    "pt-36"
+  ]
+}

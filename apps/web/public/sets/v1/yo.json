@@ -1,0 +1,634 @@
+{
+  "setVersion": "v1",
+  "lang": "yo",
+  "items": [
+    {
+      "id": "yo-1550",
+      "text": "láyé ayélujára òde ònìí a lè ṣe ìwádìí tó kún rẹ́rẹ́ lára ìbò orí ẹ̀rọ alátagbà",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1550
+      }
+    },
+    {
+      "id": "yo-404",
+      "text": "igboro daru pelu idunu ati ajoyo ni igba ti egbe agbabolu nijeria ti a mo si super eagles gba ife eye",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 404
+      }
+    },
+    {
+      "id": "yo-37",
+      "text": "eric cantona ló fa sábàbí bí mo ṣe di olólùfẹ́ ẹgbẹ́ agbá bọ́ọ̀lú manchester united ní ọdún",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 37
+      }
+    },
+    {
+      "id": "yo-3049",
+      "text": "njẹ́ tí ayé bá parẹ́ lọ́jọ́ mẹ́wàáòní ṣé ẹ̀yin ti ṣetán láti bá ẹlẹ́dàá yín pàdé jinle gt",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3049
+      }
+    },
+    {
+      "id": "yo-4299",
+      "text": "níbo wá ni àwọn tó lo ayé lánàá lọ lẹ́hìn tí ikú lù wọ́n ní kùmọ̀ ṣe pé ọ̀run kọ́ lọ́ lọ ọ̀run àpáàdì ni",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4299
+      }
+    },
+    {
+      "id": "yo-3973",
+      "text": "ká mọ́ purọ́ ọ̀ràn an ká mí lára gógógó torí kò sí n ó ṣe",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3973
+      }
+    },
+    {
+      "id": "yo-218",
+      "text": "o ò mọ nǹkankan kò sí ohun da tó yorùbá",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 218
+      }
+    },
+    {
+      "id": "yo-2047",
+      "text": "àwọn wo ni yorùbá ń pè ní agbógungbọ́rọ̀",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2047
+      }
+    },
+    {
+      "id": "yo-4027",
+      "text": "egbon ti da nkan sile ogbeni alakoweyoruba a fi ka βƺ won pe o̶̷̩̥̊͡ to ge i hope",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4027
+      }
+    },
+    {
+      "id": "yo-2476",
+      "text": "oruko mi adetola omo oginni emi ni alase ati oludari ile ise floemmproperties abi mi ilu akure omo il",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2476
+      }
+    },
+    {
+      "id": "yo-3191",
+      "text": "ejor egbe iyan ati efo riro mi wa mo ti fe jeun latarooo",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3191
+      }
+    },
+    {
+      "id": "yo-4314",
+      "text": "ti awon ebi ba pe yin no ofen manu eyin no e pe wan no ajokuta ma momi ajegbe ma muto ema gba gbere fun awon alaimore",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4314
+      }
+    },
+    {
+      "id": "yo-1383",
+      "text": "òtítọ́ korò kí a yé é pa òtítọ́ rẹ́ truth is bitter the truth should not be silenced",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1383
+      }
+    },
+    {
+      "id": "yo-4019",
+      "text": "èjìlù àti málàkì wá bẹ ọmọlẹ́bí wọn olúgbani olorì àdó wó àmọ́ ìròyìn ọba ti wàjà ni wọ́n dé bá àna wọn ti dòrìṣà",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4019
+      }
+    },
+    {
+      "id": "yo-3195",
+      "text": "se o ti de level yi ni",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3195
+      }
+    },
+    {
+      "id": "yo-3507",
+      "text": "orúkọ wo ni ìran káàárọ̀oòjíire ń pe ẹranko inú àwòrán yìí",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3507
+      }
+    },
+    {
+      "id": "yo-4444",
+      "text": "kòsówókòsówó gbogbo ojúlé ra ẹ̀rọ amúnáwá bó ti ẹ̀ jẹ́ kékeré nínú kòsíkòsí à á ra epo fún ẹ̀rọ a à ṣáà ní wà lóòkùn lójoojúmọ̀",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4444
+      }
+    },
+    {
+      "id": "yo-2295",
+      "text": "adímú òrìṣà baba ńlá mila",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2295
+      }
+    },
+    {
+      "id": "yo-2844",
+      "text": "àyájọ́ òní ọdún ni a bí olóògbé ọ̀kọrin àti ajàfẹ́tọ̀ọ́ọmọènìyàn nì olúfẹlá aníkúlápò kútì h",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2844
+      }
+    },
+    {
+      "id": "yo-3357",
+      "text": "ní bí nkan ṣe rí báyìí o oríkì ganan lọ́ jẹ́",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3357
+      }
+    },
+    {
+      "id": "yo-3516",
+      "text": "live webc sunday may oloye minisita yoo sọ ni chicago wọle wẹẹbu wẹẹbu ni am cst ht",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3516
+      }
+    },
+    {
+      "id": "yo-3355",
+      "text": "name it segment abala sọọ́ lórúkọ we go into mathematics today what yorùbá word coined or derived can we use in place of formula a wọ inú ìṣirò ní òní orúkọ yorùbá ìṣẹ̀dá tàbí ìlò wo ni a lè lò dípò formula",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3355
+      }
+    },
+    {
+      "id": "yo-2138",
+      "text": "kí ló ń ṣẹlẹ̀",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2138
+      }
+    },
+    {
+      "id": "yo-1625",
+      "text": "ìjà ẹnìkan ṣoṣo kọ́ àjọ̀ṣe gbogbo òǹlò ẹ̀rọ ayélukára bí ajere ni ẹ dìbò kí ìgbìmọ̀ aṣòfin wa ó gbójú kí wọ́n lọ gbalé ságbójú ire o",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1625
+      }
+    },
+    {
+      "id": "yo-1137",
+      "text": "baba awolowo o fun wa ni eko ofe ni ile iwe giga",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1137
+      }
+    },
+    {
+      "id": "yo-3595",
+      "text": "omíyalé òrìṣà omiodò ya ilé | ►",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3595
+      }
+    },
+    {
+      "id": "yo-3543",
+      "text": "esinsin ni o bẹ́ẹ̀ ni o eṣin ló kan ọba ní ìkó o àwọn kan ní obì ni",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3543
+      }
+    },
+    {
+      "id": "yo-752",
+      "text": "èyí ló fà á tí obìnrin fi ṣe pàtàkì nípa èdè sísọ",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 752
+      }
+    },
+    {
+      "id": "yo-702",
+      "text": "e se o e ku ife naa a ko ni baje lowo ara wa o daa be ani a be yin wo ni hmm ope ni fun olorun",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 702
+      }
+    },
+    {
+      "id": "yo-1278",
+      "text": "tiwaaa o ni baaaje oooo",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1278
+      }
+    },
+    {
+      "id": "yo-400",
+      "text": "ọ̀rọ̀ tó máa di akàn bí ẹja ni í kọ́kọ́ máa ńrí what will turn out favourable eventually often starts out with m",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 400
+      }
+    },
+    {
+      "id": "yo-2097",
+      "text": "dirty ló di ìdọ̀tí andand co ló di àńkóò damn ló di ìdáàmù ló di ṣọ́bìrì",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2097
+      }
+    },
+    {
+      "id": "yo-533",
+      "text": "bí mo bá rí owó yá ọwọ́ mi a sì ran nigeria sí dáadáa nípa tí ìgbéga àti ìdàgbàsókè aráàlú àti ìlú",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 533
+      }
+    },
+    {
+      "id": "yo-416",
+      "text": "oju ti ko kanni lowuro koni bani daleadia fun orunmila ti yio so ori akapo re dorirereori wa di ori rere lowu",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 416
+      }
+    },
+    {
+      "id": "yo-1008",
+      "text": "amin ase waa hmmm yó dáa fún yoòbá láí",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1008
+      }
+    },
+    {
+      "id": "yo-1465",
+      "text": "àdùfẹ́ mi àwọn wo ni wọ́n tún ké sí ẹ tani ó tó bẹ́ẹ̀ láti bá mi du ìfẹ́ rẹ",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1465
+      }
+    },
+    {
+      "id": "yo-513",
+      "text": "mo júbà ọmọdé mo júbà àgbà ìbà gbogbo sọ̀rọ̀sọ̀rọ̀ tí ń bẹ lórí o ẹ ò ní tẹnu gbó lọ bí ọwọ̀",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 513
+      }
+    },
+    {
+      "id": "yo-1775",
+      "text": "ara eleyi tun ya to oàrà ò ńtán nílé alárà",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1775
+      }
+    },
+    {
+      "id": "yo-461",
+      "text": "e je ka fi ope ati iyin fun eledumare ki asi yin logo fun mimu wa ri ojo oni ni alafia ati ayo oni a",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 461
+      }
+    },
+    {
+      "id": "yo-3481",
+      "text": "ìta ògún ẹsa òkúta la fi gbẹ́ ẹ onímọ̀ ní pé ohun èlò awoọjọ́ bí aago ni oòrùn la fi ń mọ àsìkò",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3481
+      }
+    },
+    {
+      "id": "yo-168",
+      "text": "nítorí wípé ní ìdúró kokoko là ń bá odù awo a kò ní di ẹni ìdùbúlẹ̀ a kò ní kú ikú ọ̀wọwọ̀ láṣẹ olódùmarè agòtún",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 168
+      }
+    },
+    {
+      "id": "yo-1671",
+      "text": "kábíèsí ọba ìyè mojúbà rẹ o mà ṣeun o",
+      "label": "positive",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1671
+      }
+    },
+    {
+      "id": "yo-2375",
+      "text": "tí wọ́n bá bọ òrìṣà tàbí orí tán obì ni ó ma jẹ́ ohun ọ̀nà ìbánisọ̀rọ̀ láàárín ẹni tí ó ń bọ òrìṣà tàbí orí pẹ̀lú òrìṣàorí náà èyí tí wọ́n ma fi mọ̀ bí ohun tí wọ́n ṣe jẹ́ ìtẹ́wọ́gbà wọ́n ma fọ́ obì náà sí awẹ́ tí wọ́n ma wá",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2375
+      }
+    },
+    {
+      "id": "yo-4053",
+      "text": "eni ti a ko nika to gba oun to wa ninu e tele lo se",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4053
+      }
+    },
+    {
+      "id": "yo-1936",
+      "text": "isele ti o tin sele ni orile ede wa paapaa ni agbegbe awon awusa o fe dabi pe a tin di orile ede lo die die",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1936
+      }
+    },
+    {
+      "id": "yo-1980",
+      "text": "ó yẹ ká sọ wípé ìgbésẹ̀ mẹ́rin ni britain ti gbé láti gba bini tí ò bọ́ sí i kí ti tó ṣe",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 1980
+      }
+    },
+    {
+      "id": "yo-3113",
+      "text": "ara ẹyìn náà la tí ń yọ epo eésan ògùṣọ́ èkùrọ̀ àti àdí dúdú bákannáà ni ewé fánrán ewé ọ̀pẹ àti ọ̀wá igi ọ̀pẹ ló bí",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3113
+      }
+    },
+    {
+      "id": "yo-3190",
+      "text": "apaadi are broken pieces of a clay pot akufo ikoko alamo ni won npe ni apaadi",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3190
+      }
+    },
+    {
+      "id": "yo-4062",
+      "text": "àgbá òfìfo ló ńpariwo èyí tó lómi nínú kì í dún its empty vessels that are noisy those filled with water are not",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4062
+      }
+    },
+    {
+      "id": "yo-2202",
+      "text": "ṣe ayánògbùfọ̀ èdè gẹ̀ẹ́sì yìí sí èdè yoòbá",
+      "label": "neutral",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 2202
+      }
+    },
+    {
+      "id": "yo-3734",
+      "text": "a pè wọ́n wá jẹun wọ́n mú wa lọ́wọ́ dání wọn kò jẹ́ ká jẹun",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3734
+      }
+    },
+    {
+      "id": "yo-3798",
+      "text": "àwọn ọ̀rẹ́ẹ rẹ̀ ní ìfẹ́ ìwé ló pa á",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3798
+      }
+    },
+    {
+      "id": "yo-3819",
+      "text": "iléèṣẹ́ ọlọ́pàá fi àwòrán àwọn adigunjalè tó pitú ní ìlú ọ̀ffà láìpẹ́ yìí sita ękunręrę iroyin wa ni iléèṣẹ́ ọlọ́pàá",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3819
+      }
+    },
+    {
+      "id": "yo-4378",
+      "text": "omo osan nii ko ponpo ba iya e",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4378
+      }
+    },
+    {
+      "id": "yo-3770",
+      "text": "ati ati sebi omo olomo ni oloselu nijeria n ran ni ise de torutoru aja kuku mo omo ti re n fun ni omu",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3770
+      }
+    },
+    {
+      "id": "yo-3648",
+      "text": "fijilante yinbon pa adamu niluu kaiama ni ipinle kwara o ti dero ogba ewon alaroye",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3648
+      }
+    },
+    {
+      "id": "yo-4445",
+      "text": "ìran gíga tí wọ́n gé kúrú ìran ológo tí a pa ògo rẹ̀",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4445
+      }
+    },
+    {
+      "id": "yo-3661",
+      "text": "àròká = aláròkà ìsọkúsọ = onísọkúsọ ìnákúnàá = onínàkúnàá yọ ọ̀rọ̀ mìíràn láti inú ọ̀rọ̀ wọ̀nyí ahesọ ẹlẹ́yà",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3661
+      }
+    },
+    {
+      "id": "yo-4156",
+      "text": "haha ẹ máa gbọ́ nkan ṣé ọmọ ọlọ́mọ là ń ránṣẹ́ dé tòrutòru",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 4156
+      }
+    },
+    {
+      "id": "yo-3878",
+      "text": "wọ́n ti da ọpọlọ wa rú dúdú ò dára ti wọ́n sọ ló fa arabíbó",
+      "label": "negative",
+      "source": {
+        "dataset": "afrisenti-semeval/afrisent-semeval-2023",
+        "split": "test",
+        "row": 3878
+      }
+    }
+  ],
+  "stabilityIds": [
+    "yo-168",
+    "yo-533",
+    "yo-3357",
+    "yo-2295",
+    "yo-4314",
+    "yo-1671",
+    "yo-461",
+    "yo-1383",
+    "yo-400",
+    "yo-1625",
+    "yo-702",
+    "yo-513",
+    "yo-1008",
+    "yo-2476",
+    "yo-3661",
+    "yo-4156",
+    "yo-2202",
+    "yo-3190",
+    "yo-1137",
+    "yo-3973"
+  ],
+  "inboxIds": [
+    "yo-404",
+    "yo-3770",
+    "yo-2375",
+    "yo-1775"
+  ]
+}
