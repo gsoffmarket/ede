@@ -53,6 +53,20 @@ export const copy = {
     sorted: (total: number, device: number, cloud: number, errors: number) =>
       `Sorted ${total} messages · ${device} on this device · ${cloud} in the cloud · ${errors} ${errors === 1 ? 'error' : 'errors'}`,
     loadFailed: "The message sets didn't load. Reload the page.",
+    whyRoute: 'Why this route?',
+    runBoth: 'Run on both models',
+    composerLabel: 'Try your own message',
+    composerPlaceholder: 'Type a message in any language…',
+    preSend: (route: string, language: string, reason: string) =>
+      `This will run: ${route} · ${language} · ${reason}`,
+    send: 'Send',
+    keepOnDevice: 'Keep on this device',
+    privateLabel: 'Private mode',
+    privateHelp: 'Run everything on this device. Messages are never sent to the cloud.',
+
+    runningDevice: 'Running on Gemini Nano…',
+    runningCloud: 'Running on Gemini in the cloud…',
+    tryAgain: 'Try again',
     languageTag: (name: string, confidence: number) => `${name} · ${confidence.toFixed(2)}`,
     unclearLanguage: 'Unclear language',
     ranInCloud: "Ran in the cloud: Nano wasn't available for this request",
@@ -119,6 +133,31 @@ export const copy = {
     loadError: (message: string) => `Can't load results: ${message}`,
     otherTab: 'A measurement is already running in another tab.',
   },
+  why: {
+    title: 'Why this route?',
+    close: 'Close',
+    language: 'Language',
+    languageValue: (name: string, confidence: number, source: string) =>
+      `${name} · confidence ${confidence.toFixed(2)} · identified by ${source === 'nano' ? 'Gemini Nano' : 'rules on this device'}`,
+    route: 'Route',
+    reason: 'Reason',
+    evidence: 'Measured accuracy for this language',
+    evidenceValue: (nano: string, cloud: string, n: number, other?: number) =>
+      `Nano ${nano} · cloud ${cloud} · ${n} answers each${other ? ` · measured on Chrome ${other}` : ''}`,
+    noEvidence: 'Not measured yet for this language.',
+    bar: 'Bar in force',
+    barValue: (lower: number, gap: number, n: number) =>
+      `lower 95% bound ≥ ${Math.round(lower * 100)}%, at most ${Math.round(gap * 100)} points behind the cloud, at least ${n} answers`,
+    goldTerm: 'Labelled by native speakers',
+    toCoverage: 'See all languages on Coverage',
+    compareTitle: 'Both models, no routing',
+    nano: 'Gemini Nano',
+    cloud: 'Gemini in the cloud',
+    nanoUnavailable: "Gemini Nano isn't available here, so only the cloud model ran.",
+    agree: 'The models agree.',
+    disagree: 'The models disagree.',
+    answer: (label: string, ms: number) => `${label} · ${ms.toLocaleString('en')} ms`,
+  },
   labels: { positive: 'Positive', negative: 'Negative', neutral: 'Neutral' },
   errors: {
     CLOUD_RATE_LIMITED:
@@ -127,6 +166,8 @@ export const copy = {
       "App Check couldn't verify this page, so cloud requests are blocked. Reload the page. If it keeps happening, the site's App Check key is misconfigured.",
     NETWORK: "You're offline, so the cloud route can't run.",
     NANO_NOT_READY: "Gemini Nano isn't available here, so this message was not run.",
+    PRIVATE_MODE_EGRESS:
+      'A request left this device during Private mode. Ede stopped and logged it.',
     PRIVATE_MODE_NO_NANO:
       "Private mode is on and Gemini Nano isn't available here, so this message was not run and not sent anywhere.",
     NANO_LANGUAGE_REFUSED:

@@ -2,13 +2,16 @@ import {
   LANG_NAMES,
   MEASURED_LANGS,
   type MeasuredLang,
+  type Privacy,
   type Route,
   type RunResult,
   type SentimentLabel,
 } from '@ede/core';
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from '../components/TopBar.tsx';
+import { Composer } from '../components/Composer.tsx';
 import { RouteBadge } from '../components/RouteBadge.tsx';
+import { Link } from '../components/TopBar.tsx';
+import { WhyDialog } from '../components/WhyDialog.tsx';
 import { copy } from '../copy.ts';
 import { ede } from '../ede.ts';
 import { loadSets, type SetItem } from '../sets.ts';
@@ -17,7 +20,15 @@ type Result = RunResult<SentimentLabel>;
 type RouteFilter = 'all' | 'device' | 'cloud';
 
 /** Inbox sorts 40 real labelled messages, each on the model Ede picks. */
-export function Inbox() {
+export function Inbox({
+  privacy,
+  onPrivacyChange,
+}: {
+  privacy: Privacy;
+  onPrivacyChange: (p: Privacy) => void;
+}) {
+  const [why, setWhy] = useState<WhySubject | null>(null);
+  const [typed, setTyped] = useState<{ text: string; result: Result } | null>(null);
   const [messages, setMessages] = useState<SetItem[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [results, setResults] = useState(new Map<string, Result>());
@@ -52,11 +63,11 @@ export function Inbox() {
     const deviceQueue: SetItem[] = [];
     const cloudQueue: SetItem[] = [];
     for (const item of messages) {
-      (ede.route(item.text).route === 'cloud' ? cloudQueue : deviceQueue).push(item);
+      (ede.route(item.text, privacy).route === 'cloud' ? cloudQueue : deviceQueue).push(item);
     }
     const lane = async (queue: SetItem[]) => {
       for (let item = queue.shift(); item; item = queue.shift()) {
-        record(item, await ede.run(item.text, 'inbox'));
+        record(item, await ede.run(item.text, 'inbox', privacy));
       }
     };
     // Ede serialises device calls and paces cloud calls itself; one lane
@@ -104,6 +115,19 @@ export function Inbox() {
               {copy.inbox.addToApp}
             </Link>
           </div>
+          <label className="toggle">
+            <input
+              type="checkbox"
+              checked={privacy === 'device_only'}
+              onChange={(event) =>
+                onPrivacyChange(event.target.checked ? 'device_only' : 'default')
+              }
+            />
+            <span className="toggle__text">
+              <strong>{copy.inbox.privateLabel}</strong>
+              <span className="muted">{copy.inbox.privateHelp}</span>
+            </span>
+          </label>
         </div>
       </section>
 
@@ -117,6 +141,22 @@ export function Inbox() {
               <p className="muted">{copy.inbox.sectionSubtitle(messages.length, languagesShown)}</p>
             )}
           </header>
+
+          <Composer privacy={privacy} onResult={(text, result) => setTyped({ text, result })} />
+          {typed && (
+            <div className="card">
+              <ResultDetails
+                result={typed.result}
+                onWhy={() =>
+                  setWhy({
+                    text: typed.text,
+                    textLang: htmlLang(typed.result.decision.lang.code),
+                    decision: typed.result.decision,
+                  })
+                }
+              />
+            </div>
+          )}
 
           <div className="actions" role="group" aria-label="Filter by language">
             <FilterPill pressed={langFilter === 'all'} onClick={() => setLangFilter('all')}>
@@ -186,11 +226,24 @@ export function Inbox() {
 
           <ol className="messages">
             {visible.map((item) => (
-              <MessageRow key={item.id} item={item} result={results.get(item.id)} />
+              <MessageRow
+                key={item.id}
+                item={item}
+                result={results.get(item.id)}
+                onWhy={(result) =>
+                  setWhy({
+                    text: item.text,
+                    textLang: htmlLang(item.lang),
+                    decision: result.decision,
+                    gold: item.label,
+                  })
+                }
+              />
             ))}
           </ol>
         </div>
       </section>
+      {why && <WhyDialog {...why} onClose={() => setWhy(null)} />}
     </main>
   );
 }
@@ -203,41 +256,79 @@ function FilterPill(props: { pressed: boolean; onClick: () => void; children: Re
   );
 }
 
-function MessageRow({ item, result }: { item: SetItem; result: Result | undefined }) {
-  const lang = result?.decision.lang;
+function MessageRow({
+  item,
+  result,
+  onWhy,
+}: {
+  item: SetItem;
+  result: Result | undefined;
+  onWhy: (r: Result) => void;
+}) {
   return (
     <li className="message card">
-      <p className="message__text" lang={item.lang === 'hi' ? 'hi-Latn' : item.lang}>
+      <p className="message__text" lang={htmlLang(item.lang)}>
         {item.text}
       </p>
-      {result && lang && (
-        <div className="message__meta">
-          <span className="badge">
-            {lang.code === 'und'
-              ? copy.inbox.unclearLanguage
-              : copy.inbox.languageTag(LANG_NAMES[lang.code], lang.confidence)}
-          </span>
-          <RouteBadge route={result.decision.route} />
-          {result.label && <span className="badge">{copy.labels[result.label]}</span>}
-          {!result.ok && <span className="badge badge--error">{result.errorCode}</span>}
-        </div>
-      )}
-      {result && (
-        <p className="message__reason numeric">
-          {result.decision.reasonText}
-          {result.inferenceSource === 'in_cloud' && result.decision.route === 'device' && (
-            <> · {copy.inbox.ranInCloud}</>
-          )}
-          {result.inferenceSource === 'on_device' && result.decision.route === 'cloud' && (
-            <> · {copy.inbox.ranOnDevice}</>
-          )}
-        </p>
-      )}
-      {result && !result.ok && result.errorCode && (
-        <p className="message__error">{errorText(result.errorCode)}</p>
-      )}
+      {result && <ResultDetails result={result} onWhy={() => onWhy(result)} />}
     </li>
   );
+}
+
+function ResultDetails({ result, onWhy }: { result: Result; onWhy: () => void }) {
+  const { decision } = result;
+  const lang = decision.lang;
+  return (
+    <div className="stack stack--tight">
+      <div className="message__meta">
+        <span className="badge">
+          {lang.code === 'und'
+            ? copy.inbox.unclearLanguage
+            : copy.inbox.languageTag(LANG_NAMES[lang.code], lang.confidence)}
+        </span>
+        <RouteBadge route={decision.route} />
+        {result.label && <span className="badge">{copy.labels[result.label]}</span>}
+        {!result.ok && <span className="badge badge--error">{result.errorCode}</span>}
+      </div>
+      <p className="message__reason numeric">
+        {decision.reasonText}
+        {result.inferenceSource === 'in_cloud' && decision.route === 'device' && (
+          <> · {copy.inbox.ranInCloud}</>
+        )}
+        {result.inferenceSource === 'on_device' && decision.route === 'cloud' && (
+          <> · {copy.inbox.ranOnDevice}</>
+        )}
+      </p>
+      {!result.ok && result.errorCode && (
+        <p
+          className={
+            result.errorCode === 'PRIVATE_MODE_EGRESS' ? 'banner banner--error' : 'message__error'
+          }
+        >
+          {decision.route === 'blocked'
+            ? copy.errors.PRIVATE_MODE_NO_NANO
+            : errorText(result.errorCode)}
+        </p>
+      )}
+      <div className="actions">
+        <button className="button button--small" onClick={onWhy}>
+          {copy.inbox.whyRoute}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+interface WhySubject {
+  text: string;
+  textLang: string;
+  decision: Result['decision'];
+  gold?: SentimentLabel;
+}
+
+// Romanised Hindi is tagged hi-Latn so screen readers pick the right voice.
+function htmlLang(code: string): string {
+  return code === 'hi' ? 'hi-Latn' : code === 'und' ? 'und' : code;
 }
 
 function errorText(code: string): string {

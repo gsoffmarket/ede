@@ -465,3 +465,89 @@ a {
 .table tbody tr:last-child td {
   border-bottom: none;
 }
+
+/* Composer, toggle and dialog */
+
+.composer__input {
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.composer__presend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--text-small);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  max-width: 60ch;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--color-carbon);
+}
+
+.toggle__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.button--small {
+  min-height: 36px;
+  padding: 6px var(--space-12);
+  font-size: var(--text-small);
+}
+
+.dialog {
+  width: min(720px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: var(--space-32);
+  border: var(--border);
+  border-radius: var(--radius-card-elevated);
+  background: var(--color-paper);
+  color: var(--color-carbon);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+.dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+}
+
+.facts dt {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.032em;
+  padding-top: 2px;
+}
+
+.facts dd {
+  margin: 0;
+}

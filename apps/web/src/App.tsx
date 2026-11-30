@@ -1,3 +1,4 @@
+import type { Privacy } from '@ede/core';
 import { useEffect, useState } from 'react';
 import { TopBar } from './components/TopBar.tsx';
 import { copy } from './copy.ts';
@@ -10,6 +11,7 @@ import { NotFound } from './routes/NotFound.tsx';
 
 export function App() {
   const path = usePath();
+  const [privacy, setPrivacy] = useState<Privacy>('default');
   const online = useOnline();
   useEffect(() => {
     void ede.refreshDevice();
@@ -24,17 +26,17 @@ export function App() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <TopBar privateMode={false} />
+      <TopBar privateMode={privacy === 'device_only'} />
       {!online && <p className="banner offline-banner">{copy.offline}</p>}
-      <div id="content">{page(path)}</div>
+      <div id="content">{page(path, privacy, setPrivacy)}</div>
     </>
   );
 }
 
-function page(path: string) {
+function page(path: string, privacy: Privacy, setPrivacy: (p: Privacy) => void) {
   switch (path) {
     case '/':
-      return <Inbox />;
+      return <Inbox privacy={privacy} onPrivacyChange={setPrivacy} />;
     case '/coverage':
       return <Coverage />;
     default:
