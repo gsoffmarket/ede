@@ -46,8 +46,10 @@ declare global {
   var FIREBASE_APPCHECK_DEBUG_TOKEN: boolean | string | undefined;
 }
 
-// The debug provider exists only in dev builds; production code never sets it.
-if (env.DEV) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+// localhost is an allowed domain on the reCAPTCHA key, so dev builds use the
+// real provider by default. The debug provider is opt-in, for machines where
+// reCAPTCHA cannot run, and never exists in production builds.
+if (env.DEV && env.VITE_APPCHECK_DEBUG === 'true') self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
 
 export const app = initializeApp(firebaseConfig);
 
