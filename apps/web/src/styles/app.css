@@ -134,10 +134,12 @@ a {
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(48px, 8vw, 120px);
-  line-height: 0.85;
+  /* 9vw keeps a phone's headline to a few lines (about 34px at 375px wide). */
+  font-size: clamp(32px, 9vw, 120px);
+  line-height: 0.88;
   letter-spacing: 0;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .heading {
@@ -697,6 +699,17 @@ a {
 }
 
 /* Coverage */
+
+/* A highlighter stroke under the turn of the sentence. A thick underline
+   rather than a background: the display face's line-height is under 1, and
+   an inline background on wrapped lines would cover the line above. */
+.display__mark {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-sunburst);
+  text-decoration-thickness: 0.36em;
+  text-underline-offset: -0.22em;
+  text-decoration-skip-ink: none;
+}
 
 .display--page {
   font-size: clamp(40px, 6vw, 88px);

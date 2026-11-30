@@ -99,7 +99,8 @@ export function Inbox({
       <section className="band band--sky" aria-labelledby="hero-title">
         <div className="hero">
           <h1 id="hero-title" className="display">
-            {copy.inbox.heroTitle}
+            {copy.inbox.heroTitleLead}{' '}
+            <span className="display__mark">{copy.inbox.heroTitleTurn}</span>
           </h1>
           <p className="subheading hero__subline">{copy.inbox.heroSubline}</p>
           <div className="actions">
