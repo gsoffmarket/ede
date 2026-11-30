@@ -10,12 +10,13 @@
     "typecheck": "tsc -b",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "test": "pnpm --filter \"!@ede/rules-tests\" -r test",
+    "test": "pnpm --filter \"!@ede/rules-tests\" --filter \"!@ede/e2e\" -r test",
     "test:rules": "firebase emulators:exec --only firestore --project demo-ede \"pnpm --filter @ede/rules-tests test\"",
     "build": "pnpm --filter @ede/web build",
     "data:sets": "node scripts/data/sets.ts",
     "data:check": "node scripts/data/check.ts",
-    "eval:langid": "node scripts/data/eval-langid.ts"
+    "eval:langid": "node scripts/data/eval-langid.ts",
+    "test:e2e": "pnpm --filter @ede/e2e test"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
