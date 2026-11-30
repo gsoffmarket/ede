@@ -74,7 +74,7 @@ test('composer routes a Yorùbá message to the cloud before sending, with the r
   await page.goto('/');
   await page.getByLabel('Try your own message').fill('Ẹ ṣé gan-an fún iṣẹ́ rere tí ẹ ṣe fún wa');
   await expect(page.locator('.composer__presend')).toContainText(
-    'Cloud · Yorùbá · Cloud · this browser has no on-device model.',
+    'This will run: Yorùbá · Cloud · this browser has no on-device model.',
   );
 });
 

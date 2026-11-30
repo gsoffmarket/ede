@@ -46,7 +46,6 @@ export function Composer({
     setRunning(false);
   }
 
-  const routeWord = decision?.route === 'cloud' ? copy.inbox.cloud : copy.inbox.onDevice;
   const languageName =
     decision && decision.lang.code !== 'und'
       ? LANG_NAMES[decision.lang.code]
@@ -70,7 +69,7 @@ export function Composer({
         {decision && (
           <p className="numeric composer__presend">
             <RouteBadge route={decision.route} />{' '}
-            {copy.inbox.preSend(routeWord, languageName, decision.reasonText)}
+            {copy.inbox.preSend(languageName, decision.reasonText)}
           </p>
         )}
       </div>
