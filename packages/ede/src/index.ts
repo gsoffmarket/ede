@@ -1,5 +1,6 @@
 export {
   Ede,
+  type Comparison,
   type EdeOptions,
   type LanguageOutcome,
   type MeasureOptions,

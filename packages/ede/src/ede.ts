@@ -62,6 +62,9 @@ export type Origin = RouteEvent['origin'];
 
 type Outcome<L extends string> = Omit<RunResult<L>, 'decision' | 'latencyMs'>;
 
+/** Comparison is one model's unrouted answer in compare(). */
+export type Comparison<L extends string> = Omit<RunResult<L>, 'decision'>;
+
 /** MeasureOptions selects what one press of Measure runs. */
 export interface MeasureOptions<L extends string> {
   sets: ReadonlyMap<MeasuredLang, { items: MeasureItem<L>[]; stabilityIds: ReadonlySet<string> }>;
@@ -463,11 +466,9 @@ export class Ede<L extends string> {
     if (decision.route === 'device_only' && !(await isNanoReady())) {
       return { label: null, inferenceSource: 'none', ok: false, errorCode: 'NANO_NOT_READY' };
     }
-    const model = {
-      device: this.#models.preferDevice,
-      cloud: this.#models.preferCloud,
-      device_only: this.#models.onlyDevice,
-    }[decision.route];
+    if (decision.route === 'device_only') return this.#callPrivately(prompt);
+    const model =
+      decision.route === 'device' ? this.#models.preferDevice : this.#models.preferCloud;
     try {
       if (decision.route === 'cloud') {
         await this.#cloudPacer.wait();
@@ -491,6 +492,64 @@ export class Ede<L extends string> {
         return { label: null, inferenceSource: 'none', ok: false, errorCode: mapError(retryError) };
       }
     }
+  }
+
+  // Private mode promises nothing leaves the device. The readiness guard
+  // prevents the known SDK fallback; the egress counter catches anything
+  // else, and a request seen here is reported, never silently ignored.
+  async #callPrivately(prompt: string): Promise<Outcome<L>> {
+    const egress = new EgressCounter();
+    egress.start();
+    let outcome: Outcome<L>;
+    try {
+      outcome = this.#parse(
+        await this.#deviceSerial.run(() => this.#models.onlyDevice.generateContent(prompt)),
+      );
+    } catch (error) {
+      outcome = { label: null, inferenceSource: 'none', ok: false, errorCode: mapError(error) };
+    }
+    if ((await egress.stop()) > 0) {
+      return {
+        label: null,
+        inferenceSource: outcome.inferenceSource,
+        ok: false,
+        errorCode: 'PRIVATE_MODE_EGRESS',
+      };
+    }
+    return outcome;
+  }
+
+  /**
+   * compare runs `text` on Nano (when ready) and on the cloud model, with no
+   * routing, so a person can see both answers side by side.
+   */
+  async compare(text: string): Promise<{ nano?: Comparison<L>; cloud: Comparison<L> }> {
+    const prompt = this.feature.buildPrompt(text);
+    const timed = async (
+      run: () => ReturnType<Models['onlyCloud']['generateContent']>,
+    ): Promise<Comparison<L>> => {
+      const started = performance.now();
+      try {
+        const outcome = this.#parse(await run());
+        return { ...outcome, latencyMs: Math.round(performance.now() - started) };
+      } catch (error) {
+        return {
+          label: null,
+          inferenceSource: 'none',
+          ok: false,
+          errorCode: mapError(error),
+          latencyMs: Math.round(performance.now() - started),
+        };
+      }
+    };
+    const nano = (await isNanoReady())
+      ? await timed(() =>
+          this.#deviceSerial.run(() => this.#models.onlyDevice.generateContent(prompt)),
+        )
+      : undefined;
+    await this.#cloudPacer.wait();
+    const cloud = await timed(() => this.#models.onlyCloud.generateContent(prompt));
+    return nano ? { nano, cloud } : { cloud };
   }
 
   #parse(result: Awaited<ReturnType<Models['onlyCloud']['generateContent']>>): Outcome<L> {
