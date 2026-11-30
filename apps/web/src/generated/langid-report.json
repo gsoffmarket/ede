@@ -1,0 +1,120 @@
+{
+  "lexicons": "v1",
+  "createdAt": "2026-11-30T15:28:33.301Z",
+  "macroAccuracy": 0.851,
+  "perLanguage": [
+    {
+      "lang": "en",
+      "n": 100,
+      "correct": 68,
+      "accuracy": 0.68
+    },
+    {
+      "lang": "fr",
+      "n": 100,
+      "correct": 100,
+      "accuracy": 1
+    },
+    {
+      "lang": "de",
+      "n": 100,
+      "correct": 84,
+      "accuracy": 0.84
+    },
+    {
+      "lang": "es",
+      "n": 100,
+      "correct": 95,
+      "accuracy": 0.95
+    },
+    {
+      "lang": "pcm",
+      "n": 100,
+      "correct": 69,
+      "accuracy": 0.69
+    },
+    {
+      "lang": "yo",
+      "n": 100,
+      "correct": 96,
+      "accuracy": 0.96
+    },
+    {
+      "lang": "ha",
+      "n": 100,
+      "correct": 87,
+      "accuracy": 0.87
+    },
+    {
+      "lang": "ig",
+      "n": 100,
+      "correct": 92,
+      "accuracy": 0.92
+    },
+    {
+      "lang": "hi",
+      "n": 100,
+      "correct": 62,
+      "accuracy": 0.62
+    },
+    {
+      "lang": "pt",
+      "n": 100,
+      "correct": 98,
+      "accuracy": 0.98
+    }
+  ],
+  "confusion": {
+    "en": {
+      "und": 31,
+      "en": 68,
+      "pcm": 1
+    },
+    "fr": {
+      "fr": 100
+    },
+    "de": {
+      "de": 84,
+      "und": 14,
+      "en": 1,
+      "fr": 1
+    },
+    "es": {
+      "es": 95,
+      "und": 3,
+      "fr": 2
+    },
+    "pcm": {
+      "und": 18,
+      "pcm": 69,
+      "ha": 3,
+      "en": 10
+    },
+    "yo": {
+      "yo": 96,
+      "und": 4
+    },
+    "ha": {
+      "ha": 87,
+      "und": 13
+    },
+    "ig": {
+      "ig": 92,
+      "und": 6,
+      "yo": 1,
+      "ha": 1
+    },
+    "hi": {
+      "und": 13,
+      "en": 23,
+      "hi": 62,
+      "ha": 1,
+      "pcm": 1
+    },
+    "pt": {
+      "pt": 98,
+      "fr": 1,
+      "und": 1
+    }
+  }
+}
