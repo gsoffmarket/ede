@@ -16,14 +16,16 @@
     "data:sets": "node scripts/data/sets.ts",
     "data:check": "node scripts/data/check.ts",
     "eval:langid": "node scripts/data/eval-langid.ts",
-    "test:e2e": "pnpm --filter @ede/e2e test"
+    "test:e2e": "pnpm --filter @ede/e2e test",
+    "brand:render": "node scripts/brand/render.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
     "eslint": "10.16.0",
     "prettier": "3.10.1",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.74.0",
+    "@playwright/test": "1.65.1"
   },
   "pnpm": {
     "overrides": {
