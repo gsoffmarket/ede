@@ -10,6 +10,9 @@ export const copy = {
     data: 'Data',
     device: 'Device',
     label: 'Main',
+    descriptor: 'Language-aware routing',
+    menu: 'Menu',
+    close: 'Close',
   },
   chip: {
     checking: 'Checking Gemini Nano…',
@@ -19,6 +22,15 @@ export const copy = {
     unavailable: 'Gemini Nano: not on this device',
     noApi: 'Gemini Nano: not in this browser',
     private: 'Private mode: device only',
+  },
+  chipShort: {
+    checking: 'Checking…',
+    available: 'Nano ready',
+    downloadable: 'Not downloaded',
+    downloading: 'Downloading',
+    unavailable: 'Cloud only',
+    noApi: 'Cloud only',
+    private: 'Private',
   },
   chipDetail: {
     checking: 'Asking Chrome whether the on-device model is ready.',
