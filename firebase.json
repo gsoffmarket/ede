@@ -40,7 +40,16 @@
         ]
       },
       {
-        "source": "/index.html",
+        "source": "/sets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "regex": "^/[^.]*$",
         "headers": [
           {
             "key": "Cache-Control",
@@ -49,11 +58,11 @@
         ]
       },
       {
-        "source": "/sets/**",
+        "source": "/index.html",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=3600"
+            "value": "no-cache"
           }
         ]
       }
