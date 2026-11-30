@@ -18,7 +18,7 @@ async function expectNoSeriousViolations(page: Page) {
     (v) => v.impact === 'serious' || v.impact === 'critical',
   );
   expect(
-    serious.map((v) => `${v.id}: ${v.nodes.length} nodes`),
+    serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
     `axe on ${page.url()}`,
   ).toEqual([]);
 }
